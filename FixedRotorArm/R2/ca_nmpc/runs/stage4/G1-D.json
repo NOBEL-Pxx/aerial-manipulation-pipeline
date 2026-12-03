@@ -1,0 +1,36 @@
+{
+  "case": "G1-D",
+  "duration_s": 10.0,
+  "pass": false,
+  "max_pos_err_m": 331.7543835520079,
+  "final_pos_err_m": 331.7543835520079,
+  "tail_pos_rmse_m": 312.5850850031354,
+  "max_att_deg": 179.92747270014513,
+  "final_joint_err_rad": 0.0027086656738984946,
+  "max_rotor_force_n": 3.9999999999999893,
+  "saturation_samples": 16120,
+  "nmpc_fail_samples": 545,
+  "nmpc_fail_pct": 10.9,
+  "alloc_residual_max": 196.28876394572796,
+  "nmpc_calls": 5000,
+  "all_finite": true,
+  "final_p": [
+    -2.8147859413746166,
+    28.379177055172345,
+    -329.52606211054547
+  ],
+  "final_eta_deg": 0.1551951112263427,
+  "max_pe_err_m": 331.7321095175744,
+  "final_pe_err_m": 331.7321095175744,
+  "wall_time_s": 1446.5484344570004,
+  "thresholds": {
+    "max_pos_err_m": 0.1,
+    "final_pos_err_m": 0.05,
+    "max_att_deg": 12.0,
+    "final_joint_err_rad": 0.1,
+    "max_rotor_force_n": 4.0,
+    "nmpc_fail_pct": 5.0,
+    "alloc_residual": 0.05
+  },
+  "label": "STAGE4_REPAIR_FULL_EE_COST"
+}

@@ -1,0 +1,42 @@
+{
+  "scene": "tilt20_hollow030",
+  "construction": "TRUE_TARGET_EXCLUSION_HOLLOW",
+  "tilt_deg": 20,
+  "offset_m": 0.3,
+  "target_m": [
+    0,
+    0,
+    0.6
+  ],
+  "n_polys": 4,
+  "target_max_halfspace_margin": [
+    1.0345536524901535,
+    0.3081687350412429,
+    0.24694104649565604,
+    0.3486752186863032
+  ],
+  "target_inside_any_poly": false,
+  "remaining_target_cover": 0,
+  "deleted_nonactive_target_polys": 1,
+  "final_cost": 83910.8,
+  "phase1_ret": 1,
+  "phase1_iter": 1659,
+  "phase2_ret": 1,
+  "phase2_iter": 32010,
+  "optimization_ms": 16088.6,
+  "total_duration_s": 6.038514987804855,
+  "ee_object_min_distance_m": 0.385316633733668,
+  "body_max_rate_discrete_radps": 1.5101104660658433,
+  "body_max_rate_continuous_radps": 1.5104255902478771,
+  "arm_max_velocity_mps": 0.11465365491235863,
+  "coverage_all_footprint_percent": 28.778,
+  "coverage_active_0_1_footprint_percent": 21.514,
+  "TRAJECTORY_PUBLISHED": true,
+  "OPTIMIZER_RETURN_OK": true,
+  "TRAJECTORY_FEASIBLE": false,
+  "feasibility_failed_checks": [
+    "body_rate_ok"
+  ],
+  "status": "PARTIALLY_REPRODUCED_INDEPENDENT_EXPERIMENT_RECONSTRUCTION",
+  "note": "Paper ablated utilization 27.1 percent; paper cost 9.51e5; paper distance 0.267 m. Independent reconstruction, not author Fig.8(b)."
+}

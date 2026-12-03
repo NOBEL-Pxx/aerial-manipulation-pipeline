@@ -1,0 +1,5 @@
+# Preserve byte-level experiment/source hashes across Windows and Linux.
+# Do not normalize archived/canonical research material on first import.
+* -text
+*.png binary
+*.gz binary

@@ -1,0 +1,14 @@
+{
+  "window_s": [
+    4.0,
+    5.5
+  ],
+  "samples_2ms": 750,
+  "earliest_sustained_a_residual_gt_0.5_s": 4.309,
+  "earliest_sustained_a_residual_gt_1.0_s": 4.697,
+  "earliest_sustained_alloc_residual_gt_0.05_s": 4.807,
+  "first_att_12deg_s": 4.351000000000001,
+  "first_saturation_s": 4.703,
+  "max_a_residual_norm": 5.969042758983078,
+  "max_alloc_residual_norm": 2.1238324627758494
+}

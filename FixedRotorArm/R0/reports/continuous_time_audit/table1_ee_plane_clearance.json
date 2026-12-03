@@ -1,0 +1,14 @@
+[
+  {
+    "scene": "proposed_tilt20",
+    "min_ee_plane_clearance_m": 0.09635748759651919,
+    "time_s": 3.01554413693,
+    "definition": "EE point to fitted desk plane; footprint-filtered; full-body capsule NOT_EVALUATED"
+  },
+  {
+    "scene": "ablated030_tilt20",
+    "min_ee_plane_clearance_m": 0.1791682232299816,
+    "time_s": 2.94664672178,
+    "definition": "EE point to fitted desk plane; footprint-filtered; full-body capsule NOT_EVALUATED"
+  }
+]

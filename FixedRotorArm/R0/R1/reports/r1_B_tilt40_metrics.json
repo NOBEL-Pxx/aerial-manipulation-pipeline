@@ -1,0 +1,273 @@
+{
+  "scene": "r1_B_tilt40",
+  "method_id": 1,
+  "method_label": "B_MANUAL_PAIR_APPROX",
+  "tilt_deg": 40,
+  "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\R1\\results\\r1_B_tilt40",
+  "TRAJECTORY_PUBLISHED": true,
+  "OPTIMIZER_RETURN_OK": true,
+  "solver": {
+    "ret_phase1": 1,
+    "iter_phase1": 1067,
+    "ret_phase2": 1,
+    "iter_phase2": 31121,
+    "objective_cost": 716453.0,
+    "optimization_ms": 19574.7
+  },
+  "distance": {
+    "waypoint_ee_error_m": 0.17180025516713002,
+    "waypoint_time_s": 1.7096000236296507,
+    "waypoint_boundary_after_segment": 1,
+    "waypoint_body_m": [
+      0.06374866061389123,
+      0.06733750704537052,
+      0.9565140890949547
+    ],
+    "waypoint_ee_m": [
+      0.025533476674321758,
+      0.02688372313452165,
+      0.767751705430494
+    ],
+    "min_ee_object_distance_m": 0.1693831399278479,
+    "min_ee_object_time_s": 1.697811318069852,
+    "waypoint_rule": "internal segment boundary whose EE is closest to object; not the global EE minimum"
+  },
+  "coverage": {
+    "target": [
+      0.0,
+      0.0,
+      0.6
+    ],
+    "radius_m": 0.5,
+    "grid": [
+      80,
+      80,
+      80
+    ],
+    "samples": 257776,
+    "free_space_definition": "0.5 m sphere; above fitted tilted desk surface; inside 0.6 x 0.6 m footprint; below-surface desk prism blocked",
+    "free_samples": 65885,
+    "free_fraction_of_sphere_pct": 25.559012475948112,
+    "all_free_samples": 203785,
+    "all_free_fraction_of_sphere_pct": 79.05507106945565,
+    "full_sfc_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "active_ids": [
+      1,
+      2
+    ],
+    "full_sfc_coverage_pct": 89.72603779312438,
+    "active_pair_coverage_pct": 89.6182742657661,
+    "full_sfc_coverage_all_free_pct": 64.51259906273769,
+    "active_pair_coverage_all_free_pct": 59.82088966312535,
+    "full_sfc_covered_free_samples": 59116,
+    "active_pair_covered_free_samples": 59045,
+    "surface_fit": {
+      "a": 0.534412620757453,
+      "b": -2.3291396893387883e-06,
+      "c": 0.8389370301435556
+    }
+  },
+  "active_set_kind": "ACTIVE_PAIR",
+  "geometry": {
+    "polys": [
+      {
+        "poly": 0,
+        "chebyshev_margin_m": 0.8950035714990686,
+        "interior_point": [
+          -3.5964409385579708,
+          -0.5910138923159154,
+          1.3950035714990685
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 1,
+        "chebyshev_margin_m": 0.6512954828348376,
+        "interior_point": [
+          -0.8540056431747406,
+          -0.9437045171651621,
+          1.1512954828348376
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 2,
+        "chebyshev_margin_m": 0.6512954828348376,
+        "interior_point": [
+          0.8640056431747403,
+          -0.9437045171651621,
+          1.1512954828348376
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 3,
+        "chebyshev_margin_m": 0.8210224922242679,
+        "interior_point": [
+          2.6699960089702035,
+          -0.700751622300107,
+          1.3210224922242677
+        ],
+        "nonempty": true
+      }
+    ],
+    "adjacent_intersections": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "intersection_chebyshev_margin_m": 0.6512954828348376,
+        "nonempty_intersection": true
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "intersection_chebyshev_margin_m": 0.603719336626784,
+        "nonempty_intersection": true
+      },
+      {
+        "pair": [
+          2,
+          3
+        ],
+        "intersection_chebyshev_margin_m": 0.6512954828348376,
+        "nonempty_intersection": true
+      }
+    ],
+    "target_margins_m": [
+      -0.28352034485194627,
+      0.019999999999999962,
+      0.019999999999999962,
+      -0.2607725514595499
+    ],
+    "target_inside_polys": [
+      1,
+      2
+    ],
+    "target_inside_any": true,
+    "waypoint_poly": 1,
+    "waypoint_target_margin_m": 0.019999999999999962,
+    "waypoint_chebyshev_margin_m": 0.6512954828348376,
+    "ellipsoid_checks": [
+      {
+        "poly": 0,
+        "center_inside": true,
+        "center_margin_m": 0.5874999999999999,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.746236,
+          0.746236,
+          0.746236
+        ],
+        "ellipsoid_surface_inside_poly": false,
+        "min_surface_margin_m": -0.1587360000000001
+      },
+      {
+        "poly": 1,
+        "center_inside": true,
+        "center_margin_m": 0.16379762277689597,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.027166,
+          0.027166,
+          0.027166
+        ],
+        "ellipsoid_surface_inside_poly": true,
+        "min_surface_margin_m": 0.1367349976086591
+      },
+      {
+        "poly": 2,
+        "center_inside": true,
+        "center_margin_m": 0.16379762277689597,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.027166,
+          0.027166,
+          0.027166
+        ],
+        "ellipsoid_surface_inside_poly": true,
+        "min_surface_margin_m": 0.1367349976086591
+      },
+      {
+        "poly": 3,
+        "center_inside": true,
+        "center_margin_m": 0.41500000000000004,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.744883,
+          0.744883,
+          0.744883
+        ],
+        "ellipsoid_surface_inside_poly": false,
+        "min_surface_margin_m": -0.3298829999999999
+      }
+    ],
+    "ellipsoid_data_consistent": true,
+    "trajectory_body_samples": 80000,
+    "trajectory_inside_sfc_union": true,
+    "trajectory_inside_fraction_pct": 100.0,
+    "trajectory_max_halfspace_violation_m": 0.0,
+    "manual_clip": {
+      "enabled": true,
+      "offset_below_target_m": 0.02,
+      "outside_target": false,
+      "note": "B only: handcrafted tilted-plane clip; independent approximation, not authors' ablation."
+    }
+  },
+  "dynamics": {
+    "checks": {
+      "body_velocity_max_mps": 2.9132278072386995,
+      "body_velocity_limit_mps": 5.0,
+      "body_velocity_ok": true,
+      "body_rate_max_radps": 1.6267369519684052,
+      "body_rate_limit_radps": 1.5,
+      "body_rate_ok": false,
+      "arm_velocity_max_mps": 0.15097572354536642,
+      "arm_velocity_limit_mps": 0.15,
+      "arm_velocity_ok": false,
+      "thrust_min_mps2": 2.926710274147504,
+      "thrust_max_mps2": 13.540479646176477,
+      "thrust_ok": false,
+      "arm_norm_max_m": 0.19680609854141695,
+      "arm_workspace_norm_ok": true
+    },
+    "total_duration_s": 3.533602503415935,
+    "body_max_rate_time_s": 1.6529742957430817,
+    "arm_max_velocity_time_s": 1.2098519308264992,
+    "ee_max_speed_mps": 2.90089384071888
+  },
+  "collision": {
+    "method": "APPROX_BODY_CAPSULE_PLUS_STRAIGHT_ARM_CAPSULE",
+    "body_radius_m": 0.08,
+    "body_half_length_m": 0.12,
+    "arm_radius_m": 0.025,
+    "contact_exclusion_radius_m": 0.1,
+    "map_points_used": 205371,
+    "min_body_clearance_m": 0.06454908134887576,
+    "min_arm_clearance_m": 0.12968966946866067,
+    "body_collision_points": 0,
+    "arm_collision_points": 0,
+    "collision_free_approx": true,
+    "note": "Independent capsule approximation, not an exact full-body mesh sweep."
+  },
+  "TRAJECTORY_FEASIBLE": false,
+  "VALID_SUCCESS_SAMPLE": false,
+  "feasibility_basis": "optimizer_ok && published && dynamic_ok && approx_capsule_collision_free && trajectory_inside_sfc_union",
+  "limitations": [
+    "collision is an independent capsule approximation, not an exact full-body mesh sweep",
+    "B is an independent manual-pair approximation, not the authors' original ablation",
+    "continuous-time checks are dense 20k/segment sampling, not a formal proof"
+  ]
+}

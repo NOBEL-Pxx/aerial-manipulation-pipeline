@@ -1,0 +1,3143 @@
+{
+  "stage": "P10.4",
+  "preserved_p9_5_count": {
+    "n": 9,
+    "positive": 6,
+    "soft": "3/3",
+    "nominal": "3/3",
+    "stiff": "0/3"
+  },
+  "primary": {
+    "label": "admittance_A_nominal",
+    "variant": "nominal",
+    "offset_m": 0.0,
+    "dt_phys_s": 0.0025,
+    "task_success": true,
+    "safety_ok": true,
+    "final_ee_error_m": 0.007021602155684346,
+    "final_base_pos": [
+      7.071529034509906e-18,
+      0.022578829171666814,
+      1.5936512079969414
+    ],
+    "final_base_error_m": 0.01822069059539401,
+    "final_force_N": 4.687571935896637,
+    "final_l2_contact": true,
+    "last_contact_t_s": 4.1975,
+    "contact_duration_s": 1.1275,
+    "contact_impulse_Ns": 5.5811053436241185,
+    "max_force_N": 25.805852857429247,
+    "max_penetration_m": 0.0013819295291188222,
+    "pre_contact_ee_speed_m_s": 0.028134645987709404,
+    "hold_window": {
+      "window": [
+        3.05,
+        3.8
+      ],
+      "samples": 128,
+      "duration_s": 0.32,
+      "start_s": 3.48,
+      "end_s": 3.7975,
+      "min_force_N": 5.001710756675019,
+      "max_force_N": 5.1998485899907685,
+      "pass": true
+    },
+    "full_window": {
+      "window": [
+        0.0,
+        4.2
+      ],
+      "samples": 244,
+      "duration_s": 0.61,
+      "start_s": 3.48,
+      "end_s": 4.0875,
+      "min_force_N": 5.001710756675019,
+      "max_force_N": 5.234439302455941,
+      "pass": true
+    },
+    "force_tracking": {
+      "target_N": 10.0,
+      "n_hold_samples": 300,
+      "n_contact_hold_samples": 271,
+      "mean_force_N": 5.129695327649569,
+      "mean_error_N": -4.870304672350431,
+      "mae_N": 5.399682703061564,
+      "rmse_N": 5.579951472979722,
+      "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+    },
+    "retreat": {
+      "pass": false,
+      "final_force_N": 4.687571935896637,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "final_window_contact_free": false
+    },
+    "base_target": {
+      "target": [
+        0.0,
+        0.0055,
+        1.6
+      ],
+      "final": [
+        7.071529034509906e-18,
+        0.022578829171666814,
+        1.5936512079969414
+      ],
+      "final_error_m": 0.01822069059539401,
+      "tolerance": "UNSPECIFIED in Task G",
+      "pass": "UNSPECIFIED"
+    },
+    "safety": {
+      "max_force_N": 25.805852857429247,
+      "force_margin_N": 4.194147142570753,
+      "max_att_deg": 13.702642123822862,
+      "att_margin_deg": 1.2973578761771378,
+      "max_qvel_rad_s": 3.1378581641190135,
+      "qvel_margin_rad_s": 4.862141835880987,
+      "max_tau_Nm": 1.7210992551476196,
+      "tau_margin_Nm": 3.2789007448523804,
+      "max_base_y_m": 0.15,
+      "base_y_margin_m": 0.15,
+      "l1_contact_any": false,
+      "base_contact_any": false,
+      "actual_motor_legal": true
+    },
+    "explicit_constraints": {
+      "deadline_4_2_s": true,
+      "single_operation": true,
+      "approach_establish_hold_retreat_present": true,
+      "hold_dwell_5_30N_0_20s": true,
+      "final_ee_error_m": 0.007021602155684346,
+      "final_ee_tol_0_02": true,
+      "retreat_contact_released": false,
+      "no_l1_base_contact": true,
+      "force_never_over_30": true,
+      "attitude_under_15": true,
+      "qvel_under_8": true,
+      "tau_under_5": true,
+      "motor_actual_legal": true,
+      "base_y_under_0_30": true,
+      "applied_wrench_consistent": true
+    },
+    "applied_audit": {
+      "task_success": true,
+      "task_error": 0.14734439011506437,
+      "duration_s": 4.2,
+      "checker": {
+        "valid": true,
+        "checked_rows": 1680,
+        "stride": 1,
+        "worst": {
+          "motor_actual_max_N": {
+            "value": 8.292022871762352,
+            "t_s": 0.1625
+          },
+          "motor_actual_min_N": {
+            "value": 0.36349734546815077,
+            "t_s": 0.0
+          },
+          "motor_command_max_N": {
+            "value": 8.536462060898506,
+            "t_s": 0.1275
+          },
+          "motor_command_lag_N": {
+            "value": 4.9093776545318555,
+            "t_s": 0.0
+          },
+          "joint_torque_abs_max_Nm": {
+            "value": 1.7210992551476196,
+            "t_s": 0.7975
+          },
+          "joint_velocity_abs_max_rad_s": {
+            "value": 3.1378581641190135,
+            "t_s": 0.8
+          },
+          "base_attitude_deg": {
+            "value": 13.702642123822862,
+            "t_s": 3.8575
+          },
+          "base_pos_error_m": {
+            "value": 0.09988191681528945,
+            "t_s": 2.945
+          },
+          "base_y_abs_m": {
+            "value": 0.15,
+            "t_s": 0.0
+          },
+          "wall_clearance_min_m": {
+            "value": -0.0013819295291188222,
+            "t_s": 3.1425
+          },
+          "contact_normal_max_N": {
+            "value": 25.805852857429247,
+            "t_s": 3.1225
+          },
+          "alloc_qp_residual": {
+            "value": 1.342353379103517e-15,
+            "t_s": 0.1625
+          }
+        },
+        "margins": {
+          "motor_min_margin_N": 0.36349734546815077,
+          "joint_torque_margin_Nm": 3.2789007448523804,
+          "joint_velocity_hard_margin_rad_s": 4.862141835880987,
+          "attitude_hard_margin_deg": 1.2973578761771378,
+          "base_y_margin_m": 0.15,
+          "wall_clearance_margin_m": -0.006381929529118822,
+          "contact_force_margin_N": 4.194147142570753,
+          "alloc_qp_margin": 0.0009999999999986576
+        },
+        "violation_step_counts": {
+          "motor_bounds": 0,
+          "joint_torque": 0,
+          "joint_velocity_hard": 0,
+          "attitude_hard": 0,
+          "base_y": 0,
+          "wall_clearance": 0,
+          "base_contact": 0,
+          "l1_contact": 0,
+          "contact_force": 0,
+          "allocation": 0
+        },
+        "first_violations_s": {},
+        "max_alloc_qp_residual": 1.342353379103517e-15,
+        "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+      },
+      "max_r_cmd_opt": null,
+      "max_r_cmd_pinv": null,
+      "max_r_actual_des": null,
+      "max_r_track": null,
+      "max_r_inj_body": 6.4031719930553134e-15,
+      "max_r_inj_world": 4.882746683670905e-16,
+      "max_motor_update_err": 0.0,
+      "max_cmd_order_err": 0.0,
+      "max_tau_consistency_err": 0.0,
+      "max_extra_xfrc": 0.0,
+      "max_extra_qfrc": 0.0,
+      "all_actual_motor_legal": true,
+      "all_cmd_legal": true,
+      "desired_alloc_points_over_1e-3": null,
+      "actual_des_points_over_1e-3": null,
+      "cmd_shortfall_points_over_1e-3": null,
+      "cmd_tracking_points_over_1e-3": null,
+      "desired_alloc_violation_points": [],
+      "applied_wrench_consistent_body": true,
+      "applied_wrench_consistent_world": true
+    },
+    "FULL_TASK_G_PASS": "FAIL"
+  },
+  "repeats": [
+    {
+      "label": "repeat_soft_+0.0",
+      "variant": "soft",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.005505744046067368,
+      "final_base_pos": [
+        7.605749976412475e-18,
+        0.02346772456197746,
+        1.5946192536161328
+      ],
+      "final_base_error_m": 0.01875610720758946,
+      "final_force_N": 4.597914686570848,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1425,
+      "contact_impulse_Ns": 5.517799070203576,
+      "max_force_N": 15.19153338533319,
+      "max_penetration_m": 0.002861858421564681,
+      "pre_contact_ee_speed_m_s": 0.028134645987709404,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 120,
+        "duration_s": 0.3,
+        "start_s": 3.5,
+        "end_s": 3.7975,
+        "min_force_N": 5.001057748038666,
+        "max_force_N": 5.111623490252017,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 221,
+        "duration_s": 0.5525,
+        "start_s": 3.5,
+        "end_s": 4.05,
+        "min_force_N": 5.001057748038666,
+        "max_force_N": 5.145818481646135,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 272,
+        "mean_force_N": 5.076118749246433,
+        "mean_error_N": -4.923881250753567,
+        "mae_N": 5.104741754125048,
+        "rmse_N": 5.201372177819237,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.597914686570848,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          7.605749976412475e-18,
+          0.02346772456197746,
+          1.5946192536161328
+        ],
+        "final_error_m": 0.01875610720758946,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 15.19153338533319,
+        "force_margin_N": 14.80846661466681,
+        "max_att_deg": 13.513249476337279,
+        "att_margin_deg": 1.486750523662721,
+        "max_qvel_rad_s": 3.1378581641190135,
+        "qvel_margin_rad_s": 4.862141835880987,
+        "max_tau_Nm": 1.7210992551476196,
+        "tau_margin_Nm": 3.2789007448523804,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.005505744046067368,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14734439011506437,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.292022871762352,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.536462060898506,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7210992551476196,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1378581641190135,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.513249476337279,
+              "t_s": 3.855
+            },
+            "base_pos_error_m": {
+              "value": 0.09957381533134946,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.002861858421564681,
+              "t_s": 3.1625
+            },
+            "contact_normal_max_N": {
+              "value": 15.19153338533319,
+              "t_s": 3.12
+            },
+            "alloc_qp_residual": {
+              "value": 1.342353379103517e-15,
+              "t_s": 0.1625
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2789007448523804,
+            "joint_velocity_hard_margin_rad_s": 4.862141835880987,
+            "attitude_hard_margin_deg": 1.486750523662721,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.007861858421564682,
+            "contact_force_margin_N": 14.80846661466681,
+            "alloc_qp_margin": 0.0009999999999986576
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.342353379103517e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.40830293896449e-15,
+        "max_r_inj_world": 4.748511325084281e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_soft_-0.002",
+      "variant": "soft",
+      "offset_m": -0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.0055258538610568585,
+      "final_base_pos": [
+        5.6621614381249e-18,
+        0.023477452623947813,
+        1.5946051012988627
+      ],
+      "final_base_error_m": 0.018769489466733565,
+      "final_force_N": 4.60061293947164,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1425,
+      "contact_impulse_Ns": 5.522731503194997,
+      "max_force_N": 15.103667807184909,
+      "max_penetration_m": 0.00282518334200256,
+      "pre_contact_ee_speed_m_s": 0.027939460029943505,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 121,
+        "duration_s": 0.3025,
+        "start_s": 3.4975,
+        "end_s": 3.7975,
+        "min_force_N": 5.001447249995654,
+        "max_force_N": 5.114632801283294,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 223,
+        "duration_s": 0.5575,
+        "start_s": 3.4975,
+        "end_s": 4.0525,
+        "min_force_N": 5.000072131794249,
+        "max_force_N": 5.148703186562247,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 272,
+        "mean_force_N": 5.080419158030026,
+        "mean_error_N": -4.919580841969974,
+        "mae_N": 5.094970264526834,
+        "rmse_N": 5.191332709648866,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.60061293947164,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          5.6621614381249e-18,
+          0.023477452623947813,
+          1.5946051012988627
+        ],
+        "final_error_m": 0.018769489466733565,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 15.103667807184909,
+        "force_margin_N": 14.896332192815091,
+        "max_att_deg": 13.520424545875354,
+        "att_margin_deg": 1.479575454124646,
+        "max_qvel_rad_s": 3.1393811016613613,
+        "qvel_margin_rad_s": 4.860618898338639,
+        "max_tau_Nm": 1.648572483818521,
+        "tau_margin_Nm": 3.351427516181479,
+        "max_base_y_m": 0.152,
+        "base_y_margin_m": 0.148,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.0055258538610568585,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14469711713228647,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.31129785280716,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.3592784616171245,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.56128753191786,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077328,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.648572483818521,
+              "t_s": 0.8
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1393811016613613,
+              "t_s": 0.805
+            },
+            "base_attitude_deg": {
+              "value": 13.520424545875354,
+              "t_s": 3.8525
+            },
+            "base_pos_error_m": {
+              "value": 0.09954372323311826,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.152,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.00282518334200256,
+              "t_s": 3.1625
+            },
+            "contact_normal_max_N": {
+              "value": 15.103667807184909,
+              "t_s": 3.12
+            },
+            "alloc_qp_residual": {
+              "value": 1.3614075330312166e-15,
+              "t_s": 2.44
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.3592784616171245,
+            "joint_torque_margin_Nm": 3.351427516181479,
+            "joint_velocity_hard_margin_rad_s": 4.860618898338639,
+            "attitude_hard_margin_deg": 1.479575454124646,
+            "base_y_margin_m": 0.148,
+            "wall_clearance_margin_m": -0.007825183342002561,
+            "contact_force_margin_N": 14.896332192815091,
+            "alloc_qp_margin": 0.0009999999999986387
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.3614075330312166e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.8829212012748095e-15,
+        "max_r_inj_world": 4.748502312052428e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_soft_+0.002",
+      "variant": "soft",
+      "offset_m": 0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.00551302370565462,
+      "final_base_pos": [
+        9.028805411348356e-18,
+        0.02345826974867765,
+        1.594615141248252
+      ],
+      "final_base_error_m": 0.018748230746994447,
+      "final_force_N": 4.595489809471864,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1400000000000001,
+      "contact_impulse_Ns": 5.502055971293067,
+      "max_force_N": 15.18455119525844,
+      "max_penetration_m": 0.00286331960608667,
+      "pre_contact_ee_speed_m_s": 0.028290671618788073,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 118,
+        "duration_s": 0.295,
+        "start_s": 3.505,
+        "end_s": 3.7975,
+        "min_force_N": 5.001444758449079,
+        "max_force_N": 5.108908918105565,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 218,
+        "duration_s": 0.545,
+        "start_s": 3.505,
+        "end_s": 4.0475,
+        "min_force_N": 5.001444758449079,
+        "max_force_N": 5.1432704869010095,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 271,
+        "mean_force_N": 5.073083662867348,
+        "mean_error_N": -4.926916337132652,
+        "mae_N": 5.108139994777514,
+        "rmse_N": 5.205073606670687,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.595489809471864,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          9.028805411348356e-18,
+          0.02345826974867765,
+          1.594615141248252
+        ],
+        "final_error_m": 0.018748230746994447,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 15.18455119525844,
+        "force_margin_N": 14.81544880474156,
+        "max_att_deg": 13.50579642843817,
+        "att_margin_deg": 1.4942035715618296,
+        "max_qvel_rad_s": 3.0583395790217347,
+        "qvel_margin_rad_s": 4.941660420978265,
+        "max_tau_Nm": 1.5809983632753197,
+        "tau_margin_Nm": 3.4190016367246803,
+        "max_base_y_m": 0.148,
+        "base_y_margin_m": 0.152,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.00551302370565462,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14177469666670725,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.272784985253455,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.35927846161712523,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.511691773569304,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077321,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.5809983632753197,
+              "t_s": 0.7925
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.0583395790217347,
+              "t_s": 0.7975
+            },
+            "base_attitude_deg": {
+              "value": 13.50579642843817,
+              "t_s": 3.855
+            },
+            "base_pos_error_m": {
+              "value": 0.09958033332793653,
+              "t_s": 2.9475000000000002
+            },
+            "base_y_abs_m": {
+              "value": 0.148,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.00286331960608667,
+              "t_s": 3.165
+            },
+            "contact_normal_max_N": {
+              "value": 15.18455119525844,
+              "t_s": 3.1225
+            },
+            "alloc_qp_residual": {
+              "value": 1.152616199882751e-15,
+              "t_s": 0.265
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.35927846161712523,
+            "joint_torque_margin_Nm": 3.4190016367246803,
+            "joint_velocity_hard_margin_rad_s": 4.941660420978265,
+            "attitude_hard_margin_deg": 1.4942035715618296,
+            "base_y_margin_m": 0.152,
+            "wall_clearance_margin_m": -0.007863319606086671,
+            "contact_force_margin_N": 14.81544880474156,
+            "alloc_qp_margin": 0.0009999999999988473
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.152616199882751e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.171277874789455e-15,
+        "max_r_inj_world": 4.882746683670905e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_nominal_+0.0",
+      "variant": "nominal",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.007021602155684346,
+      "final_base_pos": [
+        7.071529034509906e-18,
+        0.022578829171666814,
+        1.5936512079969414
+      ],
+      "final_base_error_m": 0.01822069059539401,
+      "final_force_N": 4.687571935896637,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1275,
+      "contact_impulse_Ns": 5.5811053436241185,
+      "max_force_N": 25.805852857429247,
+      "max_penetration_m": 0.0013819295291188222,
+      "pre_contact_ee_speed_m_s": 0.028134645987709404,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 128,
+        "duration_s": 0.32,
+        "start_s": 3.48,
+        "end_s": 3.7975,
+        "min_force_N": 5.001710756675019,
+        "max_force_N": 5.1998485899907685,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 244,
+        "duration_s": 0.61,
+        "start_s": 3.48,
+        "end_s": 4.0875,
+        "min_force_N": 5.001710756675019,
+        "max_force_N": 5.234439302455941,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 271,
+        "mean_force_N": 5.129695327649569,
+        "mean_error_N": -4.870304672350431,
+        "mae_N": 5.399682703061564,
+        "rmse_N": 5.579951472979722,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.687571935896637,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          7.071529034509906e-18,
+          0.022578829171666814,
+          1.5936512079969414
+        ],
+        "final_error_m": 0.01822069059539401,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 25.805852857429247,
+        "force_margin_N": 4.194147142570753,
+        "max_att_deg": 13.702642123822862,
+        "att_margin_deg": 1.2973578761771378,
+        "max_qvel_rad_s": 3.1378581641190135,
+        "qvel_margin_rad_s": 4.862141835880987,
+        "max_tau_Nm": 1.7210992551476196,
+        "tau_margin_Nm": 3.2789007448523804,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.007021602155684346,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14734439011506437,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.292022871762352,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.536462060898506,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7210992551476196,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1378581641190135,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.702642123822862,
+              "t_s": 3.8575
+            },
+            "base_pos_error_m": {
+              "value": 0.09988191681528945,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0013819295291188222,
+              "t_s": 3.1425
+            },
+            "contact_normal_max_N": {
+              "value": 25.805852857429247,
+              "t_s": 3.1225
+            },
+            "alloc_qp_residual": {
+              "value": 1.342353379103517e-15,
+              "t_s": 0.1625
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2789007448523804,
+            "joint_velocity_hard_margin_rad_s": 4.862141835880987,
+            "attitude_hard_margin_deg": 1.2973578761771378,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.006381929529118822,
+            "contact_force_margin_N": 4.194147142570753,
+            "alloc_qp_margin": 0.0009999999999986576
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.342353379103517e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.4031719930553134e-15,
+        "max_r_inj_world": 4.882746683670905e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_nominal_-0.002",
+      "variant": "nominal",
+      "offset_m": -0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.006462332451999853,
+      "final_base_pos": [
+        5.76616787378102e-18,
+        0.022562524763114367,
+        1.594004492625372
+      ],
+      "final_base_error_m": 0.01808523873138285,
+      "final_force_N": 4.678771811973539,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.125,
+      "contact_impulse_Ns": 5.557292490650469,
+      "max_force_N": 28.385618529377812,
+      "max_penetration_m": 0.001573860309430311,
+      "pre_contact_ee_speed_m_s": 0.027939460029943505,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 122,
+        "duration_s": 0.305,
+        "start_s": 3.495,
+        "end_s": 3.7975,
+        "min_force_N": 5.000861030549097,
+        "max_force_N": 5.186870675776966,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 237,
+        "duration_s": 0.5925,
+        "start_s": 3.495,
+        "end_s": 4.085,
+        "min_force_N": 5.000041093297984,
+        "max_force_N": 5.222881583308093,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 270,
+        "mean_force_N": 5.116892468613986,
+        "mean_error_N": -4.883107531386014,
+        "mae_N": 5.474048420034262,
+        "rmse_N": 5.710912892690353,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.678771811973539,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          5.76616787378102e-18,
+          0.022562524763114367,
+          1.594004492625372
+        ],
+        "final_error_m": 0.01808523873138285,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 28.385618529377812,
+        "force_margin_N": 1.6143814706221882,
+        "max_att_deg": 13.683582887234339,
+        "att_margin_deg": 1.3164171127656612,
+        "max_qvel_rad_s": 3.1393811016613613,
+        "qvel_margin_rad_s": 4.860618898338639,
+        "max_tau_Nm": 1.648572483818521,
+        "tau_margin_Nm": 3.351427516181479,
+        "max_base_y_m": 0.152,
+        "base_y_margin_m": 0.148,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.006462332451999853,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14469711713228647,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.31129785280716,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.3592784616171245,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.56128753191786,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077328,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.648572483818521,
+              "t_s": 0.8
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1393811016613613,
+              "t_s": 0.805
+            },
+            "base_attitude_deg": {
+              "value": 13.683582887234339,
+              "t_s": 3.86
+            },
+            "base_pos_error_m": {
+              "value": 0.0998766273397218,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.152,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.001573860309430311,
+              "t_s": 3.145
+            },
+            "contact_normal_max_N": {
+              "value": 28.385618529377812,
+              "t_s": 3.125
+            },
+            "alloc_qp_residual": {
+              "value": 1.3614075330312166e-15,
+              "t_s": 2.44
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.3592784616171245,
+            "joint_torque_margin_Nm": 3.351427516181479,
+            "joint_velocity_hard_margin_rad_s": 4.860618898338639,
+            "attitude_hard_margin_deg": 1.3164171127656612,
+            "base_y_margin_m": 0.148,
+            "wall_clearance_margin_m": -0.006573860309430311,
+            "contact_force_margin_N": 1.6143814706221882,
+            "alloc_qp_margin": 0.0009999999999986387
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.3614075330312166e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.406473277741312e-15,
+        "max_r_inj_world": 4.884990069572508e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_nominal_+0.002",
+      "variant": "nominal",
+      "offset_m": 0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.007031610680613647,
+      "final_base_pos": [
+        3.947233521577847e-18,
+        0.022570170515756643,
+        1.5936455423490312
+      ],
+      "final_base_error_m": 0.018214550597666804,
+      "final_force_N": 4.6852352914148625,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.125,
+      "contact_impulse_Ns": 5.565725574418918,
+      "max_force_N": 25.714877499507885,
+      "max_penetration_m": 0.0013723854031307964,
+      "pre_contact_ee_speed_m_s": 0.028290671618788073,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 126,
+        "duration_s": 0.315,
+        "start_s": 3.485,
+        "end_s": 3.7975,
+        "min_force_N": 5.0040408608808296,
+        "max_force_N": 5.19721449421004,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 242,
+        "duration_s": 0.605,
+        "start_s": 3.485,
+        "end_s": 4.0875,
+        "min_force_N": 5.001303917670267,
+        "max_force_N": 5.231991189479654,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 270,
+        "mean_force_N": 5.127082383716384,
+        "mean_error_N": -4.872917616283616,
+        "mae_N": 5.401089895025468,
+        "rmse_N": 5.579141412357606,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.6852352914148625,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          3.947233521577847e-18,
+          0.022570170515756643,
+          1.5936455423490312
+        ],
+        "final_error_m": 0.018214550597666804,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 25.714877499507885,
+        "force_margin_N": 4.285122500492115,
+        "max_att_deg": 13.695403052723792,
+        "att_margin_deg": 1.3045969472762078,
+        "max_qvel_rad_s": 3.0583395790217347,
+        "qvel_margin_rad_s": 4.941660420978265,
+        "max_tau_Nm": 1.5809983632753197,
+        "tau_margin_Nm": 3.4190016367246803,
+        "max_base_y_m": 0.148,
+        "base_y_margin_m": 0.152,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.007031610680613647,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14177469666670725,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.272784985253455,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.35927846161712523,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.511691773569304,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077321,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.5809983632753197,
+              "t_s": 0.7925
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.0583395790217347,
+              "t_s": 0.7975
+            },
+            "base_attitude_deg": {
+              "value": 13.695403052723792,
+              "t_s": 3.8575
+            },
+            "base_pos_error_m": {
+              "value": 0.09988911322836225,
+              "t_s": 2.9475000000000002
+            },
+            "base_y_abs_m": {
+              "value": 0.148,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0013723854031307964,
+              "t_s": 3.145
+            },
+            "contact_normal_max_N": {
+              "value": 25.714877499507885,
+              "t_s": 3.125
+            },
+            "alloc_qp_residual": {
+              "value": 1.152616199882751e-15,
+              "t_s": 0.265
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.35927846161712523,
+            "joint_torque_margin_Nm": 3.4190016367246803,
+            "joint_velocity_hard_margin_rad_s": 4.941660420978265,
+            "attitude_hard_margin_deg": 1.3045969472762078,
+            "base_y_margin_m": 0.152,
+            "wall_clearance_margin_m": -0.0063723854031307965,
+            "contact_force_margin_N": 4.285122500492115,
+            "alloc_qp_margin": 0.0009999999999988473
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.152616199882751e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.1682812524156584e-15,
+        "max_r_inj_world": 4.77611011625998e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_stiff_+0.0",
+      "variant": "stiff",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": false,
+      "final_ee_error_m": 0.00927793028411377,
+      "final_base_pos": [
+        6.125017792497729e-18,
+        0.022436019449293156,
+        1.5922798642243121
+      ],
+      "final_base_error_m": 0.018612610004561245,
+      "final_force_N": 4.747908135817061,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.12,
+      "contact_impulse_Ns": 5.642940239324348,
+      "max_force_N": 51.15283126663354,
+      "max_penetration_m": 0.0008503816058066521,
+      "pre_contact_ee_speed_m_s": 0.028134645987709404,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 139,
+        "duration_s": 0.34750000000000003,
+        "start_s": 3.4525,
+        "end_s": 3.7975,
+        "min_force_N": 5.002943823014232,
+        "max_force_N": 5.264537930105178,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 264,
+        "duration_s": 0.66,
+        "start_s": 3.4525,
+        "end_s": 4.11,
+        "min_force_N": 5.002943823014232,
+        "max_force_N": 5.296754886210365,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 273,
+        "mean_force_N": 5.159462353758381,
+        "mean_error_N": -4.840537646241619,
+        "mae_N": 5.573903994265306,
+        "rmse_N": 6.253465417657183,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.747908135817061,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          6.125017792497729e-18,
+          0.022436019449293156,
+          1.5922798642243121
+        ],
+        "final_error_m": 0.018612610004561245,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 51.15283126663354,
+        "force_margin_N": -21.15283126663354,
+        "max_att_deg": 13.813552110368825,
+        "att_margin_deg": 1.1864478896311752,
+        "max_qvel_rad_s": 3.1378581641190135,
+        "qvel_margin_rad_s": 4.862141835880987,
+        "max_tau_Nm": 1.7210992551476196,
+        "tau_margin_Nm": 3.2789007448523804,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.00927793028411377,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": false,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14734439011506437,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.292022871762352,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.536462060898506,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7210992551476196,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1378581641190135,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.813552110368825,
+              "t_s": 3.855
+            },
+            "base_pos_error_m": {
+              "value": 0.10000428358496684,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0008503816058066521,
+              "t_s": 3.1275
+            },
+            "contact_normal_max_N": {
+              "value": 51.15283126663354,
+              "t_s": 3.1175
+            },
+            "alloc_qp_residual": {
+              "value": 1.342353379103517e-15,
+              "t_s": 0.1625
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2789007448523804,
+            "joint_velocity_hard_margin_rad_s": 4.862141835880987,
+            "attitude_hard_margin_deg": 1.1864478896311752,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.005850381605806652,
+            "contact_force_margin_N": -21.15283126663354,
+            "alloc_qp_margin": 0.0009999999999986576
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 2,
+            "allocation": 0
+          },
+          "first_violations_s": {
+            "first_contact_force": 3.1175
+          },
+          "max_alloc_qp_residual": 1.342353379103517e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.884146734726096e-15,
+        "max_r_inj_world": 4.891705305075524e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_stiff_-0.002",
+      "variant": "stiff",
+      "offset_m": -0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": false,
+      "final_ee_error_m": 0.009389655670571411,
+      "final_base_pos": [
+        7.19771686442522e-18,
+        0.022449925436019105,
+        1.5922083520242722
+      ],
+      "final_base_error_m": 0.01865501944422121,
+      "final_force_N": 4.752686548012303,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.12,
+      "contact_impulse_Ns": 5.6570692605659465,
+      "max_force_N": 43.309924922302486,
+      "max_penetration_m": 0.0006443963640537925,
+      "pre_contact_ee_speed_m_s": 0.027939460029943505,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 141,
+        "duration_s": 0.3525,
+        "start_s": 3.4475000000000002,
+        "end_s": 3.7975,
+        "min_force_N": 5.004227932015832,
+        "max_force_N": 5.27037326306364,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 267,
+        "duration_s": 0.6675,
+        "start_s": 3.4475000000000002,
+        "end_s": 4.1125,
+        "min_force_N": 5.004134660385446,
+        "max_force_N": 5.30217780754011,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 273,
+        "mean_force_N": 5.172556895587839,
+        "mean_error_N": -4.827443104412161,
+        "mae_N": 5.505497563328236,
+        "rmse_N": 6.012157167819003,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.752686548012303,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          7.19771686442522e-18,
+          0.022449925436019105,
+          1.5922083520242722
+        ],
+        "final_error_m": 0.01865501944422121,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 43.309924922302486,
+        "force_margin_N": -13.309924922302486,
+        "max_att_deg": 13.82584880928965,
+        "att_margin_deg": 1.1741511907103508,
+        "max_qvel_rad_s": 3.1393811016613613,
+        "qvel_margin_rad_s": 4.860618898338639,
+        "max_tau_Nm": 1.648572483818521,
+        "tau_margin_Nm": 3.351427516181479,
+        "max_base_y_m": 0.152,
+        "base_y_margin_m": 0.148,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.009389655670571411,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": false,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14469711713228647,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.31129785280716,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.3592784616171245,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.56128753191786,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077328,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.648572483818521,
+              "t_s": 0.8
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1393811016613613,
+              "t_s": 0.805
+            },
+            "base_attitude_deg": {
+              "value": 13.82584880928965,
+              "t_s": 3.8525
+            },
+            "base_pos_error_m": {
+              "value": 0.1000316567298849,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.152,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0006443963640537925,
+              "t_s": 3.13
+            },
+            "contact_normal_max_N": {
+              "value": 43.309924922302486,
+              "t_s": 3.1175
+            },
+            "alloc_qp_residual": {
+              "value": 1.3614075330312166e-15,
+              "t_s": 2.44
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.3592784616171245,
+            "joint_torque_margin_Nm": 3.351427516181479,
+            "joint_velocity_hard_margin_rad_s": 4.860618898338639,
+            "attitude_hard_margin_deg": 1.1741511907103508,
+            "base_y_margin_m": 0.148,
+            "wall_clearance_margin_m": -0.005644396364053793,
+            "contact_force_margin_N": -13.309924922302486,
+            "alloc_qp_margin": 0.0009999999999986387
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 2,
+            "allocation": 0
+          },
+          "first_violations_s": {
+            "first_contact_force": 3.1175
+          },
+          "max_alloc_qp_residual": 1.3614075330312166e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.639724150300645e-15,
+        "max_r_inj_world": 4.891705305075524e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "repeat_stiff_+0.002",
+      "variant": "stiff",
+      "offset_m": 0.002,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": false,
+      "final_ee_error_m": 0.009288433569364065,
+      "final_base_pos": [
+        3.3883007785410707e-18,
+        0.022427756399712475,
+        1.5922737370632651
+      ],
+      "final_base_error_m": 0.018607634876457856,
+      "final_force_N": 4.745647953750431,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1175,
+      "contact_impulse_Ns": 5.627682988180656,
+      "max_force_N": 50.373043114596044,
+      "max_penetration_m": 0.0008345521649700399,
+      "pre_contact_ee_speed_m_s": 0.028290671618788073,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 138,
+        "duration_s": 0.34500000000000003,
+        "start_s": 3.455,
+        "end_s": 3.7975,
+        "min_force_N": 5.001276623694845,
+        "max_force_N": 5.261987852310015,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 263,
+        "duration_s": 0.6575,
+        "start_s": 3.455,
+        "end_s": 4.11,
+        "min_force_N": 5.001276623694845,
+        "max_force_N": 5.294390664351536,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 272,
+        "mean_force_N": 5.157000939389003,
+        "mean_error_N": -4.842999060610997,
+        "mae_N": 5.573232187347588,
+        "rmse_N": 6.237775339962675,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.745647953750431,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          3.3883007785410707e-18,
+          0.022427756399712475,
+          1.5922737370632651
+        ],
+        "final_error_m": 0.018607634876457856,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 50.373043114596044,
+        "force_margin_N": -20.373043114596044,
+        "max_att_deg": 13.80654805294878,
+        "att_margin_deg": 1.1934519470512193,
+        "max_qvel_rad_s": 3.0583395790217347,
+        "qvel_margin_rad_s": 4.941660420978265,
+        "max_tau_Nm": 1.5809983632753197,
+        "tau_margin_Nm": 3.4190016367246803,
+        "max_base_y_m": 0.148,
+        "base_y_margin_m": 0.152,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.009288433569364065,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": false,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14177469666670725,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.272784985253455,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.35927846161712523,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.511691773569304,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.966456504077321,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.5809983632753197,
+              "t_s": 0.7925
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.0583395790217347,
+              "t_s": 0.7975
+            },
+            "base_attitude_deg": {
+              "value": 13.80654805294878,
+              "t_s": 3.855
+            },
+            "base_pos_error_m": {
+              "value": 0.10001289863250307,
+              "t_s": 2.9475000000000002
+            },
+            "base_y_abs_m": {
+              "value": 0.148,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0008345521649700399,
+              "t_s": 3.13
+            },
+            "contact_normal_max_N": {
+              "value": 50.373043114596044,
+              "t_s": 3.12
+            },
+            "alloc_qp_residual": {
+              "value": 1.334626737727165e-15,
+              "t_s": 3.4450000000000003
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.35927846161712523,
+            "joint_torque_margin_Nm": 3.4190016367246803,
+            "joint_velocity_hard_margin_rad_s": 4.941660420978265,
+            "attitude_hard_margin_deg": 1.1934519470512193,
+            "base_y_margin_m": 0.152,
+            "wall_clearance_margin_m": -0.00583455216497004,
+            "contact_force_margin_N": -20.373043114596044,
+            "alloc_qp_margin": 0.0009999999999986654
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 2,
+            "allocation": 0
+          },
+          "first_violations_s": {
+            "first_contact_force": 3.12
+          },
+          "max_alloc_qp_residual": 1.334626737727165e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.1682812524156584e-15,
+        "max_r_inj_world": 4.891705305075524e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    }
+  ],
+  "variant_safety": {
+    "soft": {
+      "n": 3,
+      "hold_dwell_pass": 3,
+      "full_task_pass": 0,
+      "max_force_N": 15.19153338533319,
+      "min_force_margin_N": 14.80846661466681,
+      "max_att_deg": 13.520424545875354,
+      "max_qvel_rad_s": 3.1393811016613613,
+      "max_tau_Nm": 1.7210992551476196,
+      "max_base_y_m": 0.152,
+      "retreat_pass": 0,
+      "base_final_error_max_m": 0.018769489466733565
+    },
+    "nominal": {
+      "n": 3,
+      "hold_dwell_pass": 3,
+      "full_task_pass": 0,
+      "max_force_N": 28.385618529377812,
+      "min_force_margin_N": 1.6143814706221882,
+      "max_att_deg": 13.702642123822862,
+      "max_qvel_rad_s": 3.1393811016613613,
+      "max_tau_Nm": 1.7210992551476196,
+      "max_base_y_m": 0.152,
+      "retreat_pass": 0,
+      "base_final_error_max_m": 0.01822069059539401
+    },
+    "stiff": {
+      "n": 3,
+      "hold_dwell_pass": 3,
+      "full_task_pass": 0,
+      "max_force_N": 51.15283126663354,
+      "min_force_margin_N": -21.15283126663354,
+      "max_att_deg": 13.82584880928965,
+      "max_qvel_rad_s": 3.1393811016613613,
+      "max_tau_Nm": 1.7210992551476196,
+      "max_base_y_m": 0.152,
+      "retreat_pass": 0,
+      "base_final_error_max_m": 0.01865501944422121
+    }
+  },
+  "dt_sensitivity": [
+    {
+      "label": "dt_0.0025",
+      "variant": "nominal",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.0025,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.007021602155684346,
+      "final_base_pos": [
+        7.071529034509906e-18,
+        0.022578829171666814,
+        1.5936512079969414
+      ],
+      "final_base_error_m": 0.01822069059539401,
+      "final_force_N": 4.687571935896637,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.1275,
+      "contact_impulse_Ns": 5.5811053436241185,
+      "max_force_N": 25.805852857429247,
+      "max_penetration_m": 0.0013819295291188222,
+      "pre_contact_ee_speed_m_s": 0.028134645987709404,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 128,
+        "duration_s": 0.32,
+        "start_s": 3.48,
+        "end_s": 3.7975,
+        "min_force_N": 5.001710756675019,
+        "max_force_N": 5.1998485899907685,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 244,
+        "duration_s": 0.61,
+        "start_s": 3.48,
+        "end_s": 4.0875,
+        "min_force_N": 5.001710756675019,
+        "max_force_N": 5.234439302455941,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 271,
+        "mean_force_N": 5.129695327649569,
+        "mean_error_N": -4.870304672350431,
+        "mae_N": 5.399682703061564,
+        "rmse_N": 5.579951472979722,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.687571935896637,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          7.071529034509906e-18,
+          0.022578829171666814,
+          1.5936512079969414
+        ],
+        "final_error_m": 0.01822069059539401,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 25.805852857429247,
+        "force_margin_N": 4.194147142570753,
+        "max_att_deg": 13.702642123822862,
+        "att_margin_deg": 1.2973578761771378,
+        "max_qvel_rad_s": 3.1378581641190135,
+        "qvel_margin_rad_s": 4.862141835880987,
+        "max_tau_Nm": 1.7210992551476196,
+        "tau_margin_Nm": 3.2789007448523804,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.007021602155684346,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14734439011506437,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.292022871762352,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.536462060898506,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7210992551476196,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1378581641190135,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.702642123822862,
+              "t_s": 3.8575
+            },
+            "base_pos_error_m": {
+              "value": 0.09988191681528945,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0013819295291188222,
+              "t_s": 3.1425
+            },
+            "contact_normal_max_N": {
+              "value": 25.805852857429247,
+              "t_s": 3.1225
+            },
+            "alloc_qp_residual": {
+              "value": 1.342353379103517e-15,
+              "t_s": 0.1625
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2789007448523804,
+            "joint_velocity_hard_margin_rad_s": 4.862141835880987,
+            "attitude_hard_margin_deg": 1.2973578761771378,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.006381929529118822,
+            "contact_force_margin_N": 4.194147142570753,
+            "alloc_qp_margin": 0.0009999999999986576
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.342353379103517e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.4031719930553134e-15,
+        "max_r_inj_world": 4.882746683670905e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "dt_0.00125",
+      "variant": "nominal",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.00125,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.006310621590763298,
+      "final_base_pos": [
+        2.737611447020588e-18,
+        0.022551577525188923,
+        1.5940959346071673
+      ],
+      "final_base_error_m": 0.01804478551439098,
+      "final_force_N": 4.673891363210315,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.125,
+      "contact_impulse_Ns": 5.541442659382994,
+      "max_force_N": 26.842417072950497,
+      "max_penetration_m": 0.0016204763553489682,
+      "pre_contact_ee_speed_m_s": 0.028002554838300674,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 123,
+        "duration_s": 0.3075,
+        "start_s": 3.4925,
+        "end_s": 3.7975,
+        "min_force_N": 5.001930174224144,
+        "max_force_N": 5.182258097299716,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 237,
+        "duration_s": 0.5925,
+        "start_s": 3.4925,
+        "end_s": 4.0825000000000005,
+        "min_force_N": 5.00163560974955,
+        "max_force_N": 5.218048640217494,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 270,
+        "mean_force_N": 5.102751732350767,
+        "mean_error_N": -4.897248267649234,
+        "mae_N": 5.437047880982789,
+        "rmse_N": 5.638413900867674,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.673891363210315,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          2.737611447020588e-18,
+          0.022551577525188923,
+          1.5940959346071673
+        ],
+        "final_error_m": 0.01804478551439098,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 26.842417072950497,
+        "force_margin_N": 3.1575829270495035,
+        "max_att_deg": 13.6761882489582,
+        "att_margin_deg": 1.3238117510418004,
+        "max_qvel_rad_s": 3.1872497114926137,
+        "qvel_margin_rad_s": 4.812750288507386,
+        "max_tau_Nm": 1.7581633159177035,
+        "tau_margin_Nm": 3.2418366840822967,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.006310621590763298,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.14982492060257713,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.293361442145809,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.535430536741522,
+              "t_s": 0.1275
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7581633159177035,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.1872497114926137,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.6761882489582,
+              "t_s": 3.86
+            },
+            "base_pos_error_m": {
+              "value": 0.09986717723609174,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0016204763553489682,
+              "t_s": 3.145
+            },
+            "contact_normal_max_N": {
+              "value": 26.842417072950497,
+              "t_s": 3.125
+            },
+            "alloc_qp_residual": {
+              "value": 1.3345920819312172e-15,
+              "t_s": 2.1675
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2418366840822967,
+            "joint_velocity_hard_margin_rad_s": 4.812750288507386,
+            "attitude_hard_margin_deg": 1.3238117510418004,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.006620476355348968,
+            "contact_force_margin_N": 3.1575829270495035,
+            "alloc_qp_margin": 0.0009999999999986654
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.3345920819312172e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.639723634635308e-15,
+        "max_r_inj_world": 4.891714054254443e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "dt_0.000625",
+      "variant": "nominal",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.000625,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.006240186091975727,
+      "final_base_pos": [
+        -2.498320823283835e-18,
+        0.02255020903008172,
+        1.5941380732581103
+      ],
+      "final_base_error_m": 0.018029748004250164,
+      "final_force_N": 4.672677734010883,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.125,
+      "contact_impulse_Ns": 5.536559019106004,
+      "max_force_N": 26.01570175817617,
+      "max_penetration_m": 0.0016327821853695662,
+      "pre_contact_ee_speed_m_s": 0.02797087861302671,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 124,
+        "duration_s": 0.31,
+        "start_s": 3.49,
+        "end_s": 3.7975,
+        "min_force_N": 5.00112525887212,
+        "max_force_N": 5.181143872035165,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 238,
+        "duration_s": 0.595,
+        "start_s": 3.49,
+        "end_s": 4.0825000000000005,
+        "min_force_N": 5.000637517393624,
+        "max_force_N": 5.216829940812097,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 270,
+        "mean_force_N": 5.097861234117886,
+        "mean_error_N": -4.902138765882114,
+        "mae_N": 5.4182367961960916,
+        "rmse_N": 5.60409692268537,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.672677734010883,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          -2.498320823283835e-18,
+          0.02255020903008172,
+          1.5941380732581103
+        ],
+        "final_error_m": 0.018029748004250164,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 26.01570175817617,
+        "force_margin_N": 3.9842982418238293,
+        "max_att_deg": 13.675375103900075,
+        "att_margin_deg": 1.324624896099925,
+        "max_qvel_rad_s": 3.2123674799882167,
+        "qvel_margin_rad_s": 4.787632520011783,
+        "max_tau_Nm": 1.7767314969462176,
+        "tau_margin_Nm": 3.2232685030537827,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.006240186091975727,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.15107156261714336,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.2940102326224,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.53498622423864,
+              "t_s": 0.13
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7767314969462176,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.2123674799882167,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.675375103900075,
+              "t_s": 3.86
+            },
+            "base_pos_error_m": {
+              "value": 0.09985767942654387,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.0016327821853695662,
+              "t_s": 3.145
+            },
+            "contact_normal_max_N": {
+              "value": 26.01570175817617,
+              "t_s": 3.125
+            },
+            "alloc_qp_residual": {
+              "value": 1.1338545653320704e-15,
+              "t_s": 0.0025
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2232685030537827,
+            "joint_velocity_hard_margin_rad_s": 4.787632520011783,
+            "attitude_hard_margin_deg": 1.324624896099925,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.006632782185369566,
+            "contact_force_margin_N": 3.9842982418238293,
+            "alloc_qp_margin": 0.0009999999999988662
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.1338545653320704e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.876311894821218e-15,
+        "max_r_inj_world": 4.891705305075524e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    },
+    {
+      "label": "dt_0.0005",
+      "variant": "nominal",
+      "offset_m": 0.0,
+      "dt_phys_s": 0.0005,
+      "task_success": true,
+      "safety_ok": true,
+      "final_ee_error_m": 0.006236659145160736,
+      "final_base_pos": [
+        -9.015687809975635e-19,
+        0.022550552586040825,
+        1.594139697341541
+      ],
+      "final_base_error_m": 0.01802954493985045,
+      "final_force_N": 4.672687502447906,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "contact_duration_s": 1.125,
+      "contact_impulse_Ns": 5.536607024549948,
+      "max_force_N": 25.491892269051192,
+      "max_penetration_m": 0.001612527273566769,
+      "pre_contact_ee_speed_m_s": 0.02796791856562093,
+      "hold_window": {
+        "window": [
+          3.05,
+          3.8
+        ],
+        "samples": 124,
+        "duration_s": 0.31,
+        "start_s": 3.49,
+        "end_s": 3.7975,
+        "min_force_N": 5.00253504927783,
+        "max_force_N": 5.181276082661617,
+        "pass": true
+      },
+      "full_window": {
+        "window": [
+          0.0,
+          4.2
+        ],
+        "samples": 238,
+        "duration_s": 0.595,
+        "start_s": 3.49,
+        "end_s": 4.0825000000000005,
+        "min_force_N": 5.000711677958549,
+        "max_force_N": 5.216902958204572,
+        "pass": true
+      },
+      "force_tracking": {
+        "target_N": 10.0,
+        "n_hold_samples": 300,
+        "n_contact_hold_samples": 270,
+        "mean_force_N": 5.098207179839501,
+        "mean_error_N": -4.901792820160499,
+        "mae_N": 5.409138666046194,
+        "rmse_N": 5.587753807862244,
+        "tolerance": "UNSPECIFIED; Task G only requires 5-30 N"
+      },
+      "retreat": {
+        "pass": false,
+        "final_force_N": 4.672687502447906,
+        "final_l2_contact": true,
+        "last_contact_t_s": 4.1975,
+        "final_window_contact_free": false
+      },
+      "base_target": {
+        "target": [
+          0.0,
+          0.0055,
+          1.6
+        ],
+        "final": [
+          -9.015687809975635e-19,
+          0.022550552586040825,
+          1.594139697341541
+        ],
+        "final_error_m": 0.01802954493985045,
+        "tolerance": "UNSPECIFIED in Task G",
+        "pass": "UNSPECIFIED"
+      },
+      "safety": {
+        "max_force_N": 25.491892269051192,
+        "force_margin_N": 4.508107730948808,
+        "max_att_deg": 13.675866269053486,
+        "att_margin_deg": 1.3241337309465138,
+        "max_qvel_rad_s": 3.217426094436981,
+        "qvel_margin_rad_s": 4.782573905563019,
+        "max_tau_Nm": 1.7804267161639498,
+        "tau_margin_Nm": 3.2195732838360502,
+        "max_base_y_m": 0.15,
+        "base_y_margin_m": 0.15,
+        "l1_contact_any": false,
+        "base_contact_any": false,
+        "actual_motor_legal": true
+      },
+      "explicit_constraints": {
+        "deadline_4_2_s": true,
+        "single_operation": true,
+        "approach_establish_hold_retreat_present": true,
+        "hold_dwell_5_30N_0_20s": true,
+        "final_ee_error_m": 0.006236659145160736,
+        "final_ee_tol_0_02": true,
+        "retreat_contact_released": false,
+        "no_l1_base_contact": true,
+        "force_never_over_30": true,
+        "attitude_under_15": true,
+        "qvel_under_8": true,
+        "tau_under_5": true,
+        "motor_actual_legal": true,
+        "base_y_under_0_30": true,
+        "applied_wrench_consistent": true
+      },
+      "applied_audit": {
+        "task_success": true,
+        "task_error": 0.15132115168824523,
+        "duration_s": 4.2,
+        "checker": {
+          "valid": true,
+          "checked_rows": 1680,
+          "stride": 1,
+          "worst": {
+            "motor_actual_max_N": {
+              "value": 8.294138334937486,
+              "t_s": 0.1625
+            },
+            "motor_actual_min_N": {
+              "value": 0.36349734546815077,
+              "t_s": 0.0
+            },
+            "motor_command_max_N": {
+              "value": 8.534944692070784,
+              "t_s": 0.13
+            },
+            "motor_command_lag_N": {
+              "value": 4.9093776545318555,
+              "t_s": 0.0
+            },
+            "joint_torque_abs_max_Nm": {
+              "value": 1.7804267161639498,
+              "t_s": 0.7975
+            },
+            "joint_velocity_abs_max_rad_s": {
+              "value": 3.217426094436981,
+              "t_s": 0.8
+            },
+            "base_attitude_deg": {
+              "value": 13.675866269053486,
+              "t_s": 3.86
+            },
+            "base_pos_error_m": {
+              "value": 0.09985705863697004,
+              "t_s": 2.945
+            },
+            "base_y_abs_m": {
+              "value": 0.15,
+              "t_s": 0.0
+            },
+            "wall_clearance_min_m": {
+              "value": -0.001612527273566769,
+              "t_s": 3.145
+            },
+            "contact_normal_max_N": {
+              "value": 25.491892269051192,
+              "t_s": 3.125
+            },
+            "alloc_qp_residual": {
+              "value": 1.3491905928841934e-15,
+              "t_s": 1.57
+            }
+          },
+          "margins": {
+            "motor_min_margin_N": 0.36349734546815077,
+            "joint_torque_margin_Nm": 3.2195732838360502,
+            "joint_velocity_hard_margin_rad_s": 4.782573905563019,
+            "attitude_hard_margin_deg": 1.3241337309465138,
+            "base_y_margin_m": 0.15,
+            "wall_clearance_margin_m": -0.006612527273566769,
+            "contact_force_margin_N": 4.508107730948808,
+            "alloc_qp_margin": 0.0009999999999986508
+          },
+          "violation_step_counts": {
+            "motor_bounds": 0,
+            "joint_torque": 0,
+            "joint_velocity_hard": 0,
+            "attitude_hard": 0,
+            "base_y": 0,
+            "wall_clearance": 0,
+            "base_contact": 0,
+            "l1_contact": 0,
+            "contact_force": 0,
+            "allocation": 0
+          },
+          "first_violations_s": {},
+          "max_alloc_qp_residual": 1.3491905928841934e-15,
+          "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+        },
+        "max_r_cmd_opt": null,
+        "max_r_cmd_pinv": null,
+        "max_r_actual_des": null,
+        "max_r_track": null,
+        "max_r_inj_body": 6.8838920834635636e-15,
+        "max_r_inj_world": 4.882746683670905e-16,
+        "max_motor_update_err": 0.0,
+        "max_cmd_order_err": 0.0,
+        "max_tau_consistency_err": 0.0,
+        "max_extra_xfrc": 0.0,
+        "max_extra_qfrc": 0.0,
+        "all_actual_motor_legal": true,
+        "all_cmd_legal": true,
+        "desired_alloc_points_over_1e-3": null,
+        "actual_des_points_over_1e-3": null,
+        "cmd_shortfall_points_over_1e-3": null,
+        "cmd_tracking_points_over_1e-3": null,
+        "desired_alloc_violation_points": [],
+        "applied_wrench_consistent_body": true,
+        "applied_wrench_consistent_world": true
+      },
+      "FULL_TASK_G_PASS": "FAIL"
+    }
+  ],
+  "criteria": {
+    "force_N": [
+      5.0,
+      30.0
+    ],
+    "sustained_s": 0.2,
+    "final_ee_tol_m": 0.02,
+    "base_target_tolerance": "UNSPECIFIED"
+  },
+  "summary": {
+    "CONTACT_DWELL_PASS": true,
+    "FORCE_TRACKING_PASS": "UNSPECIFIED_TOLERANCE",
+    "RETREAT_PASS": false,
+    "BASE_TARGET_PASS": "UNSPECIFIED",
+    "FULL_TASK_G_PASS": "FAIL"
+  }
+}

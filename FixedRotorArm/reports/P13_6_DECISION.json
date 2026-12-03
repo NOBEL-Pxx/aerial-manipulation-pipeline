@@ -1,0 +1,47 @@
+{
+  "stage": "P13.6",
+  "verdict": {
+    "FULL_DYNAMIC_WITNESS_FOUND": false,
+    "NECESSARY_CONDITION_VIOLATION": true,
+    "NO_WITNESS_FOUND": true,
+    "MODEL_OR_TASK_INCONSISTENCY": false,
+    "UNRESOLVED": true,
+    "PRIMARY_VERDICT": "UNRESOLVED",
+    "SECONDARY_STATUS": "NO_WITNESS_FOUND_IN_EXPLORATORY_SET",
+    "necessary_condition_scope": "Point-mass 10 N and strict 8-12 N friction-direction bounds only; the full multi-body task has no rigorous infeasibility proof.",
+    "not_physical_infeasibility_proof": true,
+    "finite_search_scope": "14 exploratory parameter-sweep candidates, not global optimization and not a formally gated P13.4 search"
+  },
+  "acceptance": {
+    "stage": "P13.6",
+    "P13_COMPLETE": true,
+    "certified": false,
+    "PX4_NATIVE_BASELINE": false,
+    "P12_COMPLETE": true,
+    "STATIC_CASE": "ANALYTICAL_CONSTRAINT_VIOLATION",
+    "FULL_TASK_G_V2": "UNRESOLVED",
+    "FINAL_VERDICT": "UNRESOLVED",
+    "VERDICT_FLAGS": {
+      "FULL_DYNAMIC_WITNESS_FOUND": false,
+      "NECESSARY_CONDITION_VIOLATION": true,
+      "NO_WITNESS_FOUND": true,
+      "MODEL_OR_TASK_INCONSISTENCY": false,
+      "UNRESOLVED": true,
+      "PRIMARY_VERDICT": "UNRESOLVED",
+      "SECONDARY_STATUS": "NO_WITNESS_FOUND_IN_EXPLORATORY_SET",
+      "necessary_condition_scope": "Point-mass 10 N and strict 8-12 N friction-direction bounds only; the full multi-body task has no rigorous infeasibility proof.",
+      "not_physical_infeasibility_proof": true,
+      "finite_search_scope": "14 exploratory parameter-sweep candidates, not global optimization and not a formally gated P13.4 search"
+    },
+    "FORMAL_P13_4_SEARCH": false,
+    "P13_4_GATE_STATUS": "EXPLORATORY_CANDIDATE_REPLAY_ONLY",
+    "P13_5_TRIGGERED": false,
+    "P13_6_METHOD_GATE": "NOT_TRIGGERED_NO_FULL_WITNESS",
+    "D_contact_aware_MPC": "NOT_REPRODUCED",
+    "D_hybrid": "NOT_AN_ADVANCED_BASELINE",
+    "validation_pass": true
+  },
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "P12_files_edited": false,
+  "P11_files_edited": false
+}

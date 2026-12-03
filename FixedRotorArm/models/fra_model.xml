@@ -1,0 +1,30 @@
+<mujoco model="fra_fixed_rotor_arm">
+  <compiler angle="radian"/>
+  <option timestep="0.0025" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <worldbody>
+    <body name="base" pos="0 0 1.6">
+      <freejoint name="free"/>
+      <inertial pos="0 0 0" mass="1.60" diaginertia="0.035 0.035 0.055"/>
+      <geom name="base_geom" type="box" size="0.25 0.20 0.10" mass="0"
+            contype="1" conaffinity="2" rgba="0.2 0.4 0.8 0.6"/>
+      <body name="arm_base" pos="0 0 -0.08">
+        <joint name="j0" type="hinge" axis="0 0 1" pos="0 0 0" damping="0.03" armature="0.002"/>
+        <joint name="j1" type="hinge" axis="1 0 0" pos="0 0 0" damping="0.03" armature="0.002"/>
+        <inertial pos="0 0.105 0" mass="0.30" diaginertia="0.00225 0.00225 0.0001"/>
+        <geom name="l1_geom" type="capsule" fromto="0 0 0 0 0.21 0" size="0.025" mass="0"
+              contype="1" conaffinity="2" rgba="0.8 0.4 0.2 0.6"/>
+        <body name="l2" pos="0 0.21 0">
+          <joint name="j2" type="hinge" axis="1 0 0" pos="0 0 0" damping="0.03" armature="0.002"/>
+          <inertial pos="0 0.105 0" mass="0.25" diaginertia="0.0013 0.0013 0.0001"/>
+          <geom name="l2_geom" type="capsule" fromto="0 0 0 0 0.21 0" size="0.025" mass="0"
+                contype="1" conaffinity="2" rgba="0.2 0.8 0.4 0.6"/>
+          <site name="ee_site" pos="0 0.21 0" size="0.01" rgba="1 1 0 1"/>
+        </body>
+      </body>
+    </body>
+    <body name="wall" pos="0 0.475 1.60">
+      <geom name="wall_geom" type="box" size="0.18 0.025 0.22"
+            contype="2" conaffinity="1" rgba="0.7 0.7 0.7 0.5"/>
+    </body>
+  </worldbody>
+</mujoco>

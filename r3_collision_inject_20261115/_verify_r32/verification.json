@@ -1,0 +1,22 @@
+{
+ "pages": 24,
+ "bytes": 869525,
+ "words": 27952,
+ "abstract_words": 503,
+ "checks": {
+  "frames_3595": true,
+  "frames_27411": true,
+  "segments_3642": true,
+  "segments_27410": true,
+  "queries_532": true,
+  "queries_954": true,
+  "no_endpoint_witness": true,
+  "one_point_four": true,
+  "stop_5197": true,
+  "stop_27478": true,
+  "stop_1602": true,
+  "stop_67": true,
+  "geometry_conformance": true,
+  "no_old_1070_claim": true
+ }
+}

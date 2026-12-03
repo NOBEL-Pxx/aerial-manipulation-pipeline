@@ -1,0 +1,9 @@
+{
+  "physical_keyboard_acceptance": false,
+  "user_report": "User reported ascent/descent/resume; corresponding movement keys were not found in this run's log.",
+  "agent_input": [
+    "One LEFT_SHIFT press/release at 18:05:26, diagnostic only; no flight command.",
+    "Resume button clicked through computer-use at 18:08:09; actual odometry replanning and return then completed."
+  ],
+  "do_not_claim": "Do not classify this run as verified physical Ctrl+Up/Down or physical Enter acceptance."
+}

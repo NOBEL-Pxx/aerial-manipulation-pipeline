@@ -1,0 +1,30 @@
+{
+ "pdf": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\main.pdf",
+ "pages": 24,
+ "bytes": 872437,
+ "sha256": "a4eca11c3b593e180a5d52058b9a3f054e6a7dd4491f910bcda5a31f1e6d1f6f",
+ "words": 27817,
+ "abstract_words": 522,
+ "checks": {
+  "pages_24": true,
+  "frames_3595": true,
+  "frames_27411": true,
+  "segments_3642": true,
+  "segments_27410": true,
+  "queries_532": true,
+  "queries_954": true,
+  "stop_5197": true,
+  "stop_27478": true,
+  "stop_1602": true,
+  "handover_11_62": true,
+  "handover_89_40": true,
+  "exact_query_0339": true,
+  "sensing_166_0": true,
+  "decision_168_6": true,
+  "no_stale_163_1": true,
+  "no_old_1070_claim": true,
+  "negative_utility": true,
+  "failure_analysis_not_method": true
+ },
+ "all_checks_pass": true
+}

@@ -1,0 +1,83 @@
+{
+  "trajectory_frames": {
+    "s2": 20575,
+    "run10": 20492
+  },
+  "s2_min_clearance_m": 0.2505227508544934,
+  "s2_min_clearance_frame": 1974,
+  "s2_clearance_at_first_contact_m": 0.2816983642578137,
+  "s2_clearance_at_first_contact_basis": "commanded trajectory only (collision_S2_static/flight.npy). Not the measured body pose: contact_probe.json puts the body at 0.2510 m on this same frame (f2205), and summary.json reports the measured run minimum obstacle_min_center_clearance_m = 0.25019 m. The 0.28 versus 0.25 gap is the tracking error, not a clearance difference.",
+  "contact_window": {
+    "frames": [
+      2205,
+      2407
+    ],
+    "clearance_min_m": 0.28169073486328244,
+    "clearance_max_m": 0.39452869998714274,
+    "basis": "same commanded trajectory; the measured body minimum over this window is 0.2502 m (summary.json), not 0.2817 m."
+  },
+  "run10_min_clearance_m": 3.4211171112060548,
+  "run10_min_clearance_frame": 18184,
+  "threshold_sweep": [
+    {
+      "theta_m": 0.1,
+      "s2_alarm_frame": null,
+      "s2_lead_frames": null,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 0.2,
+      "s2_alarm_frame": null,
+      "s2_lead_frames": null,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 0.25,
+      "s2_alarm_frame": null,
+      "s2_lead_frames": null,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 0.3,
+      "s2_alarm_frame": 1971,
+      "s2_lead_frames": 234,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 0.5,
+      "s2_alarm_frame": 1957,
+      "s2_lead_frames": 248,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 0.75,
+      "s2_alarm_frame": 1941,
+      "s2_lead_frames": 264,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 1.0,
+      "s2_alarm_frame": 1924,
+      "s2_lead_frames": 281,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 1.5,
+      "s2_alarm_frame": 1890,
+      "s2_lead_frames": 315,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 2.0,
+      "s2_alarm_frame": 1856,
+      "s2_lead_frames": 349,
+      "run10_alarm_frame": null
+    },
+    {
+      "theta_m": 3.0,
+      "s2_alarm_frame": 1788,
+      "s2_lead_frames": 417,
+      "run10_alarm_frame": null
+    }
+  ]
+}

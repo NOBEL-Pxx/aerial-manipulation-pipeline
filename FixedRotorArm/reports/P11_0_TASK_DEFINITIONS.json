@@ -1,0 +1,79 @@
+{
+  "stage": "P11.0",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "scope": {
+    "questions": [
+      "Why did the two P9.4 optima change on P10 replay?",
+      "Does the rotor wrench independently satisfy rigid-body mechanics?",
+      "Can mature position-force control complete approach, contact hold, true retreat and terminal target under frozen constraints?"
+    ],
+    "no_new_algorithm_claim": true,
+    "no_new_full_parameter_sweep": true,
+    "preserve_P9_P10": true,
+    "versioned_files_only": true,
+    "report_RMS_and_full_time_max_separately": true,
+    "do_not_treat_expected_allocation_residual_as_actual_thrust_excess": true
+  },
+  "task_R": {
+    "definition": "C2, 0.55 kg arm, 2 Hz, 3.0 s, six cycles, original path and phase 4.19, RMS task error",
+    "success": "task_error <= 0.12 and max_t base_attitude <= 15 deg, including t=0",
+    "status_P9_4": "NO_WITNESS_FOUND",
+    "status_P10_2": "still NO_WITNESS_FOUND for the original 3 s task",
+    "note": "Task R-12 must not be presented as Task R."
+  },
+  "task_R_12": {
+    "definition": "same path and phase, 0.5 Hz, 12.0 s, six cycles",
+    "status_P10_3": "TIME_RELAXED_PHYSICAL_WITNESS",
+    "metrics": {
+      "task_error": 0.027407207879833726,
+      "max_abs_joint_error": 0.4365328897435434,
+      "base_attitude_deg": 12.7016106197744,
+      "strict_max_task_success": false
+    },
+    "note": "The RMS task passes; the full-time-domain maximum does not. This is not the original Task R."
+  },
+  "task_G": {
+    "definition": "4.2 s approach, contact, hold, retreat; 5-30 N l2 contact; continuous contact >= 0.20 s; final EE error <= 0.02 m; original dynamics and force thresholds",
+    "status_P10_4": "FULL_TASK_G_PASS=false",
+    "hold_only_window_s": 0.32,
+    "final_force_N": 4.687571935896637,
+    "final_l2_contact": true,
+    "final_ee_error_m": 0.007021602155684346,
+    "last_contact_s": 4.1975,
+    "undefined_by_original": [
+      "retreat target position",
+      "required no-contact hold duration",
+      "base position tolerance",
+      "10 N setpoint tolerance (the original task only defines 5-30 N)"
+    ],
+    "note": "Do not change the original thresholds or deadline to manufacture success."
+  },
+  "task_G_v2": {
+    "status": "FROZEN_BEFORE_METHOD_COMPARISON",
+    "source": "reports/P11_4_TASK_G_V2.json",
+    "contact_target_m": [0.0, 0.4255, 1.52],
+    "contact_target_tol_m": 0.02,
+    "force_target_N": 10.0,
+    "force_tol_N": 2.0,
+    "hold_window_s": [3.20, 3.60],
+    "min_hold_dwell_s": 0.20,
+    "retreat_target_m": [0.0, 0.3955, 1.52],
+    "retreat_target_tol_m": 0.02,
+    "retreat_normal_clearance_min_m": 0.02,
+    "no_contact_hold_s": 0.20,
+    "base_target_m": [0.0, 0.0055, 1.60],
+    "base_position_tol_m": 0.05,
+    "base_attitude_tol_deg": 15.0,
+    "deadline_s": 4.2,
+    "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+    "result_current_methods": "NO_METHOD_FULL_PASS",
+    "note": "Task G-v2 is a new task created only after the original contact/retreat target conflict was demonstrated. It does not retroactively pass Task G."
+  },
+  "replay_labels": {
+    "exact_saved_parameter_metric_replay": "PASS",
+    "original_stepwise_replay": "REPLAY_UNVERIFIED",
+    "p10_discrepancy": "EXPLAINED_BY_P10_PARAMETER_TABLE_MISMATCH"
+  },
+  "critical_distinction": "RMS task pass and full-time-domain maximum pass are separate. A saved-parameter metric replay is not a stepwise original replay."
+}

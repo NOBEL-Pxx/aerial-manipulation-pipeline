@@ -1,0 +1,102 @@
+{
+  "schema": "contact_probe_v2",
+  "sensors": [
+    "body_contact",
+    "arm_contact"
+  ],
+  "sensor_ok": 2,
+  "sensor_declared": 2,
+  "polled_frames": 3339,
+  "contact_events": 7,
+  "total_sensor_contact_records": 7,
+  "unique_contact_poll_frames": 7,
+  "contact_active_duration_s": 0.11666666666666667,
+  "first_contact_frame": 3120,
+  "last_contact_frame": 3126,
+  "stored_records": 7,
+  "records_truncated": false,
+  "force_metric": "maximum per-body net force L1 norm",
+  "position_semantics": "vehicle root world position, not contact point",
+  "max_net_force_L2_N": 32.1305,
+  "max_net_force_N": 46.0933,
+  "errors": [],
+  "events": [
+    {
+      "sensor": "body_contact",
+      "frame": 3120,
+      "net_force_N": 6.3715,
+      "net_force_L2_N": 4.1972,
+      "pos": [
+        7.626,
+        -28.169,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3121,
+      "net_force_N": 46.0933,
+      "net_force_L2_N": 32.1305,
+      "pos": [
+        7.628,
+        -28.172,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3122,
+      "net_force_N": 4.0538,
+      "net_force_L2_N": 3.3854,
+      "pos": [
+        7.63,
+        -28.175,
+        7.194
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3123,
+      "net_force_N": 4.383,
+      "net_force_L2_N": 3.6744,
+      "pos": [
+        7.631,
+        -28.176,
+        7.196
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3124,
+      "net_force_N": 4.1721,
+      "net_force_L2_N": 3.5376,
+      "pos": [
+        7.633,
+        -28.177,
+        7.197
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3125,
+      "net_force_N": 0.757,
+      "net_force_L2_N": 0.6608,
+      "pos": [
+        7.634,
+        -28.176,
+        7.197
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 3126,
+      "net_force_N": 0.0,
+      "net_force_L2_N": 0.0,
+      "pos": [
+        7.635,
+        -28.176,
+        7.197
+      ]
+    }
+  ]
+}

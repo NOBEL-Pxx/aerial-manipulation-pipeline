@@ -1,0 +1,94 @@
+{
+  "stage": "P5_stage_acceptance",
+  "certified": false,
+  "formal_flags": {
+    "P0_FREEZE_COMPLETE": true,
+    "P1_T4_AUDIT_COMPLETE": true,
+    "P2_MUJOCO_PROTOTYPE_COMPLETE": true,
+    "P2_MODEL_VERIFICATION_PASS": true,
+    "PX4_NATIVE_BASELINE": false,
+    "P3_CONTROLLER_MATRIX_COMPLETE": true,
+    "P4_HYPOTHESIS_REGISTERED": true,
+    "OLD_S2_2_11_OF_11_TRANSFERRED": false,
+    "INNOVATION_CLAIMED": false
+  },
+  "delivered": {
+    "freeze": "s2_2_closeout/S2_2I2E_T_FREEZE.json",
+    "freeze_hash_csv": "s2_2_closeout/S2_2I2E_T_FREEZE_SHA256.csv",
+    "p1_json": "reports/S2_2I2E_T4_EXPLAINABILITY.json",
+    "p1_best_window_csv": "reports/S2_2I2E_T4_BEST_WINDOW.csv",
+    "p2_model": "models/fra_model.xml",
+    "p2_verification": "reports/P2_MODEL_VERIFICATION.json",
+    "p3_matrix_json": "reports/P3_MATRIX.json",
+    "p3_matrix_csv": "reports/P3_MATRIX.csv",
+    "p4_hypothesis": "reports/P4_TESTABLE_HYPOTHESIS.md",
+    "px4_bridge_contract": "reports/PX4_BRIDGE_CONTRACT.md"
+  },
+  "p3_counts": {
+    "runs": 24,
+    "scenarios": 6,
+    "controllers": 4,
+    "noncontact_task_success": {
+      "A": [
+        2,
+        4
+      ],
+      "B": [
+        2,
+        4
+      ],
+      "C": [
+        2,
+        4
+      ],
+      "D": [
+        1,
+        4
+      ]
+    },
+    "contact_task_success": {
+      "A": [
+        2,
+        2
+      ],
+      "B": [
+        2,
+        2
+      ],
+      "C": [
+        2,
+        2
+      ],
+      "D": [
+        0,
+        2
+      ]
+    },
+    "contact_safety_pass": {
+      "A": [
+        0,
+        2
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        2
+      ],
+      "D": [
+        0,
+        2
+      ]
+    }
+  },
+  "blocking_gaps": [
+    "ROS 2 + Gazebo + PX4 native SITL baseline not installed or run on this machine",
+    "P3 uses single-seed 5 s runs; P6 Gate 3 used three deterministic phases, not random-seed Monte Carlo",
+    "contact task endpoint success in A/B/C coexists with ~4.5-5.0 mm wall penetration and ~100-113 N peak contact force; not a controlled-contact success",
+    "D is a joint inverse-dynamics prototype, not full-body MPC",
+    "P6 Gate 3 shows a reproducible 3 Hz task-failure band, but all controllers fail; no mature-baseline success for attribution"
+  ],
+  "boundary": "MuJoCo prototype results only; no transfer of the old S2.2 11/11 success rate; no innovation claim before positive experiments and a new method; P6 Gate 3 failed and no new controller is authorized."
+}

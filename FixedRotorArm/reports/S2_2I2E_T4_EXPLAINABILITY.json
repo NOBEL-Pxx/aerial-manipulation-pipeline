@@ -1,0 +1,460 @@
+{
+  "stage": "P1_T4_explainability_audit",
+  "certified": false,
+  "source_t4": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\CARO_Synthesis\\s22i2e_t4.json",
+  "source_states_csv": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\CARO_Synthesis\\s22i2e_t4_states.csv",
+  "best_window": 460,
+  "window_indices": [
+    460,
+    519
+  ],
+  "window_time_s": [
+    1.1500000000000001,
+    1.2975
+  ],
+  "window_task_violation": 0.0648141498447441,
+  "window_samples": 60,
+  "window_peak": {
+    "max_pos": {
+      "index": 460,
+      "time_s": 1.1500000000000001,
+      "pos_error_mm": 21.28968266188686,
+      "axis_error_deg": 4.779219404163791,
+      "clear_mm": 8.769347830488938,
+      "py_m": -0.29833834044983737,
+      "ncon": 0,
+      "thrust_N": [
+        6.762065859614059,
+        6.620677846352565,
+        3.595971159434939,
+        3.548601452963062
+      ],
+      "tilt_deg": [
+        8.219070557593676,
+        4.695221455315889,
+        8.723066639996059,
+        5.365334624418447
+      ],
+      "pos_ratio": 1.064484133094343,
+      "axis_ratio": 0.9558438808327582,
+      "task_violation": 0.06448413309434309,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "max_axis": {
+      "index": 519,
+      "time_s": 1.2975,
+      "pos_error_mm": 10.92514439982496,
+      "axis_error_deg": 5.32407074922372,
+      "clear_mm": 7.558876657764446,
+      "py_m": -0.29775796986345027,
+      "ncon": 0,
+      "thrust_N": [
+        7.365749978013433,
+        6.799556779251638,
+        3.304744191947302,
+        3.419763387987509
+      ],
+      "tilt_deg": [
+        11.243637926589003,
+        7.672209151364824,
+        11.631000811149038,
+        7.664494592334071
+      ],
+      "pos_ratio": 0.546257219991248,
+      "axis_ratio": 1.064814149844744,
+      "task_violation": 0.0648141498447441,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "min_clear": {
+      "index": 519,
+      "time_s": 1.2975,
+      "pos_error_mm": 10.92514439982496,
+      "axis_error_deg": 5.32407074922372,
+      "clear_mm": 7.558876657764446,
+      "py_m": -0.29775796986345027,
+      "ncon": 0,
+      "thrust_N": [
+        7.365749978013433,
+        6.799556779251638,
+        3.304744191947302,
+        3.419763387987509
+      ],
+      "tilt_deg": [
+        11.243637926589003,
+        7.672209151364824,
+        11.631000811149038,
+        7.664494592334071
+      ],
+      "pos_ratio": 0.546257219991248,
+      "axis_ratio": 1.064814149844744,
+      "task_violation": 0.0648141498447441,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "max_abs_side": {
+      "index": 460,
+      "time_s": 1.1500000000000001,
+      "pos_error_mm": 21.28968266188686,
+      "axis_error_deg": 4.779219404163791,
+      "clear_mm": 8.769347830488938,
+      "py_m": -0.29833834044983737,
+      "ncon": 0,
+      "thrust_N": [
+        6.762065859614059,
+        6.620677846352565,
+        3.595971159434939,
+        3.548601452963062
+      ],
+      "tilt_deg": [
+        8.219070557593676,
+        4.695221455315889,
+        8.723066639996059,
+        5.365334624418447
+      ],
+      "pos_ratio": 1.064484133094343,
+      "axis_ratio": 0.9558438808327582,
+      "task_violation": 0.06448413309434309,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    }
+  },
+  "global_peak": {
+    "max_pos": {
+      "index": 144,
+      "time_s": 0.36,
+      "pos_error_mm": 516.9357331473838,
+      "axis_error_deg": 82.74686569763897,
+      "clear_mm": 169.88211904970186,
+      "py_m": -0.09211109599633734,
+      "ncon": 0,
+      "thrust_N": [
+        6.899250033321313,
+        6.239198426440275,
+        4.156553315933023,
+        4.622015645905851
+      ],
+      "tilt_deg": [
+        6.233097264034838,
+        6.144381531988982,
+        1.4837636354639914,
+        6.766000646219261
+      ],
+      "pos_ratio": 25.846786657369186,
+      "axis_ratio": 16.549373139527795,
+      "task_violation": 24.846786657369186,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "max_axis": {
+      "index": 1,
+      "time_s": 0.0025,
+      "pos_error_mm": 482.77471264598705,
+      "axis_error_deg": 90.07917848809772,
+      "clear_mm": 89.80824290379846,
+      "py_m": 5.717076455655889e-05,
+      "ncon": 0,
+      "thrust_N": [
+        10.315380796470327,
+        8.000431042232803,
+        1.1449493120135978,
+        1.603620472994438
+      ],
+      "tilt_deg": [
+        13.197123258025458,
+        4.132296376062183,
+        0.9618117499412505,
+        12.242775619350516
+      ],
+      "pos_ratio": 24.13873563229935,
+      "axis_ratio": 18.015835697619544,
+      "task_violation": 23.13873563229935,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "min_clear": {
+      "index": 285,
+      "time_s": 0.7125,
+      "pos_error_mm": 142.9568540189397,
+      "axis_error_deg": 16.904150394763963,
+      "clear_mm": 6.901507521886466,
+      "py_m": -0.27435669993518064,
+      "ncon": 0,
+      "thrust_N": [
+        7.823149923900238,
+        6.678679462577001,
+        3.5199797854094617,
+        4.1697056207645895
+      ],
+      "tilt_deg": [
+        10.088904706001063,
+        10.83461018830636,
+        10.66320770094762,
+        3.214675533915161
+      ],
+      "pos_ratio": 7.147842700946985,
+      "axis_ratio": 3.3808300789527927,
+      "task_violation": 6.147842700946985,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "max_abs_side": {
+      "index": 392,
+      "time_s": 0.98,
+      "pos_error_mm": 92.82906216192691,
+      "axis_error_deg": 10.312155018515057,
+      "clear_mm": 19.684414860697498,
+      "py_m": -0.2989518610698845,
+      "ncon": 0,
+      "thrust_N": [
+        6.691468110321945,
+        7.633244732283959,
+        4.36188246573153,
+        3.7462672115022784
+      ],
+      "tilt_deg": [
+        4.0847758058497,
+        3.765652608912921,
+        4.760835340769842,
+        3.6570806836835423
+      ],
+      "pos_ratio": 4.6414531080963455,
+      "axis_ratio": 2.0624310037030114,
+      "task_violation": 3.6414531080963455,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    }
+  },
+  "limit_hits": {
+    "rotor_0": {
+      "max_thrust_N": 19.999999999770985,
+      "max_tilt_deg": 19.647697705589774,
+      "thrust_limit_indices": [
+        370,
+        371,
+        372
+      ],
+      "tilt_limit_indices": []
+    },
+    "rotor_1": {
+      "max_thrust_N": 9.18791020567226,
+      "max_tilt_deg": 34.99999999467316,
+      "thrust_limit_indices": [],
+      "tilt_limit_indices": [
+        371,
+        372,
+        373
+      ]
+    },
+    "rotor_2": {
+      "max_thrust_N": 5.309531613111281,
+      "max_tilt_deg": 12.340058783132497,
+      "thrust_limit_indices": [],
+      "tilt_limit_indices": []
+    },
+    "rotor_3": {
+      "max_thrust_N": 7.130173905665164,
+      "max_tilt_deg": 34.99999974924345,
+      "thrust_limit_indices": [],
+      "tilt_limit_indices": [
+        371
+      ]
+    }
+  },
+  "limit_times": [
+    370,
+    371,
+    372,
+    373
+  ],
+  "limit_overlap_with_best_window": false,
+  "side_closest": {
+    "global": {
+      "index": 392,
+      "time_s": 0.98,
+      "pos_error_mm": 92.82906216192691,
+      "axis_error_deg": 10.312155018515057,
+      "clear_mm": 19.684414860697498,
+      "py_m": -0.2989518610698845,
+      "ncon": 0,
+      "thrust_N": [
+        6.691468110321945,
+        7.633244732283959,
+        4.36188246573153,
+        3.7462672115022784
+      ],
+      "tilt_deg": [
+        4.0847758058497,
+        3.765652608912921,
+        4.760835340769842,
+        3.6570806836835423
+      ],
+      "pos_ratio": 4.6414531080963455,
+      "axis_ratio": 2.0624310037030114,
+      "task_violation": 3.6414531080963455,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "window": {
+      "index": 460,
+      "time_s": 1.1500000000000001,
+      "pos_error_mm": 21.28968266188686,
+      "axis_error_deg": 4.779219404163791,
+      "clear_mm": 8.769347830488938,
+      "py_m": -0.29833834044983737,
+      "ncon": 0,
+      "thrust_N": [
+        6.762065859614059,
+        6.620677846352565,
+        3.595971159434939,
+        3.548601452963062
+      ],
+      "tilt_deg": [
+        8.219070557593676,
+        4.695221455315889,
+        8.723066639996059,
+        5.365334624418447
+      ],
+      "pos_ratio": 1.064484133094343,
+      "axis_ratio": 0.9558438808327582,
+      "task_violation": 0.06448413309434309,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    }
+  },
+  "wall_closest": {
+    "global": {
+      "index": 285,
+      "time_s": 0.7125,
+      "pos_error_mm": 142.9568540189397,
+      "axis_error_deg": 16.904150394763963,
+      "clear_mm": 6.901507521886466,
+      "py_m": -0.27435669993518064,
+      "ncon": 0,
+      "thrust_N": [
+        7.823149923900238,
+        6.678679462577001,
+        3.5199797854094617,
+        4.1697056207645895
+      ],
+      "tilt_deg": [
+        10.088904706001063,
+        10.83461018830636,
+        10.66320770094762,
+        3.214675533915161
+      ],
+      "pos_ratio": 7.147842700946985,
+      "axis_ratio": 3.3808300789527927,
+      "task_violation": 6.147842700946985,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    },
+    "window": {
+      "index": 519,
+      "time_s": 1.2975,
+      "pos_error_mm": 10.92514439982496,
+      "axis_error_deg": 5.32407074922372,
+      "clear_mm": 7.558876657764446,
+      "py_m": -0.29775796986345027,
+      "ncon": 0,
+      "thrust_N": [
+        7.365749978013433,
+        6.799556779251638,
+        3.304744191947302,
+        3.419763387987509
+      ],
+      "tilt_deg": [
+        11.243637926589003,
+        7.672209151364824,
+        11.631000811149038,
+        7.664494592334071
+      ],
+      "pos_ratio": 0.546257219991248,
+      "axis_ratio": 1.064814149844744,
+      "task_violation": 0.0648141498447441,
+      "side_excess_m": 0.0,
+      "clear_excess_mm": 0.0,
+      "thrust_excess_N": 0.0,
+      "tilt_excess_deg": 0.0
+    }
+  },
+  "task_constraint_relation": {
+    "task_violation_is": "max(pos/20mm, axis/5deg) - 1 over the window",
+    "hard_safety_checks": {
+      "min_clear_mm": 6.901507521886466,
+      "min_clear_index": 285,
+      "max_abs_side_m": 0.2989518610698845,
+      "max_abs_side_index": 392,
+      "contact_steps": 0,
+      "max_thrust_N": 19.999999999770985,
+      "max_tilt_deg": 34.99999999467316
+    },
+    "window_constraint_status": {
+      "min_clear_mm": 7.558876657764446,
+      "max_abs_side_m": 0.29833834044983737,
+      "contact_steps": 0,
+      "max_thrust_N": 7.365749978013433,
+      "max_tilt_deg": 11.631000811149038
+    },
+    "window_correlation_task_vs": {
+      "abs_py": -0.7293328699856552,
+      "clear_m": -0.559892058552115,
+      "max_thrust": 0.6220752685426313,
+      "max_tilt": 0.60055368875747,
+      "ncon": null
+    }
+  },
+  "direct_evidence": [
+    "The best window is 460-519; its normalized task violation is driven by axis error at 519 (5.324071 deg) and position error at 460 (21.289683 mm).",
+    "The exact thrust-limit hits are rotor 0 at indices 370,371,372; exact tilt-limit hits are rotor 1 at 371,372,373 and rotor 3 at 371.",
+    "No exact thrust/tilt limit index lies inside the best window 460-519; therefore saturation in the window is not a direct explanation of the window residual.",
+    "Global minimum wall clearance is 6.901508 mm at index 285; global maximum absolute lateral offset is 0.298951861 m at index 392; neither is inside the best window.",
+    "There are zero contact samples in the whole 561-step replay.",
+    "Within the best window, wall clearance remains >= 7.558877 mm, maximum absolute lateral offset is 0.298338340 m, and ncon is 0 throughout."
+  ],
+  "inference_only": [
+    "The earlier 370-373 saturation may change the base/arm state that later produces the 460-519 residual; this is a trajectory-causal hypothesis, not a measured direct cause.",
+    "The 392 lateral peak and 285 wall minimum are outside the task window; they constrain safety but do not directly explain the window's position/axis residual.",
+    "The relative importance of attitude-parameterization versus closed-loop authority is inferred from the T4 optimization history, not established by P1 alone.",
+    "No physical infeasibility claim follows from this audit; only the measured local failure structure is reported."
+  ],
+  "semantic_guards": {
+    "normalized_violation_is_not_completion_rate": true,
+    "local_failure_is_not_global_physical_infeasibility": true,
+    "continuous_time_certificate": false
+  },
+  "replay_check": {
+    "samples": 561,
+    "final_pos_mm": 11.559671218899524,
+    "final_axis_deg": 6.2075150755905275,
+    "min_clear_mm": 6.901507521886466,
+    "max_abs_side_m": 0.2989518610698845,
+    "contact_steps": 0,
+    "max_thrust_N": 19.999999999770985,
+    "max_tilt_deg": 34.99999999467316,
+    "legacy_task_success": false
+  }
+}

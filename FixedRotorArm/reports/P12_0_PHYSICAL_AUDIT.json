@@ -1,0 +1,319 @@
+{
+  "stage": "P12.0",
+  "certified": false,
+  "px4_native_baseline": false,
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "mass_audit": {
+    "body_masses_kg": {
+      "world": 0.0,
+      "base": 1.6,
+      "arm_base": 0.3,
+      "l2": 0.25,
+      "wall": 7.92
+    },
+    "robot_mass_kg": 2.1500000000000004,
+    "wall_mass_kg": 7.92,
+    "robot_mass_matches_2p15": true,
+    "wall_is_excluded": true,
+    "level_com_offset_from_base_origin_m": 0.05521199127481296
+  },
+  "wall_contact": {
+    "wall_geom_friction_sliding_torsional_rolling": [
+      0.5,
+      0.1,
+      0.1
+    ],
+    "sliding_mu": 0.5,
+    "normal_extraction": "abs(mj_contactForce[0]); tangent=hypot(f6[1],f6[2])",
+    "max_abs_sum_normal_minus_max_normal_N": 0.0,
+    "max_abs_contact_force_norm_minus_normal_N": 4.836751207813506,
+    "fl_wall_metrics_norm_caveat": "fra_lib.wall_metrics stores norm(f6[:3]) as max_contact_force_N; p11_core stores abs(f6[0]).  They differ when tangential force is present.",
+    "max_sum_tangent_N": 13.603938275675128,
+    "first_contact": {
+      "t": 2.9025,
+      "phase": "approach",
+      "force_control_active": false,
+      "force_penetration_m": 0.0,
+      "force_effective_m": 0.0,
+      "retreat_m": 0.0,
+      "target_y_m": 0.4255,
+      "base_target_y_m": 0.0051049702602744,
+      "force_meas_prev_N": 0.0,
+      "force_des_N": 10.0,
+      "base_p": [
+        1.3596409841211724e-17,
+        0.004915575743239165,
+        1.600598882063089
+      ],
+      "base_v": [
+        -4.030831773612682e-17,
+        0.021738536326649023,
+        -0.000586239789892619
+      ],
+      "base_omega": [
+        -0.03165792794673238,
+        -4.7158922464260134e-17,
+        3.26820549688049e-17
+      ],
+      "base_att_deg": 0.13712080857256798,
+      "base_rot_deg": 0.13712080857256798,
+      "thrust_tilt_deg": 0.13712080856459402,
+      "base_R": [
+        [
+          0.9999999999999994,
+          2.09121037125581e-18,
+          -2.6254282523966245e-17
+        ],
+        [
+          -2.154036323138764e-18,
+          0.9999971362753141,
+          -0.002393207297756493
+        ],
+        [
+          2.6249202639007645e-17,
+          0.002393207297756493,
+          0.9999971362753141
+        ]
+      ],
+      "base_pos_err_m": 0.0006281162381061449,
+      "com_world": [
+        1.4381868641172532e-17,
+        0.05619039674974787,
+        1.579929705126524
+      ],
+      "com_vel": [
+        -3.9960942303759895e-17,
+        0.024933387895026415,
+        -9.84140818616197e-05
+      ],
+      "rotor_force_world": [
+        -5.54145564538753e-16,
+        -0.050513100400398525,
+        21.10680332294624
+      ],
+      "sum_thrust_N": 21.106863767193055,
+      "q_des": [
+        0.0,
+        -0.006083014262525443,
+        0.0043643586706207755
+      ],
+      "qd_des": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qdd_des": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q": [
+        -6.264764054971197e-19,
+        -0.007411028707069777,
+        0.004329989611380843
+      ],
+      "qd": [
+        -1.8153434759211176e-17,
+        0.040739765096607775,
+        -0.0005758462145714562
+      ],
+      "qdd": [
+        -1.1439022449810108e-14,
+        3.76992908979079,
+        -0.3333632726720615
+      ],
+      "joint_track_error_rad": 0.0013280144445443343,
+      "tau_cmd": [
+        -8.234727233884478e-18,
+        1.083929617667271,
+        0.2580566654959104
+      ],
+      "tau_applied": [
+        -8.234727233884478e-18,
+        1.083929617667271,
+        0.2580566654959104
+      ],
+      "tau_sat": false,
+      "ff_clip_force": false,
+      "ff_clip_torque": false,
+      "qvel_excess": 0.0,
+      "thrust_cmd": [
+        6.51872146450617,
+        6.518721464506172,
+        4.034062345498229,
+        4.0340623454982305
+      ],
+      "thrust_actual": [
+        6.518732860385152,
+        6.518732860385153,
+        4.034699023211374,
+        4.034699023211375
+      ],
+      "motor_sat": false,
+      "f_ff_norm_N": 0.0,
+      "m_ff_norm_Nm": 0.0,
+      "f_ff_pre_norm_N": 0.0,
+      "m_ff_pre_norm_Nm": 0.0,
+      "f_ff_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "m_ff_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dist_F_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dist_M_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "int_e_norm": 0.008666986298464489,
+      "att_int_norm": 0.06948068450478899,
+      "dist_F_norm_N": 0.0,
+      "dist_M_norm_Nm": 0.0,
+      "f_des_norm_N": 21.1055676200088,
+      "m_des_norm_Nm": 1.093250012363498,
+      "alloc_residual": 5.420353139060913e-15,
+      "f_des_world": [
+        -2.278588372506625e-16,
+        -0.43825449478113343,
+        21.10101697929671
+      ],
+      "m_des_body": [
+        1.093250012363498,
+        -6.590982399430734e-16,
+        3.171054792418115e-17
+      ],
+      "mix_des": [
+        21.1055676200088,
+        1.093250012363498,
+        -6.590982399430734e-16,
+        3.171054792418115e-17
+      ],
+      "cmd_thrust_untrimmed": [
+        6.51872146450617,
+        6.518721464506172,
+        4.034062345498229,
+        4.0340623454982305
+      ],
+      "rotor_trim": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ee": [
+        1.689600906652518e-17,
+        0.4251043389126966,
+        1.5194009293803576
+      ],
+      "ee_speed_m_s": 0.019465347318272187,
+      "ee_vel": [
+        -4.263466693031198e-17,
+        0.01921674874338919,
+        0.00310101821252573
+      ],
+      "min_wall_clearance_m": -5.6297040838218515e-05,
+      "ncon": 1,
+      "arm_contact": true,
+      "base_contact": false,
+      "l1_contact": false,
+      "l2_contact": true,
+      "max_normal_force_N": 3.2509723823974843,
+      "sum_normal_force_N": 3.2509723823974843,
+      "sum_tangent_force_N": 0.041739368112543085,
+      "max_tangent_force_N": 0.041739368112543085,
+      "contact_points_m": [
+        [
+          1.7002595733850957e-17,
+          0.45002814852041906,
+          1.5193931768348263
+        ]
+      ],
+      "contact_dists_m": [
+        -5.6297040838218515e-05
+      ],
+      "contact_rows": [
+        {
+          "geom1": 2,
+          "geom2": 3,
+          "dist_m": -5.6297040838218515e-05,
+          "normal_force_N": 3.2509723823974843,
+          "tangent_force_N": 0.041739368112543085,
+          "f6": [
+            3.2509723823974843,
+            0.041739368112543085,
+            -4.440892098500626e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frame": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "pos_m": [
+            1.7002595733850957e-17,
+            0.45002814852041906,
+            1.5193931768348263
+          ]
+        }
+      ],
+      "sample_sync": "post_step",
+      "max_penetration_m": 5.6297040838218515e-05,
+      "force_control_latched": false,
+      "force_control_started": false,
+      "constraint_norm": 3.2635914237318495,
+      "energy_J": 157.6359071847677
+    },
+    "first_contact_point_y_m": 0.45002814852041906,
+    "site_target_y_m": 0.4255,
+    "contact_point_site_offset_m": 0.02452814852041907
+  },
+  "attitude_audit": {
+    "definition_base_att_deg": "acos((trace(R)-1)/2), full rigid-body rotation",
+    "definition_thrust_tilt_deg": "acos(R[2,2]), angle of body z/thrust axis from world z",
+    "max_abs_difference_on_C_deg": 5.703064513695733e-10,
+    "trajectory_equivalent": true,
+    "general_equivalence": false,
+    "note": "These coincide on the current pitch-only C trajectory; they are not generally identical when yaw/roll is present."
+  },
+  "whole_body_balance": {
+    "mean_external_force_residual_hold_N": 0.5264376275477272,
+    "max_external_force_residual_hold_N": 1.7630279855149769,
+    "mean_norm_base_acc_minus_com_acc_hold_m_s2": 0.2847211296023429,
+    "max_norm_base_acc_minus_com_acc_hold_m_s2": 0.8159564774863551,
+    "internal_arm_force_leak": false,
+    "observer_caveat": "FRAController mode C uses m_total*d.qacc[:3], i.e. base acceleration, not whole-body COM acceleration.  P11 A-D ran mode A, so this observer path was not active; if enabled it would be an approximation, not a whole-body momentum residual."
+  },
+  "timestamp_audit": {
+    "p11_row": "R/EE/base_att sampled before mj_step; contact force sampled after mj_step",
+    "p11_skew_s": 0.0025,
+    "p12_row": "R/EE/contact force/com sampled after the same mj_step",
+    "p12_remaining_skew_s": 0.0025,
+    "p12_remaining_skew_reason": "rotor command/actual state is fixed at the start of the control period; contact force is evaluated at the end of the same step.  All rigid-body state and contact quantities are post-step and mutually aligned.",
+    "sample_sync": "post_step"
+  },
+  "summary_flags": {
+    "mass_ok": true,
+    "wall_mu_actual_0p5": true,
+    "attitude_definition_equivalent_on_C": true,
+    "P11_timestamp_skew_confirmed": true,
+    "P12_rigid_body_sync": true
+  },
+  "conclusion": "2.15 kg is the robot mass and the wall is excluded.  The actual nominal wall friction is 0.5, not 0.9.  The current C trajectory has base_att_deg numerically equal to the thrust-axis tilt, but the two definitions are not generally equivalent.  Contact normal is f6[0], not the Euclidean norm of the full contact force.  The P11 log has a one-step pre/post mixing; P12 uses post-step rigid-body/contact samples."
+}

@@ -1,0 +1,294 @@
+{
+  "description": "C2 same initial state/gains/reference; 2x2 feedforward-limit x observer plus no-feedforward",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "condition": {
+    "arm_mass_kg": 0.55,
+    "freq_hz": 2.0,
+    "phase_rad": 4.19,
+    "scenario": "fast_arm",
+    "duration_s": 3.0
+  },
+  "control_dt_s": 0.0025,
+  "physical_dts": [
+    0.0025,
+    0.00125
+  ],
+  "configs": [
+    {
+      "config": {
+        "id": "ff_limited_obs_on",
+        "use_ff": true,
+        "use_observer": true,
+        "ff_max_n": 0.5,
+        "ff_max_torque": 0.5
+      },
+      "dts": [
+        {
+          "dt_phys_s": 0.0025,
+          "task_success": false,
+          "task_error": 0.47559965783351416,
+          "max_base_pos_error_m": 18.966907588414774,
+          "max_base_attitude_deg": 179.95804851326875,
+          "max_alloc_residual": 1391.754738949319,
+          "max_f_ff_pre_norm_N": 368.6241831753368,
+          "max_f_ff_norm_N": 0.5000000000000001,
+          "max_m_ff_pre_norm_Nm": 94.66411690231203,
+          "max_m_ff_norm_Nm": 0.1383147706367851,
+          "ff_clip_fraction": 0.9958333333333333,
+          "max_dist_F_norm_N": 0.3187219204717705,
+          "max_ff_dist_cos_abs": 0.9999986194189299,
+          "max_ff_dist_ratio": 126.85085708548515,
+          "first_alloc_residual_gt_100_s": 1.8800000000000001,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": 0.0025,
+          "first_motor_sat_s": 1.6125,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        },
+        {
+          "dt_phys_s": 0.00125,
+          "task_success": false,
+          "task_error": 0.4644116313550813,
+          "max_base_pos_error_m": 17.65194348628566,
+          "max_base_attitude_deg": 179.58887009977957,
+          "max_alloc_residual": 1238.5744132408906,
+          "max_f_ff_pre_norm_N": 334.8436653444705,
+          "max_f_ff_norm_N": 0.5000000000000001,
+          "max_m_ff_pre_norm_Nm": 88.33632664957099,
+          "max_m_ff_norm_Nm": 0.13851428873924038,
+          "ff_clip_fraction": 0.995,
+          "max_dist_F_norm_N": 0.3406454170158785,
+          "max_ff_dist_cos_abs": 0.9999996965263535,
+          "max_ff_dist_ratio": 100.99999999999996,
+          "first_alloc_residual_gt_100_s": 1.8900000000000001,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": 0.0025,
+          "first_motor_sat_s": 1.6300000000000001,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        }
+      ]
+    },
+    {
+      "config": {
+        "id": "ff_limited_obs_off",
+        "use_ff": true,
+        "use_observer": false,
+        "ff_max_n": 0.5,
+        "ff_max_torque": 0.5
+      },
+      "dts": [
+        {
+          "dt_phys_s": 0.0025,
+          "task_success": false,
+          "task_error": 0.242723390747474,
+          "max_base_pos_error_m": 0.446050496197472,
+          "max_base_attitude_deg": 99.10128458085849,
+          "max_alloc_residual": 34.13402145846557,
+          "max_f_ff_pre_norm_N": 24.986842164001818,
+          "max_f_ff_norm_N": 0.5000000000000001,
+          "max_m_ff_pre_norm_Nm": 3.769295326963314,
+          "max_m_ff_norm_Nm": 0.12660400102589683,
+          "ff_clip_fraction": 0.99,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 500000000000.0001,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": 0.0025,
+          "first_motor_sat_s": 1.6075,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        },
+        {
+          "dt_phys_s": 0.00125,
+          "task_success": false,
+          "task_error": 0.13006418143087475,
+          "max_base_pos_error_m": 0.739914205955555,
+          "max_base_attitude_deg": 112.31892390752336,
+          "max_alloc_residual": 54.17297640137074,
+          "max_f_ff_pre_norm_N": 32.936034381573755,
+          "max_f_ff_norm_N": 0.5000000000000001,
+          "max_m_ff_pre_norm_Nm": 4.735014332595506,
+          "max_m_ff_norm_Nm": 0.12662029558157092,
+          "ff_clip_fraction": 0.9958333333333333,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 500000000000.0001,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": 0.0025,
+          "first_motor_sat_s": 1.605,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        }
+      ]
+    },
+    {
+      "config": {
+        "id": "ff_unlimited_obs_on",
+        "use_ff": true,
+        "use_observer": true,
+        "ff_max_n": 1000000.0,
+        "ff_max_torque": 1000000.0
+      },
+      "dts": [
+        {
+          "dt_phys_s": 0.0025,
+          "task_success": false,
+          "task_error": 0.08746085650249104,
+          "max_base_pos_error_m": 0.1872102697486993,
+          "max_base_attitude_deg": 38.09456208254302,
+          "max_alloc_residual": 18.168156698289717,
+          "max_f_ff_pre_norm_N": 8.04909592986428,
+          "max_f_ff_norm_N": 8.04909592986428,
+          "max_m_ff_pre_norm_Nm": 1.3239194836626602,
+          "max_m_ff_norm_Nm": 1.3239194836626602,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.24919911615241672,
+          "max_ff_dist_cos_abs": 0.9999999943226797,
+          "max_ff_dist_ratio": 787.9867694994726,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.01,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": null,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.155
+        },
+        {
+          "dt_phys_s": 0.00125,
+          "task_success": false,
+          "task_error": 0.08912306822006381,
+          "max_base_pos_error_m": 0.20582789567858473,
+          "max_base_attitude_deg": 39.447592631385675,
+          "max_alloc_residual": 21.304134233675054,
+          "max_f_ff_pre_norm_N": 9.173425647724185,
+          "max_f_ff_norm_N": 9.173425647724185,
+          "max_m_ff_pre_norm_Nm": 1.3383091153752897,
+          "max_m_ff_norm_Nm": 1.3383091153752897,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.24918790207529445,
+          "max_ff_dist_cos_abs": 0.9999982777732626,
+          "max_ff_dist_ratio": 788.0390465636418,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.01,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": null,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.155
+        }
+      ]
+    },
+    {
+      "config": {
+        "id": "ff_unlimited_obs_off",
+        "use_ff": true,
+        "use_observer": false,
+        "ff_max_n": 1000000.0,
+        "ff_max_torque": 1000000.0
+      },
+      "dts": [
+        {
+          "dt_phys_s": 0.0025,
+          "task_success": false,
+          "task_error": 0.08621711619688223,
+          "max_base_pos_error_m": 0.15281091276380107,
+          "max_base_attitude_deg": 33.725663100407765,
+          "max_alloc_residual": 10.663211782793361,
+          "max_f_ff_pre_norm_N": 7.6036495941299185,
+          "max_f_ff_norm_N": 7.6036495941299185,
+          "max_m_ff_pre_norm_Nm": 1.2765437785804559,
+          "max_m_ff_norm_Nm": 1.2765437785804559,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 7603649594129.919,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.01,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": null,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.155
+        },
+        {
+          "dt_phys_s": 0.00125,
+          "task_success": false,
+          "task_error": 0.0880563225038894,
+          "max_base_pos_error_m": 0.17008250358475327,
+          "max_base_attitude_deg": 35.71124945594755,
+          "max_alloc_residual": 13.142131570514676,
+          "max_f_ff_pre_norm_N": 7.612467143406067,
+          "max_f_ff_norm_N": 7.612467143406067,
+          "max_m_ff_pre_norm_Nm": 1.2949031236021151,
+          "max_m_ff_norm_Nm": 1.2949031236021151,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 7612467143406.067,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.01,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": null,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.155
+        }
+      ]
+    },
+    {
+      "config": {
+        "id": "no_ff",
+        "use_ff": false,
+        "use_observer": false,
+        "ff_max_n": 0.5,
+        "ff_max_torque": 0.5
+      },
+      "dts": [
+        {
+          "dt_phys_s": 0.0025,
+          "task_success": false,
+          "task_error": 0.27002235585993745,
+          "max_base_pos_error_m": 0.6059775346604687,
+          "max_base_attitude_deg": 113.51776336254588,
+          "max_alloc_residual": 44.626308114910856,
+          "max_f_ff_pre_norm_N": 0.0,
+          "max_f_ff_norm_N": 0.0,
+          "max_m_ff_pre_norm_Nm": 0.0,
+          "max_m_ff_norm_Nm": 0.0,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 0.0,
+          "first_alloc_residual_gt_100_s": null,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": 1.3900000000000001,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        },
+        {
+          "dt_phys_s": 0.00125,
+          "task_success": false,
+          "task_error": 0.2593892582114792,
+          "max_base_pos_error_m": 2.3294533975172502,
+          "max_base_attitude_deg": 179.89560055353382,
+          "max_alloc_residual": 238.46357234971228,
+          "max_f_ff_pre_norm_N": 0.0,
+          "max_f_ff_norm_N": 0.0,
+          "max_m_ff_pre_norm_Nm": 0.0,
+          "max_m_ff_norm_Nm": 0.0,
+          "ff_clip_fraction": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_ff_dist_cos_abs": 0.0,
+          "max_ff_dist_ratio": 0.0,
+          "first_alloc_residual_gt_100_s": 2.7075,
+          "first_alloc_residual_gt_10x_s": 0.02,
+          "first_ff_clip_s": null,
+          "first_motor_sat_s": 1.3900000000000001,
+          "first_tau_sat_s": 0.0,
+          "first_att_gt10_s": 0.1475
+        }
+      ]
+    }
+  ]
+}

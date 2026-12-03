@@ -1,0 +1,132 @@
+{
+  "stage": "P6_three_gates",
+  "date": "2026-10-29",
+  "model": "models/fra_model.xml",
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "contract": {
+    "frozen_model": true,
+    "new_controller_added": false,
+    "controller_structure_changed": false,
+    "controller_parameters_changed_gate2": true,
+    "legacy_caro_synthesis_modified": false,
+    "px4_native_baseline": false,
+    "mujoco_proxy_is_px4_baseline": false,
+    "certified": false,
+    "innovation_claimed": false
+  },
+  "gates": {
+    "gate1_physics": {
+      "pass": true,
+      "result": "reports/P6_GATE1_PHYSICS.json",
+      "report": "reports/P6_GATE1_PHYSICS.md",
+      "checks": {
+        "rotor_single_channel_symbols": true,
+        "forward_inverse_max_relative_residual": 7.119365948702984e-15,
+        "timestep_errors_m": [0.011496715613578234, 0.005365133510604303, 0.002299342838187224, 0.0007664475968895967, 0.0],
+        "joint_reaction_symmetry_relative": 1.700209970912013e-16,
+        "contact_force_span_N": 4.016784114397069,
+        "contact_force_ratio_max_min": 3.811531495113403
+      },
+      "boundary": "Symbolic/dynamic consistency only; contact model is parameter-sensitive and not hardware-calibrated."
+    },
+    "gate2_control": {
+      "pass": true,
+      "result": "reports/P6_GATE2_CONTROL.json",
+      "report": "reports/P6_GATE2_CONTROL.md",
+      "b_fast_max_base_pos_m": 0.10045435650907558,
+      "c_fast_max_base_pos_m": 0.09516149066540672,
+      "b_c_fast_anomaly_fixed": true,
+      "safe_contact_positive_count": 3,
+      "safe_contact_modes": ["A", "B", "C"],
+      "safe_contact_peak_force_N": {
+        "A": 3.42310880642107,
+        "B": 10.553981464676621,
+        "C": 14.864463097559995
+      },
+      "full_stable_noncontact_count": 2,
+      "full_stable_noncontact_with_task_count": 1,
+      "full_stable_modes_scenarios": ["A:hover_static", "A:ee_free"],
+      "boundary": "Usable prototype baseline, not certified control performance; contact_controlled still reaches 100-113 N."
+    },
+    "gate3_repeatable_phenomenon": {
+      "pass": false,
+      "result": "reports/P6_GATE3_SCAN.json",
+      "report": "reports/P6_GATE3_SCAN.md",
+      "reproducible_failure": true,
+      "scientific_gap_confirmed": false,
+      "new_algorithm_authorized": false,
+      "stability": {
+        "n": 108,
+        "task_fail": 72,
+        "safe_fail": 38,
+        "numeric_drift_gt_0.5m": 38,
+        "saturation": 72
+      },
+      "contact": {
+        "n": 108,
+        "task_fail": 27,
+        "safe_fail": 51,
+        "numeric_drift_gt_0.5m": 0,
+        "saturation": 27
+      },
+      "holdout": {
+        "n": 8,
+        "task_fail": 5,
+        "safe_fail": 4,
+        "numeric_drift_gt_0.5m": 3,
+        "saturation": 4
+      },
+      "protocol_gaps": [
+        "three deterministic phases, not random-seed Monte Carlo",
+        "no arm COM offset sweep (0.10/0.20/0.30 m)",
+        "no target penetration sweep (0/1/2 mm)",
+        "no PX4 native baseline"
+      ],
+      "reason": "At 3 Hz A/B/C/D all fail tasks; no mature baseline retains task success, so the failure cannot be attributed specifically to decoupled control. Many A/B/C failures are numerical divergence and saturation."
+    }
+  },
+  "p3_latest": {
+    "runs": 24,
+    "noncontact_task_success": {
+      "A": [2, 4],
+      "B": [2, 4],
+      "C": [2, 4],
+      "D": [1, 4]
+    },
+    "contact_task_success": {
+      "A": [2, 2],
+      "B": [2, 2],
+      "C": [2, 2],
+      "D": [0, 2]
+    },
+    "contact_safety_pass": {
+      "A": [0, 2],
+      "B": [0, 2],
+      "C": [0, 2],
+      "D": [0, 2]
+    },
+    "contact_controlled_peak_force_N": {
+      "A": 106.47,
+      "B": 112.28,
+      "C": 111.77,
+      "D": 100.76
+    },
+    "contact_sustained_peak_force_N": {
+      "A": 104.44,
+      "B": 113.03,
+      "C": 112.51,
+      "D": 100.55
+    }
+  },
+  "decision": {
+    "advance_to_new_controller": false,
+    "advance_to_new_algorithm": false,
+    "stop_reason": "Gate 3 reproducible failure, but no successful mature baseline and no PX4 native baseline; numerical divergence confounds attribution.",
+    "next_allowed_work": [
+      "prepare PX4/Gazebo/ROS 2 native SITL toolchain in parallel",
+      "repair numerical divergence and actuator saturation in the frozen prototype",
+      "run random-seed repeats and the full P4 preregistered matrix on the frozen model",
+      "only then test whether a specific baseline retains success in the failure band"
+    ]
+  }
+}

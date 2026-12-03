@@ -1,0 +1,21 @@
+{
+  "case": "D1",
+  "label": "CONSTANT_POSITION_REFERENCE_DIAGNOSTIC_ONLY",
+  "duration_s": 6.0,
+  "model": "",
+  "max_att_deg": 33.39200490916882,
+  "first_att_12deg_s": 4.351000000000001,
+  "max_abs_x_m": 0.03830803354277905,
+  "max_abs_z_m": 0.1710584694759829,
+  "min_z_m": 0.8289415305240171,
+  "saturation_samples": 203,
+  "first_saturation_s": 4.703,
+  "contact_samples": 62,
+  "max_fn_n": 8.467657731384238,
+  "max_model_res10": 7.086443579471745,
+  "nmpc_fail_samples": 0,
+  "nmpc_calls": 600,
+  "constraint_resid_max": NaN,
+  "bound_viol_max": 0.0,
+  "wall_time_s": 568.1746490540004
+}

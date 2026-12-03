@@ -1,0 +1,145 @@
+{
+  "stage": "P14.1",
+  "certified": false,
+  "px4_native_baseline": false,
+  "model": "models/fra_model.xml",
+  "mass_total_kg": 2.1500000000000004,
+  "body_masses_kg": {
+    "world": 0.0,
+    "base": 1.6,
+    "arm_base": 0.3,
+    "l2": 0.25,
+    "wall": 7.92
+  },
+  "joints": [
+    {
+      "name": "free",
+      "type": 0,
+      "limited": false,
+      "range_rad": [
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "j0",
+      "type": 3,
+      "limited": false,
+      "range_rad": [
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "j1",
+      "type": 3,
+      "limited": false,
+      "range_rad": [
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "j2",
+      "type": 3,
+      "limited": false,
+      "range_rad": [
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "rho_formula": "rho(q)=(m_arm*r_arm+m_l2*r_l2)/m_total; r_arm=[0,0,-0.08]+Rz(q0)Rx(q1)[0,0.105,0]; r_l2=[0,0,-0.08]+R_arm[0,0.21,0]+R_arm Rx(q2)[0,0.105,0]",
+  "rho_bound_analytic_m": 0.07174418604651162,
+  "rho_norm_max_sampled_m": 0.07173890516552638,
+  "max_rho_analytic_vs_mujoco_error_m": 2.7755575615628914e-17,
+  "max_com_velocity_analytic_vs_mujoco_error_m_s": 7.180422922914431e-12,
+  "com_offset_at_q0_m": [
+    0.0,
+    0.05127906976744185,
+    -0.020465116279069762
+  ],
+  "psi_sampled_range_m": 0.8313037270303445,
+  "psi_outer_interval": {
+    "base_tolerance_m": 0.05,
+    "base_y_window_bounded": true,
+    "base_z_window_bounded": true,
+    "base_half_width": 0.23660254037844392,
+    "arm_half_width": 0.2771982487536535,
+    "total_width_m": 1.027601578264195,
+    "comparison_threshold_m": 0.04432,
+    "outer_exceeds_threshold": true,
+    "note": "This total width is a superset of the true reachable psi range under the stated box/attitude/arm bounds; it is not a claim that every point is reachable."
+  },
+  "base_tolerance_semantics": {
+    "P11_4_and_P13_4_evaluator": "terminal-only: base_error is read from the final sample / final SIMP row; it is not a max over the whole 4.2 s window",
+    "task_text": "Task G-v2 gives base target [0,0.0055,1.60] with tol 0.05 but does not itself state whether the tolerance is window-wide",
+    "P14_choice": "P14.1 reports both; the outer bound above uses the window-wide box as the more permissive superset. If the tolerance is terminal-only, the window-wide bound is unconstrained, so the outer interval is at least as wide and still cannot exclude.",
+    "window_wide_outer_width_m": 1.027601578264195,
+    "terminal_only_outer_width": "UNBOUNDED_OR_LARGER_THAN_WINDOW_WIDE",
+    "terminal_only_still_no_exclusion": true,
+    "not_equivalent_to_base_tolerance": "Base position error is not COM displacement; the arm offset must be added with R_base and the psi projection."
+  },
+  "contact_geometry": {
+    "wall_center_m": [
+      0.0,
+      0.475,
+      1.6
+    ],
+    "wall_half_size_m": [
+      0.18,
+      0.025,
+      0.22
+    ],
+    "wall_front_y_m": 0.45,
+    "wall_x_range_m": [
+      -0.18,
+      0.18
+    ],
+    "wall_z_range_m": [
+      1.38,
+      1.82
+    ],
+    "base_geom_half_size_m": [
+      0.25,
+      0.2,
+      0.1
+    ],
+    "ee_target_m": [
+      0.0,
+      0.4255,
+      1.52
+    ],
+    "ee_target_offset_from_wall_m": 0.0245,
+    "joint_limits": "j0/j1/j2 are unlimited in the XML; the reachable set is limited by geometry/collision and by the task's joint velocity/torque constraints, not by joint-range boxes."
+  },
+  "flags": {
+    "rho_matches_mujoco": true,
+    "velocity_matches_mujoco": true,
+    "outer_width_exceeds_required_range": true,
+    "base_tolerance_is_not_com_tolerance": true,
+    "freejoint_omega_frame_mismatch_in_p13": true,
+    "omega_frame_note": "MuJoCo freejoint qvel[3:6] is body-frame angular velocity; P12/P13 fra_lib.metrics assigned it to omega_world without R_base @ qvel. P14.1 uses the corrected world-frame transport. This is a logging/observable-frame defect, not a change to the model dynamics."
+  },
+  "conclusion": "The exact COM map is verified against MuJoCo to <1e-9 m.  The base box plus the arm offset ball gives a psi outer interval wider than 0.04432 m, so the necessary condition alone cannot exclude Task G-v2.  This is an outer (superset) statement, not an attainability claim."
+}

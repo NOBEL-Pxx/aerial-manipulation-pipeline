@@ -1,0 +1,62 @@
+{
+  "note": "First divergence between the P9.4 exact saved-parameter replay and the P10 wrong-parameter replay.",
+  "baseline_6param_seed_31": {
+    "first_input": {
+      "k": 0,
+      "t": 0.0,
+      "d_tau_applied_max": 1.3192895491713346,
+      "d_thrust_cmd_max": 0.0,
+      "d_thrust_actual_max": 0.0
+    },
+    "first_full_state": {
+      "k": 0,
+      "t": 0.0,
+      "d_q_max": 0.0,
+      "d_base_v_max": 0.006504098343998812,
+      "d_base_omega_max": 0.07309080109906892
+    },
+    "first_joint_q": {
+      "k": 1,
+      "t": 0.0025,
+      "d_q_max": 0.0006767117835932059
+    },
+    "first_joint_qdd": {
+      "k": 0,
+      "t": 0.0,
+      "d_qdd_max": 111.39454942554426
+    }
+  },
+  "expanded_seed_11": {
+    "first_input": null,
+    "first_full_state": null,
+    "first_joint_q": null,
+    "first_joint_qdd": null
+  },
+  "expanded_seed_23": {
+    "first_input": {
+      "k": 0,
+      "t": 0.0,
+      "d_tau_applied_max": 3.9576257381204876,
+      "d_thrust_cmd_max": 2.4801022125016505,
+      "d_thrust_actual_max": 0.17097135257976692
+    },
+    "first_full_state": {
+      "k": 0,
+      "t": 0.0,
+      "d_q_max": 0.0,
+      "d_base_v_max": 0.015360614616577128,
+      "d_base_omega_max": 0.2378676200558162
+    },
+    "first_joint_q": {
+      "k": 1,
+      "t": 0.0025,
+      "d_q_max": 0.0018739645820866407
+    },
+    "first_joint_qdd": {
+      "k": 0,
+      "t": 0.0,
+      "d_qdd_max": 305.724699756041
+    }
+  },
+  "interpretation": "For seed 23 and baseline_6param_seed_31, the applied input differs at k=0. The base velocity/angular velocity state differs at k=0 because the wrong bias is injected immediately; joint position q first differs at k=1. Therefore the first point where every state component is identical is k=-1 (pre-control); the first executed control interval already differs."
+}

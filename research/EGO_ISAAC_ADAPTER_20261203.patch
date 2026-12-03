@@ -1,0 +1,95 @@
+diff --git a/src/planner/plan_env/include/plan_env/grid_map.h b/src/planner/plan_env/include/plan_env/grid_map.h
+index bba2603..0d880c6 100644
+--- a/src/planner/plan_env/include/plan_env/grid_map.h
++++ b/src/planner/plan_env/include/plan_env/grid_map.h
+@@ -79,6 +79,7 @@ struct MappingParameters {
+ 
+   /* visualization and computation time display */
+   double visualization_truncate_height_, virtual_ceil_height_, ground_height_, virtual_ceil_yp_, virtual_ceil_yn_;
++  double isaac_virtual_floor_;
+   bool show_occ_time_;
+ 
+   /* active mapping */
+@@ -324,6 +325,7 @@ inline int GridMap::getOccupancy(Eigen::Vector3d pos) {
+ }
+ 
+ inline int GridMap::getInflateOccupancy(Eigen::Vector3d pos) {
++  if (pos(2) <= mp_.isaac_virtual_floor_) return 1;
+   if (!isInMap(pos)) return -1;
+ 
+   Eigen::Vector3i id;
+@@ -801,4 +803,4 @@ inline double GridMap::getResolution() { return mp_.resolution_; }
+ 
+ // inline double GridMap::getResolution() { return mp_.resolution_; }
+ 
+-// #endif
+\ No newline at end of file
++// #endif
+diff --git a/src/planner/plan_env/src/grid_map.cpp b/src/planner/plan_env/src/grid_map.cpp
+index c55bcbe..4377596 100644
+--- a/src/planner/plan_env/src/grid_map.cpp
++++ b/src/planner/plan_env/src/grid_map.cpp
+@@ -50,6 +50,7 @@ void GridMap::initMap(ros::NodeHandle &nh)
+   node_.param("grid_map/frame_id", mp_.frame_id_, string("world"));
+   node_.param("grid_map/local_map_margin", mp_.local_map_margin_, 1);
+   node_.param("grid_map/ground_height", mp_.ground_height_, 1.0);
++  node_.param("grid_map/isaac_virtual_floor", mp_.isaac_virtual_floor_, -1000.0);
+ 
+   node_.param("grid_map/odom_depth_timeout", mp_.odom_depth_timeout_, 1.0);
+ 
+@@ -644,6 +645,15 @@ void GridMap::clearAndInflateLocalMap()
+       }
+ 
+   // add virtual ceiling to limit flight height
++  double isaac_floor = -1000.0;
++  node_.param("grid_map/isaac_virtual_floor", isaac_floor, -1000.0);
++  if (isaac_floor > mp_.ground_height_) {
++    int floor_id = floor((isaac_floor - mp_.map_origin_(2)) * mp_.resolution_inv_);
++    for (int x = md_.local_bound_min_(0); x <= md_.local_bound_max_(0); ++x)
++      for (int y = md_.local_bound_min_(1); y <= md_.local_bound_max_(1); ++y)
++        for (int z = 0; z <= floor_id && z < mp_.map_voxel_num_(2); ++z)
++          md_.occupancy_buffer_inflate_[toAddress(x, y, z)] = 1;
++  }
+   if (mp_.virtual_ceil_height_ > -0.5) {
+     int ceil_id = floor((mp_.virtual_ceil_height_ - mp_.map_origin_(2)) * mp_.resolution_inv_) - 1;
+     for (int x = md_.local_bound_min_(0); x <= md_.local_bound_max_(0); ++x)
+@@ -850,6 +860,17 @@ void GridMap::cloudCallback(const sensor_msgs::PointCloud2ConstPtr &img)
+   boundIndex(md_.local_bound_min_);
+   boundIndex(md_.local_bound_max_);
+ 
++  // Isaac platform envelope: preserve clearance for the hanging arm. This is
++  // an explicit task constraint, not sensed/ground-truth obstacle information.
++  double isaac_floor = -1000.0;
++  node_.param("grid_map/isaac_virtual_floor", isaac_floor, -1000.0);
++  if (isaac_floor > mp_.ground_height_) {
++    int floor_id = floor((isaac_floor - mp_.map_origin_(2)) * mp_.resolution_inv_);
++    for (int x = md_.local_bound_min_(0); x <= md_.local_bound_max_(0); ++x)
++      for (int y = md_.local_bound_min_(1); y <= md_.local_bound_max_(1); ++y)
++        for (int z = 0; z <= floor_id && z < mp_.map_voxel_num_(2); ++z)
++          md_.occupancy_buffer_inflate_[toAddress(x, y, z)] = 1;
++  }
+   // add virtual ceiling to limit flight height
+   if (mp_.virtual_ceil_height_ > -0.5) {
+     int ceil_id = floor((mp_.virtual_ceil_height_ - mp_.map_origin_(2)) * mp_.resolution_inv_) - 1;
+diff --git a/src/planner/plan_manage/src/ego_replan_fsm.cpp b/src/planner/plan_manage/src/ego_replan_fsm.cpp
+index 65a3290..8528aea 100644
+--- a/src/planner/plan_manage/src/ego_replan_fsm.cpp
++++ b/src/planner/plan_manage/src/ego_replan_fsm.cpp
+@@ -217,9 +217,16 @@ namespace ego_planner
+     // trigger_ = true;
+     init_pt_ = odom_pos_;
+ 
+-    Eigen::Vector3d end_wp(msg->pose.position.x, msg->pose.position.y, 1.0);
++    // Isaac integration: preserve the requested 3-D inspection altitude.
++    Eigen::Vector3d end_wp(msg->pose.position.x, msg->pose.position.y, msg->pose.position.z);
+ 
+     planNextWaypoint(end_wp);
++    // Optional Isaac task boundary: manual flight invalidates the old reference.
++    // Rebuild the local trajectory from measured odometry, not the old spline.
++    bool reset_on_goal = false;
++    ros::param::param<bool>("~isaac/reset_on_goal", reset_on_goal, false);
++    if (reset_on_goal)
++      changeFSMExecState(GEN_NEW_TRAJ, "ISAAC_GOAL_ODOM_RESET");
+   }
+ 
+   void EGOReplanFSM::odometryCallback(const nav_msgs::OdometryConstPtr &msg)

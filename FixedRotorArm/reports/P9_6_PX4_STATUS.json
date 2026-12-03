@@ -1,0 +1,75 @@
+{
+  "stage": "P9.6",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "experiment_platform": "MuJoCo 3.12.0 prototype only; no PX4 native SITL and no hardware",
+  "official_documentation": {
+    "url": "https://docs.px4.io/main/en/simulation/px4_sitl_prebuilt_packages",
+    "claim": "PX4 documents prebuilt .deb packages for SIH (px4) and Gazebo Harmonic (px4-gazebo), plus Docker images; stable and pre-release packages are published on the PX4 Releases page.",
+    "packages": [
+      {"name": "px4", "simulator": "SIH", "nominal_size": "~10 MB"},
+      {"name": "px4-gazebo", "simulator": "Gazebo Harmonic", "nominal_size": "~30 MB"}
+    ],
+    "target_platforms": "Ubuntu 22.04/24.04 amd64 and arm64"
+  },
+  "release_asset_audit": {
+    "v1_18_0_release_api": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/456209945/assets",
+    "v1_18_0_asset_count_all_pages": 453,
+    "v1_18_0_deb_findings": [
+      "voxl-px4_1.18.0_arm64.deb",
+      "no px4-gazebo_*.deb",
+      "no px4_*_amd64.deb"
+    ],
+    "v1_18_0_expanded_assets_url": "https://github.com/PX4/PX4-Autopilot/releases/expanded_assets/v1.18.0",
+    "v1_18_0_expanded_findings": [
+      "px4_1.18.0_arm64.deb",
+      "voxl-px4_1.18.0_arm64.deb"
+    ],
+    "v1_17_0_release_api": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/tags/v1.17.0",
+    "v1_17_0_asset_count": 211,
+    "v1_17_0_deb_findings": [],
+    "conclusion": "The documented amd64 px4/px4-gazebo .deb assets were not found in the stable v1.18.0 or v1.17.0 release assets. The asset page only exposed arm64 packages. No amd64 PX4 SITL package was installed."
+  },
+  "wsl_environment_probe": {
+    "distribution": "Ubuntu",
+    "architecture": "x86_64",
+    "docker": "absent",
+    "snap": "absent",
+    "apt_px4_packages": 0,
+    "gazebo": "gz sim 8.15.0 available",
+    "px4_source_tree_root": "/root/PX4-Autopilot",
+    "px4_source_tree_present": false,
+    "px4_native_process_started": false,
+    "flight_test_performed": false
+  },
+  "attempts": [
+    {
+      "attempt": "official prebuilt px4-gazebo .deb",
+      "result": "NOT_AVAILABLE_FOR_AMD64",
+      "detail": "The documented package is absent from the checked GitHub release assets; only arm64 assets were found."
+    },
+    {
+      "attempt": "official px4 SIH .deb",
+      "result": "NOT_AVAILABLE_FOR_AMD64",
+      "detail": "No amd64 px4_*.deb was present in the checked assets."
+    },
+    {
+      "attempt": "Docker image px4io/px4-sitl",
+      "result": "BLOCKED",
+      "detail": "WSL has no docker daemon/client; Docker Hub registry was unreachable from WSL (network unreachable)."
+    },
+    {
+      "attempt": "PX4 source build",
+      "result": "NOT_RUN",
+      "detail": "Source tree is absent; a fresh source build would require submodules and a long toolchain build, and was not attempted in this round."
+    }
+  ],
+  "not_run": [
+    "standard X500 takeoff and hover",
+    "attitude tracking",
+    "position tracking",
+    "actuator saturation diagnostics under PX4",
+    "arm-equipped free-base reaction test under PX4"
+  ],
+  "interpretation": "PX4_NATIVE_BASELINE=false is a packaging/environment limitation, not a PX4 flight failure. All P9 MuJoCo results remain platform-local and must not be presented as cross-platform or hardware performance."
+}

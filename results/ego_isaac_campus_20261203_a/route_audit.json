@@ -1,0 +1,11 @@
+{
+  "path_length_m": 21.93235864951949,
+  "altitude_min_max_m": [
+    1.2997651100158691,
+    2.5172674655914307
+  ],
+  "minimum_allocation_scale": 0.35892048478126526,
+  "reference_tracking_rms_m": 0.02051381304512187,
+  "sampled_base_aabb_obstacle_clearance_lower_bound_m": 0.6869088842636889,
+  "initial_depth_points_within_5cm_of_obstacle": 0
+}

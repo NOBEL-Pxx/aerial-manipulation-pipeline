@@ -1,0 +1,116 @@
+{
+  "arbitrary_rotation": {
+    "completed": 8,
+    "collision_positives": 4,
+    "contact_free_negatives": 4,
+    "dangerous_false_clear": 0,
+    "conservative_rejection": 4,
+    "decisions": [
+      {
+        "case": "entry2027_v0.35_d0.400",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.635128240196253
+      },
+      {
+        "case": "entry2027_v0.35_d0.475",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.635127617649982
+      },
+      {
+        "case": "entry2027_v0.70_d0.600",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.8375357514686457
+      },
+      {
+        "case": "entry2027_v0.70_d0.800",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.8375323892763182
+      },
+      {
+        "case": "entry2203_v0.35_d0.400",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.634475502433749
+      },
+      {
+        "case": "entry2203_v0.35_d0.475",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.6344734938687984
+      },
+      {
+        "case": "entry2203_v0.70_d0.600",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.8338169417634251
+      },
+      {
+        "case": "entry2203_v0.70_d0.800",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.8338236117316913
+      }
+    ]
+  },
+  "prebrake_pose": {
+    "completed": 8,
+    "collision_positives": 4,
+    "contact_free_negatives": 4,
+    "dangerous_false_clear": 0,
+    "conservative_rejection": 2,
+    "decisions": [
+      {
+        "case": "entry2027_v0.35_d0.400",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.5286916547234888
+      },
+      {
+        "case": "entry2027_v0.35_d0.475",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.5286097418690658
+      },
+      {
+        "case": "entry2027_v0.70_d0.600",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.7311766367802393
+      },
+      {
+        "case": "entry2027_v0.70_d0.800",
+        "clear": true,
+        "collision": false,
+        "required_distance_m": 0.7310246253835992
+      },
+      {
+        "case": "entry2203_v0.35_d0.400",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.5279539210943615
+      },
+      {
+        "case": "entry2203_v0.35_d0.475",
+        "clear": false,
+        "collision": false,
+        "required_distance_m": 0.5279368284953775
+      },
+      {
+        "case": "entry2203_v0.70_d0.600",
+        "clear": false,
+        "collision": true,
+        "required_distance_m": 0.7274354760380835
+      },
+      {
+        "case": "entry2203_v0.70_d0.800",
+        "clear": true,
+        "collision": false,
+        "required_distance_m": 0.7273978073350069
+      }
+    ]
+  }
+}

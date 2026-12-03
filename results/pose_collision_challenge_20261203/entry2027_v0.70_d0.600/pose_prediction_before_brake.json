@@ -1,0 +1,54 @@
+{
+  "frame_before_step": 2353,
+  "quaternion_xyzw": [
+    5.157698979019187e-06,
+    4.287544470571447e-07,
+    3.000739923209039e-08,
+    1.0
+  ],
+  "angular_velocity_world": [
+    0.00015209359116852283,
+    -2.72516263066791e-05,
+    -4.820515096071176e-05
+  ],
+  "normal": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "initial_gap_m": 0.5964738612767562,
+  "pose_bound": {
+    "support_bound_m": 0.32665358720381293,
+    "sampled_support_m": 0.31559197583973686,
+    "grid_cover_remainder_m": 0.011061611364076062,
+    "limits_rad": [
+      0.23621674904695342,
+      0.23521801706150194,
+      0.05038563791540085
+    ],
+    "initial_yaw": 6.00192212353443e-08,
+    "horizon_s": 8.0
+  },
+  "stop_prediction": {
+    "initial_gap_m": 0.5964738612767562,
+    "approach_speed_m_s": 0.6812101602554321,
+    "delay_s": 0.2,
+    "physical_advance_m": 0.29092445952949697,
+    "corrected_advance_m": 0.3860766643757708,
+    "corrected_forward_bound_m": 0.3945230495764263,
+    "predicted_final_error_m": 0.04459670325574476,
+    "predicted_final_speed_m_s": 0.015190499171501757,
+    "predicted_return_from_peak_m": 0.43195466632700097,
+    "predicted_settling_time_s": 7.248742394030871,
+    "physical_predicts_no_contact": true,
+    "corrected_predicts_no_contact": false,
+    "predicts_convergence": true,
+    "physical_accept": true,
+    "corrected_accept": false,
+    "status": "empirical finite-window prediction; no certified guarantee"
+  },
+  "collision_allowance_m": 0.01,
+  "combined_required_distance_m": 0.7311766367802393,
+  "conditional_predicts_no_contact": false,
+  "status": "SHADOW: conditional tracking box, effective offsets unresolved"
+}

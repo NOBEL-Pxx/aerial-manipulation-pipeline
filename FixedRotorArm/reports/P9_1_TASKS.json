@@ -1,0 +1,48 @@
+{
+  "stage": "P9.1",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "task_R": {
+    "id": "Task_R_strict_2Hz",
+    "type": "strict reference tracking",
+    "reference": "q1=0.50 rad sin(2*pi*2.0*t+4.19), q2=0.30 rad sin(2*pi*2.0*t+4.19+0.30), q0=0",
+    "frequency_hz": 2.0,
+    "duration_s": 3.0,
+    "cycle_count": 6,
+    "phase_rad": 4.19,
+    "initial_state": "q=0, qd=0, base [0,-0.15,1.6]",
+    "base_target": [0.0, 0.270, 1.52],
+    "task_error_max_rad": 0.12,
+    "attitude_hard_deg": 15.0,
+    "attitude_advisory_deg": 10.0,
+    "joint_torque_max_Nm": 5.0,
+    "joint_velocity_hard_rad_s": 8.0,
+    "motor_max_N": 20.0,
+    "base_y_max_m": 0.30,
+    "wall_clearance_min_m": 0.005,
+    "forbidden_changes": ["frequency", "cycle_count", "phase", "reference amplitude", "deadline", "tolerances"]
+  },
+  "task_G": {
+    "id": "Task_G_fixed_geometry_contact",
+    "type": "fixed geometry goal with fixed deadline",
+    "start_base": [0.0, -0.15, 1.6],
+    "goal_base": [0.0, 0.0055, 1.6],
+    "goal_ee": [0.0, 0.4255, 1.52],
+    "wall_front_y_m": 0.45,
+    "deadline_s": 4.2,
+    "operation_count": 1,
+    "phases_s": {
+      "approach": [0.0, 2.95],
+      "establish": [2.95, 3.05],
+      "hold": [3.05, 3.80],
+      "retreat": [3.80, 4.20]
+    },
+    "required_path": "approach along +y, make l2 wall contact, hold 5-30 N for >=0.20 s, retreat",
+    "final_ee_tolerance_m": 0.02,
+    "contact_force_min_N": 5.0,
+    "contact_force_max_N": 30.0,
+    "sustained_window_s": 0.20,
+    "forbidden_changes": ["omit approach", "omit hold", "reduce operation count", "exceed deadline", "relax force band or duration"]
+  },
+  "comparability_rule": "A controller or optimiser is only compared inside one of these task definitions; Task R results cannot be relabelled as Task G results."
+}

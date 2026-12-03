@@ -1,0 +1,453 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{../results/r3_campus_switch/}}
+
+\setlength{\textfloatsep}{2pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\begin{document}
+
+\title{The Computation Was Never Wrong:\\ Clearance Criteria, One Unmapped Obstacle}
+% Submission note. The assigned Paper ID is appended to the last line of the title
+% after the OpenReview submission is created, per the RSS instructions; it does not
+% belong in the author block, and no submission-type line is added here.
+
+\author{\IEEEauthorblockN{Author Names Omitted for Anonymous Review}}
+
+\maketitle
+
+\begin{abstract}
+Flight acceptance, online safety gating, and post-hoc incident review each rely on a different notion of ``clearance'': perception voxels, static-asset geometry, or contact reports. These are routinely treated as three measurements of one quantity, and a mission is accepted if any one of them reports enough metres.
+
+We test that assumption with a single-boolean experiment. One barrier is created at runtime and appears in no prior map, 28\,m ahead of a vehicle on its already-planned route, and two missions are flown that differ only in whether the onboard perception pipeline runs. With perception disabled the vehicle collides---200 contact events, 133.7\,N peak, 202 consecutive frames---while the static-asset criterion reports 131\,m of clearance and is right: no building stands that near. The voxel criterion returns only \textsc{undecidable}, on zero occupied voxels. Re-evaluating the same asset criterion with the barrier's box supplied yields 0.2505\,m, matching the simulator's internal value to 0.3\,mm: the computation was never wrong, the input domain was. With perception enabled the mission is safe by 3.42\,m, but the avoidance is produced by the same occupancy memory the voxel criterion reads, so it is not an independent witness.
+
+The three criteria differ along two axes---in what they read, and in whether their verdict space can express absence---and only the one that reads the world has no missing region. The structural fact is not about verdicts but about inputs: a criterion that reads a map returns the same verdict on two worlds that induce the same map, so no reading of its own memory can reveal what the memory lacks, and a third value changes where silence is reported, not what the map knows. Three values are necessary for absence to be reportable at all, and still not sufficient, because absence is the easy case. A run in which one obstacle returns no depth while every other surface is seen shows the hard one: the box's own voxels are written free, the tube of the query that releases the leg is four tenths known and holds no occupied cell, \textsc{clear} is returned, and the vehicle is released into a 0.25\,m pass. No threshold on the same input helps---to forbid that leg the gate must first forbid the flight that touched nothing, at 9.0\,m.
+\end{abstract}
+
+\section{Introduction}
+
+Autonomous aerial inspection is limited less by flight than by acceptance. The field has invested heavily in the flight---planners guaranteeing clearance along a path, occupancy maps fused fast enough for onboard use, collision checkers fast enough for the control loop---and little in the criterion that closes it: the function deciding whether the vehicle cleared an object it was not told about.
+
+An aerial vehicle is judged at three times by three things. Before flight, a planner checks clearance against a static model. During flight, an onboard gate checks it against the occupancy map the vehicle built from its own sensors. After a mishap, an incident review checks the contact log. Each is called ``clearance'' and reported in metres, so it is natural---and, we argue, wrong---to treat them as three measurements of one quantity.
+
+They do not differ in precision; they differ in \emph{what they are looking at}. A static model contains the objects that existed when it was authored; an occupancy map contains the space the sensors have observed; a contact log contains the space the vehicle has touched. Only the last is not a representation, and even it observes nothing but the skin it has already touched: it is a label on a trajectory already flown, not a survey of the space ahead. A criterion with two verdicts has nowhere to report the boundary it cannot see.
+
+This paper isolates that failure. We ask a narrow, falsifiable question: \emph{for an obstacle created at runtime and absent from every prior map, do these three criteria agree on whether the vehicle cleared it?} We answer with a controlled experiment in which one barrier is injected onto an otherwise unmodified mission, and the only manipulated variable is whether perception runs.
+
+Our contributions:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item A deterministic negative sample: an injected collision reproducing byte-for-byte across seven independent launches, so the disagreement can be recomputed by a third party.
+\item A frame-level comparison of the three criteria, showing that at first contact two report nothing in the way and only the third reads the collision (Fig.~\ref{fig:verdicts}).
+\item An attribution separating algorithmic error from data-source error: re-running the static criterion with the barrier's geometry supplied reproduces ground truth to 0.3\,mm, so at one radius the disagreement sits in the input list and not the arithmetic---though the deployed radius was itself 59\,mm short, and that part is geometry.
+\item A false-certificate experiment (Sec.~\ref{sec:silence}) and a negative theorem (Sec.~\ref{sec:formal}): with one obstacle returning no depth while every other surface is seen, the tube of the query that releases the leg is 0.410 known and holds no occupied cell, so the specified rule says \textsc{undecidable} and the threshold flown clears it---and a criterion that reads a map cannot falsify that map, which is why three values are necessary for absence and not sufficient for a wrong map.
+\end{itemize}
+
+We do not claim that perception is unreliable, nor that static models are useless: both can be simultaneously, correctly, and catastrophically silent about the same object, and the consumer of their outputs has no way to tell silence from safety.
+
+This is a diagnostic paper---no policy, no perception algorithm, no detector. It isolates a failure mode, locates where it enters, and states what a criterion would have to do to avoid it; the claim is narrow by design, and every number is meant to be recomputed rather than believed.
+
+\subsection*{Related work}
+
+\textbf{Making the representation better.} OctoMap established probabilistic occupancy with an explicit unknown state~\cite{octomap}; Voxblox made incremental distance fields fast enough for onboard use~\cite{voxblox}; receding-horizon planners consume such maps to guarantee clearance along a path~\cite{bircher}. RialTo carries this furthest, rebuilding the scene as a digital twin from a handful of scans~\cite{rialto}. All raise the quality of $P$'s input; none changes what $P$ returns when that input is empty, and refresh helps only for objects that were there to be scanned.
+
+\textbf{Making the check faster and tighter.} Collision-affording point trees answer exact nearest-neighbour queries against raw point clouds in nanoseconds~\cite{capt}; MPCC++ folds a track constraint into the cost and flies at over 80\,km/h with no gate crashes~\cite{mpcc}. Both inherit the assumption CAPT states openly---all obstacle geometry and positions known~\cite{capt}. Our experiment tests it.
+
+\textbf{Making the map honest about its own error.} Closest to this is certifiably-correct mapping~\cite{certifiable}, partitioning the world into free, occupied and unknown and deflating the free set under odometry error so the claimed-safe region stays provably inside the truly free one. That repairs error \emph{within} a map; we address objects \emph{absent from} it, and the experiment shows the free set itself asserting what is not there.
+
+\textbf{Learning around the map.} RAPID folds perception, mapping and planning into one inverse-RL policy trained in simulation and flown at 8.8\,m/s without retuning~\cite{rapid}; a learned perceptive forward-dynamics model replaces the explicit map, lifting navigation success by 27\%~\cite{pfd}. Neither answers what the policy's implicit model never contained.
+
+\textbf{Independence and perimeter defence.} Runtime assurance interposes a checker between controller and actuators, on the premise that a checker sharing the controller's assumptions detects nothing~\cite{shielding}. ViSafe shows the strong alternative---vision-only detect-and-avoid with provable runtime guarantees at 144\,km/h closing~\cite{visafe}---but requires perception \emph{present}; our sample is about its absence. Safety filters from Poisson's equation~\cite{poisson} and latent-space reachability~\cite{latent} draw their safety set from a map and inherit its silence when that map is incomplete.
+
+\textbf{Comparison as a method.} Kunapuli \emph{et al.}~\cite{leveling} show the perceived gap between learned and classical controllers shrinks once the comparison is symmetric. Our three criteria are compared under that discipline: one trajectory set, one physics engine, one metric; the only manipulated variable is the input each criterion is handed.
+
+\section{Three Criteria and Their Input Domains}
+
+We consider three criteria, $P$ (perception), $G$ (geometry), $C$ (contact). Each takes a trajectory $\mathbf{x}(t)$ and returns a verdict in $\{\textsc{clear},\textsc{blocked},\textsc{undecidable}\}$.
+
+\subsection{Perception voxels ($P$)}
+
+The vehicle fuses depth into a voxel map partitioned into occupied $\mathcal{O}$, known-free $\mathcal{F}$, and unobserved $\mathcal{U}$. For a planned segment, $P$ samples points along it and asks whether any falls within a tube of radius $r$ around an occupied voxel. The rule this paper specifies is \textsc{blocked} if an occupied voxel lies inside the tube, \textsc{clear} only if the tube is entirely covered by $\mathcal{F}$, \textsc{undecidable} otherwise. The gate actually flown is a threshold relaxation of it: \textsc{undecidable} below $C_{\min}=0.40$ of tube cells known, \textsc{blocked} below $M_{\min}=1.0$\,m of clearance, \textsc{clear} otherwise---so a tube four-fifths unobserved can be cleared, which the specified rule forbids. Sec.~\ref{sec:silence} reports what that relaxation costs; it is the second route by which a partial map becomes a certificate.
+
+Two scopes of ``clearance'' must be kept apart. \emph{Local} clearance attaches to one queried segment---its tube covered and empty; \emph{path} clearance to the whole leg a gate releases, as the conjunction of local verdicts over it. The 144 queries of Sec.~\ref{sec:silence} are local and each returns \textsc{clear}; the release is the path decision built on them, so one local \textsc{undecidable} would leave the leg uncertified.
+
+The critical property is that $P$'s answer is a function of $\mathcal{O}$, and $\mathcal{O}$ is empty when nothing has been observed: zero occupied voxels yields \textsc{clear} or \textsc{undecidable}, never \textsc{blocked}. \emph{An empty map is not evidence of an empty world.}
+
+\subsection{Static-asset geometry ($G$)}
+
+$G$ loads the site asset, extracts an axis-aligned bounding box per prim, and computes the minimum distance $d$ from the trajectory to each box, plus a KD-tree over all mesh vertices to catch shapes whose boxes are uninformative---thin shells, foliage, poles. Three quantities must be kept apart, because conflating them is how a numerically correct computation returns a wrong verdict. The \emph{distance} $d$ is a property of the trajectory and the map alone. The \emph{criterion} turns $d$ into a verdict through a contact radius: \textsc{blocked} iff $d<r$, where $r$ is the body's reach towards the surface it would strike---a direction-dependent quantity, measured here by contact rather than derived from a mesh (Sec.~\ref{sec:results}). The \emph{threshold} $\theta$ is a separate safety margin, so the gate flown is $d<\theta$ for $\theta\ge r$. Writing the criterion as ``does the centre enter the box'' is the case $r=0$---the vehicle as a point---and it is silent on every contact of this kind.
+
+$G$'s input domain is the asset file, and any object created after that file was authored is, from $G$'s perspective, not merely distant but \emph{nonexistent}---reported as clearance, not as uncertainty.
+
+\subsection{Contact ($C$)}
+
+$C$ reads physics-engine contact sensors and integrates net normal force over the vehicle body and its manipulator: \textsc{blocked} if any contact exceeds a noise floor, \textsc{clear} otherwise. Its input domain is the physical world, the only one of the three that is not a representation. Its cost is latency---it can only report a collision already begun---and that makes it something other than a gate: $C$ labels a trajectory already flown where $G$ and $P$ predict one not yet flown, and it holds no opinion on a box 28\,m ahead that nothing has touched.
+
+Comparing the three therefore compares a ground-truth label with two predictions, a difference in task and not only in accuracy; what $C$ uniquely provides is the reference the other two are scored against.
+
+\subsection{When can a criterion be falsified?}
+\label{sec:formal}
+
+Write the world as $\mathcal{W}=\mathcal{F}\sqcup\mathcal{O}$ and let $\ell_{\mathcal{W}}:\mathcal{W}\to\{F,O\}$ be its true labelling. A criterion does not read the world but an \emph{estimate} of it, $\hat\ell_{\mathcal{M}}:\Omega\to\{F,O,\bot\}$ over the region $\Omega$ its map covers, with $\bot$ for no evidence. Two failures follow, and they are disjoint. The map can be \emph{incomplete}, $\mathcal{U}=\{q:\hat\ell_{\mathcal{M}}(q)=\bot\}$---the set this paper has so far called unrepresented---or it can be \emph{wrong}, $E_{FO}=\{q:\ell_{\mathcal{W}}(q)=O,\hat\ell_{\mathcal{M}}(q)=F\}$: space it calls free that is not. Coverage addresses the first only; a map may be total, $\mathcal{U}=\emptyset$, and still assert freedom over what is occupied. Table~\ref{tab:states} lists the four cases a voxel can be in. Let $V$ be a finite poset of verdicts and $\varphi:\textsc{Seg}\times\mathcal{M}\to V$ a criterion reading $\mathcal{M}$; call $|V|$ its \emph{arity}. Then $\mathcal{M}_G$ is the asset, $\mathcal{M}_P$ occupancy built from observations, and $\mathcal{M}_C$ the world itself.
+
+The interface does not accept $\bot$: a vehicle in flight must be told something, $\varphi$ must therefore be total, $\bot$ is the least informative verdict, and a criterion whose $V$ has no bottom is not a different kind of object but an incomplete one, owing a \emph{coercion} $\tau:V\cup\{\bot\}\to V$ that decides what no-evidence becomes. Let $D$ be a finite poset of decisions with bottom $\bot_D$ and incomparable $\textsf{permit}$ and $\textsf{forbid}$, the latter the only value that stops motion, and $\kappa:V\to D$ monotone with $\kappa(\textsc{clear})=\textsf{permit}$, $\kappa(\textsc{blocked})=\textsf{forbid}$. Call $(\varphi,\kappa)$ \emph{sound on $\mathcal{M}$} if every trajectory that collides \emph{inside} $\mathcal{M}$ reaches \textsf{forbid}, and \emph{globally sound} if this holds with $\mathcal{M}=\mathcal{W}$; \emph{live${}_\exists$} if some collision-free mission avoids \textsf{forbid}, \emph{live${}_\forall$} if every one does. The two readings differ, and which is meant is what (iii) turns on. One demand carries the content of the interface: $\kappa(\bot)\ne\kappa(\textsc{clear})$---no evidence is not the same decision as evidence of safety.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\setlength{\tabcolsep}{3.4pt}
+\caption{What a voxel can be, and what each case does to a safety claim. State is $\hat\ell_{\mathcal{M}}$ over the true $\ell_{\mathcal{W}}$. Coverage fails on the first row, correctness on the last, and the two are independent: a map can be total and still wrong.}
+\label{tab:states}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+State & Coverage & Correct & Risk & Consequence \\
+\midrule
+$\bot$ / either    & incomplete & none claimed & none & \textsc{undecidable} \\
+$F$ / $F$          & complete   & correct      & none & counts as evidence \\
+$O$ / $O$          & complete   & correct      & none & blocks the leg \\
+$F$ / $O$          & complete   & \emph{wrong} & false \textsc{clear} & $E_{FO}\neq\emptyset$ \\
+\bottomrule
+\end{tabular}
+
+Two facts organize this section: a criterion reading a map cannot falsify it, whatever verdict set it uses (Prop.~1); three values make absence reportable, not a wrong map safe (Thm.~1).
+\end{table}
+
+\textbf{Proposition 1 (no self-falsification).} Fix a trajectory $\mathbf{x}$ and a criterion $P$ that reads a map and nothing else. If two worlds $\mathcal{W}$ and $\mathcal{W}'$ yield the same map for $\mathbf{x}$, then $P$ returns the same verdict on both---including when $\mathbf{x}$ collides in one and not the other.
+
+\emph{Proof.} $P$'s inputs are the trajectory and the map; it has no third channel. If $\mathcal{M}(\mathbf{x},\mathcal{W})=\mathcal{M}(\mathbf{x},\mathcal{W}')$, then every quantity $P$ evaluates---occupancy along the path, distance to the nearest claimed surface---takes the same value in both worlds, so the verdict does. The collision is not among those quantities: it is a fact about $\mathcal{W}$, and $\mathcal{W}\setminus\mathcal{M}$ is precisely what the map does not carry. A verdict that separated the two worlds would therefore have to be a function of an input $P$ does not have. Applied to the controller's own map $\mathcal{M}_P$, which is induced by what it has observed, the verdict at the next query is fixed by that record before the flight continues: reading $\mathcal{M}_P$ again cannot reveal what the record does not contain. To witness an error \emph{in the map} the criterion must read a channel other than $\mathcal{M}_P$; an error in the \emph{plan} is a different matter, and a criterion reading the same map under an independent implementation can still catch it. Independence therefore splits into observation and algorithm, and only the first is what this proposition forces. $\square$
+
+\textbf{Theorem 1 (three values are necessary, not sufficient).} Under these conditions: (i) any such $V$ has at least three elements, with $\bot$ strictly below both \textsc{clear} and \textsc{blocked} and those two incomparable, and the three-element one is unique up to isomorphism; (ii) $\kappa(\bot)<\textsf{permit}$---no evidence never reads as a permit---and on $D=\{\bot_D,\textsf{permit},\textsf{forbid}\}$ this forces $\kappa(\bot)=\bot_D$, making the two posets isomorphic; this escapes one failure mode, silence read as permission, and not the other, silence not stopping; (iii) no coercion $\tau:\{\textsc{clear},\textsc{blocked},\bot\}\to\{\textsc{clear},\textsc{blocked}\}$ is sound on $\mathcal{M}$ and live${}_\forall$ on a world whose every collision-free mission leaves $\mathcal{M}$; under the weaker live${}_\exists$ reading one is, and it buys safety only by forbidding every mission that leaves $\mathcal{M}$; (iv) the three-element $V$ attains expression, not enforcement: leaving $\bot$ at $\bot_D$ neither permits nor forbids, and $\eta(\bot_D)=\textsf{forbid}$ repairs absence but not a map with $E_{FO}\ne\emptyset$.
+
+\emph{Proof.} (i) $\kappa$ is a function and $\textsf{permit}\ne\textsf{forbid}$, so $\textsc{clear}\ne\textsc{blocked}$. Monotonicity gives $\kappa(\bot)\le\kappa(\textsc{clear})$; the last demand, read at $\tau(\bot)=\bot$, forbids equality, so $\kappa(\bot)<\kappa(\textsc{clear})$ and $\bot\ne\textsc{clear}$. The same argument with $\kappa(\textsc{blocked})=\textsf{forbid}$ gives $\bot\ne\textsc{blocked}$. The three are therefore distinct and the three-element poset satisfies every condition; conversely any admissible $V$ contains these three elements with $\bot$ below the other two, so it contains the three-element poset as a subposet, and no smaller poset is admissible since all three are forced. (ii) Monotonicity gives $\kappa(\bot)\le\textsf{permit}$, and equality would make $\kappa(\tau(\bot))=\textsf{permit}=\kappa(\textsc{clear})$ at $\tau(\bot)=\bot$, so $\kappa(\bot)<\textsf{permit}$; in the three-element $D$ the only element below \textsf{permit} is $\bot_D$. (iii) $\tau(\bot)=\textsc{clear}$ returns \textsf{permit} on no evidence, violating $\kappa(\bot)\ne\kappa(\textsc{clear})$. $\tau(\bot)=\textsc{blocked}$ is sound on $\mathcal{M}$ and forbids every mission through $\mathcal{U}$; such a mission is collision-free by hypothesis and leaves $\mathcal{M}$, so live${}_\forall$ fails. Under live${}_\exists$ the same $\tau$ is admissible as soon as some collision-free mission lies inside $\mathcal{M}$, and the mission it saves is one the criterion already covered---the coercion is live exactly where it is already sound, which is no gain. (iv) Leaving $\bot$ at $\bot_D$, a further stage $\eta:D\to D'$ with $\eta(\bot_D)=\textsf{forbid}$ restores soundness for absence and gives up live${}_\exists$ on $\mathcal{U}$, the trade (iii) already priced. It does \emph{not} reach a map with $E_{FO}\ne\emptyset$: our missed-detection run is exactly that case, where $\varphi$ returns \textsc{clear}, $\kappa$ returns \textsf{permit}, and $\eta$ is never called. Global soundness therefore needs a second premise beside coverage---that $\mathcal{M}$ never marks occupied space free---and Sec.~\ref{sec:silence} shows it failing. $\square$
+
+\textbf{Corollary 1 (both criteria, one theorem).} $G$ has a two-element $V$ with no $\bot$, so (iii) applies whatever $\tau$ is chosen---without appeal to its algorithm or threshold. $P$ has the three-element $V$ and returns $\bot$ on an empty map, correct at the criterion; but its gate is $D=\{\textsf{permit},\textsf{forbid}\}$ with no bottom, so $\bot$ has nowhere to land that is neither, and (iii) applies one layer downstream. Arity is conserved because the argument is about where $\bot$ can land.
+
+\textbf{Corollary 2 (the blind interval).} Let $\mathcal{M}_G$ be frozen at $t_0$ and its \textsc{clear} consumed at threshold $\theta$. Any obstacle created after $t_0$ contributes nothing to any verdict: where the criterion reports \textsc{clear}, that verdict is about a world that does not contain it. The failure set is a region in space and time, not a probability. Two sets must be kept apart here, and only one of them $\theta$ can touch. $\theta$ does act on what is flown at all: for $\theta_2>\theta_1$ the permitted set is nested, $\mathcal{A}_{\theta_2}\subseteq\mathcal{A}_{\theta_1}$, so a higher threshold does reduce the dangerous trajectories released---by forbidding more, monotonically, and it cannot tell which is which. What $\theta$ cannot touch is the representable set: it partitions $\mathcal{M}$ into a part reported clear and a part reported blocked, adds no voxel to either, and leaves $E_{FO}$ where it was. Sec.~\ref{sec:threshold} measures both boundaries.
+
+The three criteria do not fail independently. They fail because $\mathcal{U}\cup E_{FO}$ is non-empty, because two of them were never given the world, and because the one that was given it cannot say so before contact.
+
+\section{Injection Experiment}
+
+\subsection{Platform and scene}
+
+Simulation runs in Isaac Sim 6.2 with Isaac Lab 3.0~\cite{isaacsim,isaaclab}. The site is a 9.17\,MB USD campus asset of 256 prims---buildings, trees, lamps, a running track---and the vehicle is a quadrotor with a six-axis manipulator, flying a pre-planned 318\,m route at 8.0\,m altitude.
+
+\subsection{The injected obstacle}
+
+The barrier is created \emph{after} route planning, at runtime, as a unit cube scaled to $5\times5\times8$\,m, centred 28.0\,m along the route at $[7.529,-26.969,8.000]$. Its vertical extent $z\in[4.0,12.0]$ brackets the cruise altitude exactly, so it sits in the path, in the physics scene---and is absent from the USD asset, from every box $G$ can see, and from every KD-tree vertex.
+
+This is not adversarial: it is the ordinary case of a site that changed after the map was made---new construction, a parked vehicle, a scaffold.
+
+\subsection{Two conditions, one variable}
+
+Two missions start from an identical state, gains, seed, and jitter. \textbf{Perception off} ($\mathrm{S2}$) disables the observation phase: no depth fused, no occupancy accumulated, and the vehicle flies the planned route exactly. \textbf{Perception on} ($\mathrm{run10}$, $\mathrm{S2b}$) runs the full pipeline including the safety gate, which may halt or replan. Everything else---asset, route, controller, barrier, timestep---is bit-identical; the missions differ in one boolean.
+
+\subsection{Instrumentation}
+
+$G$ is evaluated twice on the same trajectory: against the asset alone (condition $A$) and with the barrier's box supplied ($A^+$); the difference isolates the input domain. Contact is recorded by two sensors at 60\,Hz; a second engine renders the same instant from UDP state at 20\,Hz.
+
+\section{Results}\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{fig2_three_verdicts.pdf}
+\caption{One operating point, three readings. (a) Where the route does pass close to an asset: B0036, $24\times15.5\times16$\,m from the USD scene, which the route turns back from at 9.010\,m---the gap $G$ measures (blue: perception off; grey dashed: perception on). (b) The box mouth at contact: 0.2505\,m to the top face, no asset within 131\,m. (c) At frame 2205 $P$ returns \textsc{undecidable}, $G$ \textsc{clear}, and only $C$ reads the world---after contact.}
+\label{fig:verdicts}
+\end{figure*}
+
+\subsection{The vehicle collides}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{One criterion, two input domains, one trajectory. $d$ is the minimum centre-to-face distance over the whole flight; the gap subtracts the measured contact reach $r$ (0.2505\,m head-on, 0.3094\,m diagonal); the verdict follows from the sign.}
+\label{tab:attrib}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Input & $d$ & $d-r$ & Verdict \\
+\midrule
+$A$      & asset prims       & 9.010\,m  & $+8.70$\,m & \textsc{clear} \\
+$A^+$    & $A$ + barrier     & 0.2505\,m & $-0.058$\,m & \textsc{blocked} \\
+Internal & physics engine    & 0.2502\,m & ---        & contact \\
+\midrule
+\multicolumn{2}{@{}l}{$|A^+ - \text{internal}|$} & \multicolumn{3}{l}{0.0003\,m} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With perception disabled the vehicle reaches the barrier and does not stop. Contact is first detected at frame 2205, the body at $[8.763,-24.218,8.031]$, 0.2505\,m outside the barrier's $y^+$ face; peak net force 133.7\,N occurs on that frame, and contact persists for 202 consecutive frames (3.37\,s) as the vehicle slides along the face, decaying to 3.7\,N---200 logged events.
+
+This is a glancing contact, not a head-on stop: the centre never enters the box, so a criterion that tests only the centre stays silent, while the collision happens at the body surface. Yet the mission completes the inspection and reports \texttt{reached} with an error of 0.048\,m, and fails acceptance.
+
+One detail matters later. The clearance bottoms out at 0.2502\,m measured and 0.2505\,m commanded, at the frame of first contact---closest approach and collision are the same instant. Contact begins where the centre is 0.2505\,m outside the face, exactly the body's reach towards that face, so the surface gap is zero. That reach is not one number: the diagonal approach (Table~\ref{tab:placement}, $+4.0$\,m) first contacts at 0.3094\,m, again at zero gap. A single radius of 0.25\,m is then a lower bound, not a description: at $r=0.3094$\,m the gap $d-r$ reads $-0.058$\,m at a head-on contact whose true surface gap is zero---conservative by 59\,mm there, exact only on the diagonal it was measured on.
+
+One number was measured rather than derived: $r$. The asset carries one collision primitive, a cube of half-extent $a=0.25$\,m at the body centre---the arm's collision subtree is declared but never fires, all 200 events being body contacts. Level, the cube reaches $a\sqrt2=0.3536$\,m. The horizontal reach grows as $a\sqrt{1+(\cos\alpha+\sin\alpha)^2}$ under a single tilt $\alpha$, so $25^\circ$ of tilt gives 0.4158\,m, and a single-axis $45^\circ$ reaches the diagonal $a\sqrt3=0.4330$\,m, where it saturates. The measured 0.2505--0.3094\,m therefore samples a body extending to 0.4330\,m; $r$ is the reach on the headings flown, 124\,mm inside the worst-case bound. Every number below uses the measured value; the bound would make each head-on reading conservative by 183\,mm instead of 59\,mm, and would overstate what the deployed system, which flew with $r=0.25$\,m, actually had.
+
+Angle changes the cost, not the verdict: at $0^\circ$, $30^\circ$, $45^\circ$ and $60^\circ$ the minimum stays within 0.250--0.257\,m while peak force spans 51.9--133.7\,N. A fifth angle ($15^\circ$) timed out before reaching the asset.
+
+Where the box sits does not matter (Table~\ref{tab:placement}). A barrier at 16, 20, 24, 28 and 34\,m along the route, and shifted $-2.0$, $+2.0$, $+4.0$\,m sideways, reproduces 0.250\,m and 200 contacts in seven of eight cases; at $+4.0$\,m contact moves out to 0.309\,m---the diagonal reach, at the same zero surface gap---and the vehicle still contacts. Across the same eight runs the peak force spans 35.7--147.7\,N, a fourfold range, while the centre distance moves by 0.06\,m. The outcome turns on whether the box covers the corridor, not on where in it the box sits.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Placement sweep, condition $A^+$, offsets relative to the nominal 28\,m. Every run contacts at zero surface gap. The centre distance moves only when the approach turns diagonal. Force is what varies.}
+\label{tab:placement}
+\setlength{\tabcolsep}{3.2pt}
+\footnotesize
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+\multicolumn{2}{c}{Barrier offset} & \multicolumn{3}{c}{Outcome} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-5}
+$\Delta s$ (m) & $\Delta y$ (m) & $d$ (m) & peak (N) & events \\
+\midrule
+$-12$   & $0$    & 0.2499 & 143.8 & 200 \\
+$-8$    & $0$    & 0.2500 & 145.7 & 200 \\
+$-4$    & $0$    & 0.2500 & 141.6 & 200 \\
+$0$     & $0$    & 0.2502 & 133.7 & 200 \\
+$+6$    & $0$    & 0.2500 & 134.3 & 200 \\
+$0$     & $-2.0$ & 0.2500 & 116.8 & 200 \\
+$0$     & $+2.0$ & 0.2500 & 147.7 & 200 \\
+$0$     & $+4.0$ & 0.3094 & 35.7  & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corridor does not matter either. The same box on four facades---routes of 150 to 164\,m, altitudes 8, 11, 8 and 10\,m---gives 0.2499, 0.2499, 0.2500 and 0.2502\,m, with 200 contacts in all four: a 0.3\,mm spread across scenarios sharing no trajectory. One of the four reached its time limit after logging all 200 events.
+
+\subsection{Two criteria report success at that instant}
+
+Fig.~\ref{fig:verdicts} shows where the route does pass close to an asset and where it collides, resolves the box mouth, and gives what each criterion returns at frame 2205. Fig.~\ref{fig:vehicle} shows the platform and scene, and Fig.~\ref{fig:airframe} the airframe in flight, with the injected box in view.
+
+$G$'s answer deserves emphasis because it is not careless. At the contact frame its nearest asset is 131\,m away, which is true of the world it was handed: no building stands within 131\,m of the collision point. Where the route does pass close to a building it measures accurately---9.010\,m on the closest approach, 3.10\,m to the nearest of 71{,}988 sampled mesh vertices---and no frame falls inside any single-prim box. Every quantity $G$ computes is correct, and every one describes a world in which the barrier does not exist.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_vehicle.pdf}
+\caption{The vehicle and the scene. (a) The quadrotor and its
+contact-measured reach: $r=0.2505$\,m towards the face struck head-on (solid),
+rising to 0.3094\,m on a diagonal approach (dashed), the band between them the
+reach that approach angle buys; the two dotted circles are the geometric
+envelope of the $0.25$\,m proxy cube, $0.4158$\,m at a single-axis tilt of
+$25^\circ$ and $0.4330$\,m at $45^\circ$, where it saturates. $r$ is a property of the airframe, fixed once
+and applied identically to $A$ and $A^+$; neither $G$ nor $P$ observes it, only
+$C$ reports it. (b) The campus in Isaac Sim,
+B0036 among 256 building boxes. (c) The arm mounted below the airframe, seen
+from the belly camera in the grasp trials; it never enters the collision
+experiment.}
+\label{fig:vehicle}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\columnwidth]{fig7_airframe.jpg}
+\caption{The airframe in flight. A quadrotor carrying the SO-101 arm on a
+downward yaw mount, on the injected mission; the injected box enters the
+frame at the right edge. The arm rides the airframe but takes no part in
+the collision measurement.}
+\label{fig:airframe}
+\end{figure}
+
+$P$'s answer is of a different kind. With perception disabled $\mathcal{O}$ and $\mathcal{F}$ are both empty, so the only verdict available is \textsc{undecidable}---an empty map, treated as unconstraining.
+
+The converse also holds: perception on, nothing to see, the map stays empty. Four runs on four facades with no barrier produced no positive verdict---coverage stayed at zero on every queried segment, and the gate was forced four times in each while the mission ran on. A gate that never issues a positive verdict has zero false-alarm rate by construction: a statement about silence, not discrimination.
+
+\subsection{Substitution isolates the error}
+
+The natural reading of the last two subsections is ``the criteria are unreliable.'' We tested it by re-running $G$ with the barrier's box added to its input, changing nothing else.
+
+Table~\ref{tab:attrib} gives the result. The distance is 0.2505\,m against the simulator's own 0.2502\,m---a discrepancy of 0.3\,mm---and the same criterion, at one threshold, reads \textsc{clear} on $A$ and \textsc{blocked} on $A^+$ for the same trajectory. Both rows use one radius, $r=0.3094$\,m, so the only difference between them is which obstacles are in the map; the 0.25\,m the gate was actually configured with is the lower bound of Fig.~\ref{fig:vehicle}(a), where the diagonal case is unprotected. With $r$ measured rather than assumed the distance is accurate to sub-millimetre; but $0.3094$\,m is measured after the fact and the deployed configuration carried $0.25$\,m, so part of the miss is geometry, not map. The substitution shows something narrower and still clean: held to one radius, the whole difference between $A$ and $A^+$ is which objects were in the list.
+
+How the result is used matters: ``the criterion is wrong'' invites a better criterion; ``the input was incomplete'' points at the map-authoring pipeline, and at a question no tuning answers---how would it know?
+
+\subsection{Perception avoids the barrier---by consuming the same map}
+
+With perception enabled the vehicle does not collide. The gate evaluates the takeoff point as \textsc{blocked} before the vehicle moves (coverage 0.449, predicted clearance 0.680\,m, below the 1.0\,m threshold); the planner re-routes and the vehicle passes the barrier with 3.42\,m of measured clearance, zero contact events. That \textsc{blocked} is at the start point, 28\,m short of the barrier, so it cannot be attributed to the barrier: the run shows a gate fed a populated map re-planning, not this object being detected.
+
+The tempting reading---perception caught what geometry missed---the data above do not support. What the run does establish is that the gate's \textsc{blocked} verdict is computed from the same occupancy memory $P$ reads: with perception the map has content and the gate acts on it; without it, nothing to act on. $P$ is not an independent judge that happens to agree---it is the controller's own input, reported twice, exactly as Proposition~1 predicts. We therefore do not claim $P$ is a better criterion than $G$, only that $P$ is not a criterion in the sense tested here: it has no input domain separate from the decision it is supposed to check.
+
+The bypass is the gate's own output, not an override: coverage 0.449, verdict \textsc{blocked}, honoured. Had it been overridden and the original corridor held, the geometry is $S2$'s by construction---same corridor, same box, 0.250\,m, 200 contacts---so the override needs no new run. Speech and silence are one failure: both are read downstream as permission unless the disposition of \textsc{blocked} is audited.
+
+\subsection{Thresholds cannot supply information}
+\label{sec:threshold}
+
+Table~\ref{tab:threshold} sweeps the decision threshold over the same trajectory, in condition $A^+$ (geometry complete), and records the first frame at which a \textsc{blocked} verdict would have been issued. It is not a sensitivity study: it locates the two boundaries that bracket the only interval in which the threshold could have helped.
+
+Frame numbers are simulator frames. The stored trajectory carries a fixed 231-frame offset against that clock; an earlier draft reported the storage index, shifting every alarm row by that offset---a 50-frame lead at $\theta=1.0$\,m became 281. Distances are read from the trajectory, not its index, and the sweep is recomputable (Sec.~\ref{sec:repro}).
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Threshold sweep on both input domains. Frames are simulator frames, first contact is 2205. ``---'' means the criterion never fires at that setting. $A^+$ carries the barrier; $A$ does not.}
+\label{tab:threshold}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\theta$ (m) & $A^+$ alarm & Lead (frames) & $A$ alarm \\
+\midrule
+0.25 & ---  & --- & --- \\
+0.30 & 2202 & 3   & --- \\
+0.31 & 2201 & 4   & --- \\
+0.50 & 2188 & 17  & --- \\
+1.00 & 2155 & 50  & --- \\
+2.00 & 2087 & 118 & --- \\
+3.00 & 2019 & 186 & --- \\
+9.02 & 1612 & 593 & 10729 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both boundaries are physical, and neither is a design choice. The lower one is the reach itself: below $\theta=0.2505$\,m---the body's reach towards the face it struck---the criterion never fires, on this trajectory or any other. Between 0.2505 and 0.3094\,m it fires on this approach and stays blind to the diagonal one; above 0.3094\,m it is sound for every approach measured here. The upper boundary is where a flight that touched nothing is forbidden: with the barrier listed that is 3.42\,m, and without it the same mission's margin to the nearest building is 9.01\,m---the row at which $A$ alarms, at frame 10729, thirty-six times the threshold flown. Within the window the sweep moves \emph{when} the criterion fires and never \emph{what it can see}: at $\theta=1.0$\,m, the setting flown, it would have given 50 frames (Fig.~\ref{fig:timeline})---had the barrier been in the set at all. It was not. So tuning buys warning only by forbidding the safe mission first, and it leaves $E_{FO}$ untouched: Corollary~2 partitions $\mathcal{M}_G$, and this barrier lies outside it at every $\theta$ in the window.
+
+\subsection{Reproducibility}\label{sec:repro}
+
+Seven independent launches produced byte-identical trajectory, contact log, and mission summary, with SHA-256 prefixes \texttt{2bea05d5}, \texttt{80f06a02}, \texttt{463552a5}; a negative sample that cannot be recomputed is not evidence. The apparatus is two Python files, 686 and 2{,}198 lines, driving the simulator at a fixed playback rate: barrier placement, the non-returning collider, the depth-band filter and the gate are switches on one runner, and every gate query appends its tube counts, coverage, predicted clearance, verdict and position to the mission summary, so the numbers reported here are read from that log rather than reconstructed. A second, independently built engine receives the same state over UDP at 20\,Hz and renders the same GLB asset: at frame 2356, inside the contact interval, it reported 0 mapped cells for a body at $[9.302,-24.187,8.032]$ with 1\,ms state age---the same proposition again, in another codebase.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.485\textwidth]{fig4_clearance_timeline.pdf}
+\caption{(a) Centre clearance over the full mission, logarithmic, with $M_{\min}$ shaded. (b) Impact window: clearance (left) and contact force (right); 133.7\,N at contact, decaying to 3.7\,N. (c) Every gate decision over six sensing runs, coverage against verdict: below $C_{\min}=0.40$ all 19 are \textsc{undecidable}, above it all 19 definite---16 \textsc{clear}, 3 \textsc{blocked}. The ring marks the query that released the fatal leg.}
+\label{fig:timeline}
+\end{figure*}
+
+\section{The False Certificate, and Why the Criteria Fail Together}
+
+The three criteria do not fail independently: written down as input domains they fail predictably. Two experiments differ in one variable each---whether perception runs, and whether its map is correct; the second shows the blind spot as a certificate rather than as absence, so we take it first.
+
+\subsection{A certificate from a map that is wrong}
+\label{sec:silence}
+
+
+The blind spot appeared above as absence---an empty map, no verdict, a forced decision. It can also appear as a false certificate, and that is the case a three-valued rule does not cover, because the map is not silent: it is wrong. An obstacle that returns no depth does not occlude: the beam passes through its volume and comes back from the building behind. The writer marks every cell along a ray up to the returned range as free---not by interpolation or dilation but by the traversal itself---so a single pass observes the space in front of the box and carves the box free at once. Of 539 voxel centres inside it, 233 are known-free and none occupied: the map does not stay silent about the box, it asserts the box is empty. A box-level count cannot say whether a released leg was entitled to \textsc{clear}, so we logged every query with its tube. The leg that ends at 0.25\,m was queried 144 times and never refused. Exactly one of those queries came before the airframe reached the box---frame 588, 1{,}617 frames early---and that is the one that released the leg. Its tube held 78 cell centres---seven samples 0.5\,m apart along the forward 3\,m, offsets on a 0.75\,m lattice inside $r=1.5$\,m, one layer at goal altitude---of which 32 known-free, none occupied, 46 unobserved. Coverage 0.4103, the lowest of the 144 (Fig.~\ref{fig:falsefree}). The specified rule needs the tube entirely covered, so 46 unseen cells make that query \textsc{undecidable}; the flown rule needs 0.40, and 0.4103 clears. The clearance premise failed separately and for the whole leg: across all 144 queries the gate never forecast below 3.06\,m, and the leg passed at 0.25\,m, because the box had been removed from the term that decides blocking. So the certificate rests on two weakenings---a coverage threshold below the rule's own, and a map with $E_{FO}\neq\emptyset$---and neither is incidental. Absence forces \textsc{undecidable}; this does not.
+
+In the collision run nothing raised an alarm: $G$ returned 131\,m, far above its threshold, and $P$ returned an empty map, which the gate read as unconstraining. The mission was accepted by both criteria and rejected only by the physics engine, which has no notion of acceptance. A wrong \textsc{blocked} is investigated that afternoon; a wrong \textsc{clear} surfaces only when the airframe does. Between them sits \textsc{undecidable}, where nineteen of thirty-eight decisions fall and the mission ran through every one---an asymmetry that lets the failure survive into deployment.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.94\columnwidth]{fig8_falsefree.pdf}
+\caption{All 144 queries of the false-certificate run. (a) Coverage of the queried tube: median 0.68, 50 fully covered, 94 carrying unobserved cells, none below the 0.40 threshold flown; the release query sits at 0.41. (b) Tube composition, sorted by coverage: no occupied cell in any query. (c) The tube of the release query cell by cell, in the tube's frame: 32 known-free, 46 never returned on, none occupied; free means a ray traversed that cell.}
+\label{fig:falsefree}
+\end{figure}
+
+Four cells complete a $2\times2$ over depth return and map band (Table~\ref{tab:factorial}), and the two premises a three-valued verdict rests on separate there. With depth present the mission passes at 3.42\,m whichever band is used: the band alone neither hurts nor helps. Without depth and at $\pm3$\,m the map stays empty, no verdict is issued, four decisions are forced, and it collides on absence. Without depth and at $\pm20$\,m it is certified and crossed at 0.25\,m, on 144 queries that all returned \textsc{clear}. Only where both hold is the corridor certified; a fail-closed stage repairs the empty map and not the falsely filled one. Every first decision lands before contact (Table~\ref{tab:record}), so the difference is in what the gate has to say, not when it says it. \emph{Coverage}: is the queried space known? \emph{Correctness}: is what the map claims true? Coverage has been the object of the field's attention---deflated free sets, uncertainty-aware maps---and correctness has been assumed.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.78}
+\caption{The $2\times2$: depth return against map band. Verdicts are per leg (clear/blocked/undecidable), forced decisions are those issued with no verdict, gap is the closest centre-to-box approach.}
+\label{tab:factorial}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Depth & Band & c/b/u & Forced & Gap (m) & Outcome \\
+\midrule
+on  & $\pm3$\,m  & 3/1/3 & 4 & 3.42 & passes \\
+on  & $\pm20$\,m & 7/1/7 & 0 & 3.42 & passes \\
+off & $\pm3$\,m  & 0/0/0 & 4 & 0.25 & collides, none \\
+off & $\pm20$\,m & 3/0/2 & 2 & 0.25 & collides, false \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.78}
+\caption{The frames that decide the four runs, read from the query log. Coverage is the fraction of the queried tube in the map, clearance the nearest known surface along it; the last row is contact, so its distance is the measured gap. Rows follow Table~\ref{tab:factorial}; ``forced'' is a decision issued with no verdict.}
+\label{tab:record}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cell & Frame & Verdict & Cov. & Clear.\ (m) \\
+\midrule
+$A$  & 537 & \textsc{blocked} & 0.449 & 0.68 \\
+$C$  & 537 & \textsc{blocked} & 0.423 & 0.34 \\
+$B$  & 537 & forced          & 0.000 & --- \\
+$D$  & 537 & forced          & 0.333 & --- \\
+$D$  & 588 & \textsc{clear}   & 0.410 & 7.97 \\
+$D$  & 2{,}205 & contact     & ---   & 0.2505 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{The input domain is not the world}
+The two trajectories diverge well before the barrier. The perception-enabled vehicle leaves the planned line some 4\,m early, on what it had mapped by then, and clears the north face by 3.42\,m; the perception-disabled one holds the line and crosses the footprint at 0.25\,m. From above (Fig.~\ref{fig:timeline}) the first is a detour to the right, the second a straight pass through---both correct responses to the information each had.
+
+$P$'s input domain is what this flight observed; $G$'s is what someone modelled before it; neither is the world. They agree because both are drawn from the same incomplete source---one at authoring time, one at runtime. A deployed site makes this normal: every object entering the world after a map is cut---a crane, a parked truck, a person---arrives unobserved by $G$ and, until close enough to be sensed, by $P$ as well.
+
+Fig.~\ref{fig:timeline} plots the consequence on a logarithmic axis, so a 0.25\,m graze and a 120\,m transit share one scale. Panel~(c) turns the gate around: below $C_{\min}=0.40$ all nineteen decisions are \textsc{undecidable}, above it all nineteen are definite. That fraction is measured over the first 3\,m of the queried segment inside a 1.5\,m radius on the goal-altitude layer---a count of queried cells, not of the local map---and at 0.40 it is far from the full coverage the rule in Sec.~\ref{sec:formal} specifies. Coverage does not shade a verdict; it decides whether there is one, and it decides that at four tenths seen.
+
+\subsection{Four design principles}
+
+\begin{enumerate}
+\item \textbf{Declare the input domain; make ``unobserved'' first-class.} Space a criterion has no information about must return \textsc{undecidable}, and that verdict must survive to the point of consumption: an empty map must never evaluate to a clearance number.
+\item \textbf{Do not let acceptance read the same source as control.} Two criteria on one occupancy memory are one measurement reported twice. A separate implementation of that map catches a bad plan; only a differently-sourced observation catches a bad map.
+\item \textbf{Carry one channel whose input is the world.} Contact is late but not a representation: a system whose criteria all read a map cannot discover that its map was incomplete.
+\item \textbf{Make silence visible.} Report coverage with every verdict---the fraction of queried voxels occupied or known free. A clearance number without one claims a region nobody looked at.
+\end{enumerate}
+
+Principle 2 is the least intuitive: the instinct is to make the criterion \emph{more like} the controller. ViSafe~\cite{visafe}, synthesised map filters~\cite{poisson} and latent reachability~\cite{latent} each rest safety on a representation with a completeness premise; none is run here, and we claim only that this premise is the one the experiment violates.
+
+\section{Real-Robot Plan, Limitations, and Outlook}
+
+\subsection{What a real-robot instance would add}
+
+Every number comes from simulation, but the claim is about input domains, not a renderer (Sec.~\ref{sec:repro}). The platform flies on custom attitude stabilisation with no position estimate and its depth camera on a separate airframe, so the first sortie tests the decision chain, not the collision: a hand-flown 1\,m approach to a soft barrier, whose simulation counterpart---the gate halting at 1.81\,m---we can run exactly. With no position channel the impact cannot transfer.
+
+\subsection{Limitations}
+
+\begin{enumerate}
+\item \textbf{Six corridors, one box.} Placement and corridor sweeps reproduce the same surface gap and contact count but for one side-shift of 4\,m, where the diagonal approach contacts at 0.309\,m; invariance holds for where the box sits, not for whether it blocks. With perception on, all four avoid it, two via \textsc{undecidable}.
+\item \textbf{Glancing contact, no \textsc{clear} inside the corridor.} The vehicle is not stopped, so whether a detected contact would have prevented the mission is untested; the gate's positive verdict is exercised only off-route---six corridors, barrier 5\,m aside, 38 decisions, every \textsc{clear} correct, clearance 2.26--4.65\,m.
+\item \textbf{The false certificate is constructed, in two factors.} The box returns no depth, and the band is widened to $\pm20$\,m so a climbing attitude keeps the rest of its returns; with depth present the same band passes at 3.42\,m, and without it the map is empty and the gate never issues a verdict. The contrast is absence against false evidence, and the two are now separated by control.
+\end{enumerate}
+
+\subsection{Threats to validity}
+
+\emph{Internal.} The barrier's position is a deterministic expression in the mission script; the placement sweep gives the same gap in seven of eight cases, so determinism rather than seed count licenses the negative sample. \emph{External.} One scene, one vehicle, one barrier size; the effect is structural. \emph{Construct.} Contact is ground truth only as a binary detector of ``touched the world''; the 133.7\,N peak is observation, not validated force.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{1}
+\scriptsize
+\setlength{\baselineskip}{7.6pt}
+\setlength{\itemsep}{0pt}
+\bibitem{isaacsim} NVIDIA, ``Isaac Sim: Robotics simulation platform,'' 2025.
+\bibitem{isaaclab} M.~Mittal \emph{et al.}, ``Orbit: A unified simulation framework for interactive robot learning environments,'' \emph{IEEE RA-L}, vol.~8, no.~6, pp.~3740--3747, 2023.
+\bibitem{octomap} A.~Hornung, K.~M.~Wurm, M.~Bennewitz, C.~Stachniss, and W.~Burgard, ``OctoMap: An efficient probabilistic 3D mapping framework based on octrees,'' \emph{Autonomous Robots}, vol.~34, no.~3, pp.~189--206, 2013.
+\bibitem{voxblox} H.~Oleynikova \emph{et al.}, ``Voxblox: Incremental 3D Euclidean signed distance fields for on-board MAV planning,'' in \emph{IROS}, 2017.
+\bibitem{bircher} A.~Bircher \emph{et al.}, ``Receding horizon path planning for 3D exploration and surface inspection,'' \emph{Autonomous Robots}, vol.~42, pp.~291--306, 2018.
+\bibitem{shielding} M.~Alshiekh, R.~Bloem, R.~Ehlers, B.~K\"onighofer, S.~Niekum, and U.~Topcu, ``Safe reinforcement learning via shielding,'' in \emph{AAAI}, 2018.
+\bibitem{capt} C.~W.~Ramsey, Z.~Kingston, W.~Thomason, and L.~E.~Kavraki, ``Collision-affording point trees: SIMD-amenable nearest neighbors for fast collision checking,'' in \emph{RSS}, 2024.
+\bibitem{mpcc} M.~Krinner, A.~Romero, L.~Bauersfeld, M.~Zeilinger, A.~Carron, and D.~Scaramuzza, ``MPCC++: Model predictive contouring control for time-optimal flight with safety constraints,'' in \emph{RSS}, 2024.
+\bibitem{certifiable} D.~R.~Agrawal, T.~Kim, R.~Govindjee, T.~Adeshara, J.~Yu, A.~Ravikumar, and D.~Panagou, ``Certifiably-correct mapping for safe navigation despite odometry drift,'' in \emph{RSS}, 2025.
+\bibitem{visafe} P.~Kapoor \emph{et al.}, ``Demonstrating ViSafe: Vision-enabled safety for high-speed detect and avoid,'' in \emph{RSS}, 2025.
+\bibitem{poisson} G.~Bahati, R.~M.~Bena, and A.~D.~Ames, ``Dynamic safety in complex environments: Synthesizing safety filters with Poisson's equation,'' in \emph{RSS}, 2025.
+\bibitem{latent} K.~Nakamura, L.~Peters, and A.~Bajcsy, ``Generalizing safety beyond collision-avoidance via latent-space reachability analysis,'' in \emph{RSS}, 2025.
+\bibitem{leveling} P.~Kunapuli, J.~Welde, D.~Jayaraman, and V.~Kumar, ``Leveling the playing field: Carefully comparing classical and learned controllers for quadrotor trajectory tracking,'' in \emph{RSS}, 2025.
+\bibitem{rapid} M.~Kim \emph{et al.}, ``RAPID: Robust and agile planner using inverse reinforcement learning for vision-based drone navigation,'' in \emph{RSS}, 2025.
+\bibitem{pfd} P.~Roth, J.~Frey, C.~Cadena, and M.~Hutter, ``Learned perceptive forward dynamics model for safe and platform-aware robotic navigation,'' in \emph{RSS}, 2025.
+\bibitem{rialto} M.~Torne \emph{et al.}, ``Reconciling reality through simulation: A real-to-sim-to-real approach for robust manipulation,'' in \emph{RSS}, 2024.
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,47 @@
+diff --git a/src/plan/traj_opt/include/se3gcopter/se3gcopter.h b/src/plan/traj_opt/include/se3gcopter/se3gcopter.h
+index dbe0ffd..c555a69 100644
+--- a/src/plan/traj_opt/include/se3gcopter/se3gcopter.h
++++ b/src/plan/traj_opt/include/se3gcopter/se3gcopter.h
+@@ -25,6 +25,7 @@
+ #ifndef SE3GCOPTER_H
+ #define SE3GCOPTER_H
+ 
++#include <cstdlib>
+ #include "se3gcopter/minco_arm.h"
+ #include "se3gcopter/minco_base.h"
+ 
+@@ -1136,6 +1137,12 @@ class SE3GCOPTER
+     lbfgs_params_.s_curv_coeff = cfg_->sCurvCoeff;
+     lbfgs_params_.delta = cfg_->optRelTol1;
+     lbfgs_params_.line_search_type = 0;
++    /* R0-DIAG-02: optional hard iteration cap for failure attribution.
++       Default is 0 (author behavior: no cap). */
++    if (const char *env_max_iter = std::getenv("AM_MAX_ITER"))
++    {
++      lbfgs_params_.max_iterations = std::atoi(env_max_iter);
++    }
+     int ret1 = 1, ret2 = 1;
+     bool uable_to_grasp = false;
+     double start_time = ros::Time::now().toSec();
+@@ -1146,6 +1153,10 @@ class SE3GCOPTER
+         lbfgs::lbfgs_optimize(dimFreeT_ + dimFreeP_ + dimArmP_, x, &minObjectivePenalty1,
+                               &SE3GCOPTER::objectiveFunc, nullptr,
+                               &SE3GCOPTER::progressCallback, this, &lbfgs_params_);
++    std::cout << "[DIAG] phase1 ret=" << ret1
++              << " iter=" << iteration_count_phase1_
++              << " fx=" << minObjectivePenalty1
++              << " max_iter=" << lbfgs_params_.max_iterations << std::endl;
+     forwardT(t, T_, softT_, sumT_, c2dfm_);
+     forwardP(mode_, p, idxVs_, cfgVs_, guideIds_, guideP_, fixedIds_, fixedP_, innerP_);
+     forwardPA(mode_, pa, fixedArmIds_, fixedArmP_, innerPA_);
+@@ -1168,6 +1179,10 @@ class SE3GCOPTER
+                                    &minObjectivePenalty2,
+                                    &SE3GCOPTER::objectiveFuncWithoutConstraints, nullptr,
+                                    &SE3GCOPTER::progressCallback, this, &lbfgs_params_);
++      std::cout << "[DIAG] phase2 ret=" << ret2
++                << " iter=" << iteration_count_phase2_
++                << " fx=" << minObjectivePenalty2
++                << " max_iter=" << lbfgs_params_.max_iterations << std::endl;
+     }
+ 
+     // ROS_INFO("first minObjectivePenalty = %f", minObjectivePenalty1);

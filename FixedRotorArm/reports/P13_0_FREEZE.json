@@ -1,0 +1,83 @@
+{
+  "stage": "P13.0",
+  "certified": false,
+  "px4_native_baseline": false,
+  "P12_COMPLETE": true,
+  "P12_CERTIFIED": false,
+  "STATIC_CASE": "ANALYTICAL_CONSTRAINT_VIOLATION",
+  "STATIC_CASE_SCOPE": "P12 stated assumptions only: single vertical wall, static, no other external force, Coulomb friction mu=0.5, thrust axis <=15 deg.  It covers the 8/10/12 N targets, not the full 8-12 N band and not the dynamic task.",
+  "STATIC_STATUS_BY_FORCE": {
+    "5.0": "STATIC_EQUILIBRIUM_FOUND",
+    "8.0": "ANALYTICAL_CONSTRAINT_VIOLATION",
+    "10.0": "ANALYTICAL_CONSTRAINT_VIOLATION",
+    "12.0": "ANALYTICAL_CONSTRAINT_VIOLATION"
+  },
+  "FULL_TASK_G_V2": "UNRESOLVED",
+  "FULL_TASK_G_V2_P12_CASE": "E",
+  "PX4_NATIVE_BASELINE": false,
+  "P12_5_TRIGGERED": false,
+  "P12_4_DYNAMIC_STATUS": "NO_DYNAMIC_WITNESS_FOUND",
+  "revisions": {
+    "P12.3": {
+      "old_claim": "counterfactual attitude-cap experiment",
+      "corrected_status": "POST_HOC_ADMISSIBILITY_FILTER_ON_THE_SAME_TRAJECTORY",
+      "reason": "The cap was applied to samples of one already-run trajectory; it did not re-run the controller with a different attitude constraint.  Therefore it does not identify a causal effect of 'more allowed horizontal thrust'.",
+      "labels": {
+        "15": "FORMAL_TASK_G_V2",
+        "10/20/25/30": "COUNTERFACTUAL_RELAXATION"
+      }
+    },
+    "P12.4": {
+      "old_claim": "8 N dynamic witness",
+      "corrected_status": "RELAXED_POINT_MASS_CANDIDATE",
+      "reason": "The 8 N construction is a point-mass vertical channel with a favorable friction assumption (friction fully downward).  It has no arm kinematics, contact point wall constraint, joint torque, attitude moment, retreat or full 4.2 s replay.",
+      "point_mass_status": "DYNAMIC_WITNESS_FOUND_SIMPLIFIED_POINT_MASS",
+      "point_mass_scope": "point-mass vertical channel only; no arm, no attitude moment, no retreat",
+      "full_multibody_search_performed": false
+    }
+  },
+  "task_g_v2_frozen": {
+    "contact_target_m": [
+      0.0,
+      0.4255,
+      1.52
+    ],
+    "force_target_N": 10.0,
+    "force_tol_N": 2.0,
+    "hold_window_s": [
+      3.2,
+      3.6
+    ],
+    "base_target_m": [
+      0.0,
+      0.0055,
+      1.6
+    ],
+    "base_position_tol_m": 0.05,
+    "base_attitude_tol_deg": 15.0,
+    "deadline_s": 4.2,
+    "retreat_target_m": [
+      0.0,
+      0.3955,
+      1.52
+    ],
+    "retreat_target_tol_m": 0.02,
+    "retreat_normal_clearance_min_m": 0.02,
+    "no_contact_hold_s": 0.2,
+    "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a"
+  },
+  "hashes": {
+    "P12_STAGE_ACCEPTANCE.json": "c52aabb827f9ba4f397380faffa9b633ffbab6c3ecec1ed65499899c2e017533",
+    "P12_1_STATIC.json": "c05b6f12b53960b7dfd14dd01bdded8cbfa0ca8ee21e9f4e90668c8240176851",
+    "P12_2_SYNC.json": "e5ab5b6a93e8d54502b606e6eb33476f797dcf3104a636bd7f30569f67e7a75f",
+    "P12_3_COUNTERFACTUAL.json": "67baa2f335be03381c0d6580a5102996281e7f5fce046cfb60d2b2725b06b064",
+    "P12_4_DYNAMIC.json": "b7902b6ea83f4988ce1dccb2082e562ed678837537678b1301c2d04d5943b748",
+    "P12_5_BASELINE_GATE.json": "92af99c197f359f2a300994a92cd6567a2c85dbe9f83a830772bbc5bd8a1bc7f",
+    "P12_REPORT.md": "7613926b7c2f994da5b1a40f2594191dde2cf98b8f98c49f114f1e29687cbcb5",
+    "P11_4_TASK_G_V2.json": "1475ce1f03c8ef34be983c24e97ee3a31fc87d954f4940b8ef4fd92cf203dbb4"
+  },
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "model_sha_matches_task": true,
+  "P11_FILES_EDITED": false,
+  "TASK_G_V2_EDITED": false
+}

@@ -1,0 +1,124 @@
+{
+  "stage": "P11",
+  "P11_COMPLETE": true,
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "answers": {
+    "p9_4_best_solutions_reproducible": "METRIC_LEVEL_YES__STEPWISE_NO",
+    "rotor_wrench_independent_mechanics": "PASS",
+    "mature_methods_complete_task_G_or_v2": "NO"
+  },
+  "evidence": {
+    "P11_1": {
+      "exact_saved_parameter_metric_replay": "PASS",
+      "original_stepwise_replay": "REPLAY_UNVERIFIED",
+      "p10_discrepancy": "EXPLAINED_BY_P10_PARAMETER_TABLE_MISMATCH",
+      "seed_11": "P10 array matches P9.4",
+      "seed_23": "P10 12/12 entries differ",
+      "seed_31": "P10 6/6 entries differ",
+      "first_input_divergence": "k=0, t=0",
+      "first_joint_q_divergence": "k=1, t=0.0025 s",
+      "artifacts": [
+        "reports/P11_1_REPRO_AUDIT.json",
+        "reports/P11_1_STEP_COMPARE.csv",
+        "reports/P11_1_DIVERGENCE_SUMMARY.json",
+        "reports/P11_1_REPRO_AUDIT.md"
+      ]
+    },
+    "P11_2": {
+      "independent_mechanics_pass": true,
+      "n_tests": 36,
+      "max_qacc_abs_diff": 5.684341886080802e-14,
+      "max_qfrc_abs_diff": 8.881784197001252e-16,
+      "system_com_offset_norm_m": 0.05521199127481286,
+      "artifacts": [
+        "reports/P11_2_ROTOR_MECHANICS.json",
+        "reports/P11_2_ROTOR_MECHANICS.md"
+      ]
+    },
+    "P11_3": {
+      "B_current_full_task_g": false,
+      "C_revision_full_task_g": false,
+      "C_revision_releases_contact": true,
+      "C_revision_final_ee_error_m": 0.027503835953761373,
+      "C_revision_contact_free_s": 0.21,
+      "first_failure_event": "t=3.80 s retreat: frozen 0.10 m force_penetration, target_y=0.5255 m, l2 contact still true",
+      "original_task_g_underspecified": [
+        "retreat target",
+        "no-contact hold",
+        "base position tolerance",
+        "10 N setpoint tolerance"
+      ],
+      "artifacts": [
+        "reports/P11_3_TASK_G_AUDIT.json",
+        "reports/P11_3_TASK_G_AUDIT.md",
+        "reports/P11_3_EXIT_TRACE.csv"
+      ]
+    },
+    "P11_4": {
+      "task_G_v2_frozen": true,
+      "any_method_full_pass": false,
+      "force_target_N": 10.0,
+      "force_tol_N": 2.0,
+      "C_hold_force_mean_N": 8.552549340087294,
+      "C_hold_force_min_N": 5.143692810213203,
+      "C_max_attitude_deg": 25.550480251179252,
+      "C_base_error_m": 0.08802916904746165,
+      "C_release_s": 0.3975,
+      "C_retreat_error_m": 0.003568982024469725,
+      "C_clearance_m": 0.02907776981922254,
+      "original_task_g_conflict_rows": 6,
+      "artifacts": [
+        "reports/P11_4_TASK_G_V2.json",
+        "reports/P11_4_TASK_G_V2.csv",
+        "reports/P11_4_TASK_G_V2.md"
+      ]
+    },
+    "P11_5": {
+      "all_full_pass": false,
+      "D_contact_aware_MPC": "NOT_REPRODUCED",
+      "best_force_method": "C_revision",
+      "best_force_mae_N": 1.616127428848777,
+      "best_force_rmse_N": 2.2077420988718504,
+      "compute_ms_per_step_range": [0.2646833928468238, 0.2830725595274652],
+      "artifacts": [
+        "reports/P11_5_METHODS.json",
+        "reports/P11_5_METHODS.csv",
+        "reports/P11_5_METHODS.md"
+      ]
+    },
+    "P11_6": {
+      "PX4_NATIVE_BASELINE": false,
+      "p11_px4_attempted": false,
+      "artifacts": [
+        "reports/P11_6_PX4_STATUS.json",
+        "reports/P11_6_PX4_STATUS.md"
+      ]
+    }
+  },
+  "earliest_failure_events": {
+    "P11_1": "P10 replay used wrong parameter arrays; physics/controller did not change.",
+    "P11_3": "At 3.80 s retreat, the old admittance froze a 0.10 m penetration offset and kept the target forward; l2 contact remained true.",
+    "P11_4_C": "FORCE_TRACKING_PASS fails first: hold mean 8.55 N, min 5.14 N against 10 +/- 2 N; then SAFETY_PASS fails at 25.55 deg and BASE_TARGET_PASS at 0.088 m.",
+    "P11_4_A_B_D": "HOLD_FORCE_PASS fails first; no method reaches full v2."
+  },
+  "unresolved_issues": [
+    "P9.4 has no per-control-step original log; original search stepwise replay remains unverifiable.",
+    "10 N tracking versus 15 deg attitude and 0.05 m base tolerance is not jointly achieved by A-D.",
+    "Contact-aware MPC was not implemented/reproduced; D is only a hybrid baseline.",
+    "PX4 native SITL remains unavailable; all results are MuJoCo-local.",
+    "Task G-v2 thresholds were frozen before comparison but are new; they do not retroactively pass original Task G."
+  ],
+  "final_gate": {
+    "can_claim_new_algorithm": false,
+    "can_claim_full_task_G": false,
+    "can_claim_full_task_G_v2": false,
+    "can_claim_px4_native": false,
+    "reason": "Independent rotor mechanics and saved-parameter metric replay passed, but stepwise provenance and full contact task remain open."
+  },
+  "artifacts": {
+    "P11_0": "reports/P11_0_TASK_DEFINITIONS.json",
+    "P11_REPORT": "reports/P11_REPORT.md",
+    "P11_STAGE_ACCEPTANCE": "reports/P11_STAGE_ACCEPTANCE.json"
+  }
+}

@@ -1,0 +1,1402 @@
+{
+  "stage": "P13.4",
+  "certified": false,
+  "px4_native_baseline": false,
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "search_type": "PARAMETER_SWEEP_AROUND_EXISTING_BASELINE_NOT_GLOBAL_OPTIMIZATION",
+  "gate_compliance": {
+    "formal_p13_3_gate_satisfied": false,
+    "status": "EXPLORATORY_CANDIDATE_REPLAY_ONLY",
+    "reason": "P13.3 did not construct a rigorous full-system outer approximation.  The strict point-mass 8-12 N bound is not a full-system necessary condition because the arm can move relative to the base.  Therefore this set is a diagnostic replay, not a formally gated P13.4 witness search."
+  },
+  "search_budget": {
+    "candidates": 14,
+    "flight_time_per_candidate_s": 4.2,
+    "total_simulated_s": 58.800000000000004,
+    "independent_random_seeds": 0,
+    "cold_start_candidates": 10,
+    "history_warm_start_candidates": 4,
+    "warm_start_note": "C8/C10 default rows are the P12 historical baseline settings; the rest are parameter variants.",
+    "full_forward_replays": 14
+  },
+  "task_definition_frozen": {
+    "contact_target_m": [
+      0.0,
+      0.4255,
+      1.52
+    ],
+    "force_target_N": 10.0,
+    "force_tol_N": 2.0,
+    "hold_window_s": [
+      3.2,
+      3.6
+    ],
+    "base_attitude_tol_deg": 15.0,
+    "base_position_tol_m": 0.05,
+    "deadline_s": 4.2,
+    "no_contact_hold_s": 0.2,
+    "retreat_target_m": [
+      0.0,
+      0.3955,
+      1.52
+    ],
+    "retreat_tol_m": 0.02
+  },
+  "rows": [
+    {
+      "label": "C8_pen0.10",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.1,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7875,
+      "contact_free_s": 0.4125000000000001,
+      "hold_samples": 161,
+      "hold_force_mean_N": 4.72796502157827,
+      "hold_force_min_N": 2.651445890500545,
+      "hold_force_max_N": 5.584243030562442,
+      "max_normal_force_N": 17.89964876901682,
+      "max_attitude_deg": 14.205326190610139,
+      "max_joint_velocity_rad_s": 6.364626596789779,
+      "max_tau_cmd_Nm": 3.2110412569200015,
+      "max_tau_applied_Nm": 3.2110412569200015,
+      "contact_target_error_hold_m": 0.013377495629362999,
+      "retreat_error_m": 0.002227987662054956,
+      "retreat_clearance_m": 0.0309241693967323,
+      "base_error_m": 0.04653481741990618,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": true,
+        "SAFETY_PASS": true,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7875,
+        "com_vel_m_s": [
+          -1.1080478947304182e-17,
+          -0.04129803372742158,
+          -0.08922294773112682
+        ],
+        "com_speed_m_s": 0.09831715003793914,
+        "base_vel_m_s": [
+          -1.38172772800176e-17,
+          -0.04616010422726953,
+          -0.004053675662529218
+        ],
+        "base_speed_m_s": 0.04633775467854877,
+        "base_omega_rad_s": [
+          0.653167641713412,
+          6.336279295981448e-17,
+          -5.180154342129528e-17
+        ],
+        "base_omega_norm_rad_s": 0.653167641713412,
+        "ee_vel_m_s": [
+          2.0743461317344622e-17,
+          -0.04784682799308104,
+          -0.02698648326120434
+        ],
+        "ee_speed_m_s": 0.054932588031211,
+        "attitude_deg": 11.782468052675128,
+        "min_wall_clearance_m": -6.833805876212129e-05,
+        "joint_qd_max_rad_s": 6.159719681432187,
+        "tau_max_Nm": 1.9947724054700906,
+        "post_contact_att_max_deg": 11.687060266537493,
+        "post_contact_qd_max_rad_s": 6.364626596789779,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4125000000000001
+      },
+      "recovery_check_pass": true,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_pen0.20",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7975,
+      "contact_free_s": 0.4025000000000003,
+      "hold_samples": 161,
+      "hold_force_mean_N": 7.3959175225376175,
+      "hold_force_min_N": 3.9943206283735226,
+      "hold_force_max_N": 9.70715401077316,
+      "max_normal_force_N": 17.48985887279187,
+      "max_attitude_deg": 23.7308029836071,
+      "max_joint_velocity_rad_s": 6.676833157901347,
+      "max_tau_cmd_Nm": 3.840201406647887,
+      "max_tau_applied_Nm": 3.840201406647887,
+      "contact_target_error_hold_m": 0.01552978343506891,
+      "retreat_error_m": 0.0020390879101931424,
+      "retreat_clearance_m": 0.029741267519629064,
+      "base_error_m": 0.08037492534042724,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7975,
+        "com_vel_m_s": [
+          -1.7496095889799875e-17,
+          -0.0535451583504265,
+          -0.15954899917050014
+        ],
+        "com_speed_m_s": 0.16829428724434026,
+        "base_vel_m_s": [
+          -2.0701101457054838e-17,
+          -0.061862134060749856,
+          -0.07176436133331388
+        ],
+        "base_speed_m_s": 0.0947472806371171,
+        "base_omega_rad_s": [
+          1.1352092294951228,
+          1.4318758340533889e-16,
+          -6.052510184920975e-17
+        ],
+        "base_omega_norm_rad_s": 1.1352092294951228,
+        "ee_vel_m_s": [
+          1.202413873730876e-17,
+          -0.04696236255721242,
+          -0.04410065397362217
+        ],
+        "ee_speed_m_s": 0.06442306402101831,
+        "attitude_deg": 18.5468188664934,
+        "min_wall_clearance_m": -0.0001130563794107392,
+        "joint_qd_max_rad_s": 6.601980636243953,
+        "tau_max_Nm": 2.5873026681849183,
+        "post_contact_att_max_deg": 18.38229004173609,
+        "post_contact_qd_max_rad_s": 6.643990497760418,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_pen0.30",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.3,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7975,
+      "contact_free_s": 0.4025000000000003,
+      "hold_samples": 161,
+      "hold_force_mean_N": 7.3959175225376175,
+      "hold_force_min_N": 3.9943206283735226,
+      "hold_force_max_N": 9.70715401077316,
+      "max_normal_force_N": 17.48985887279187,
+      "max_attitude_deg": 23.7308029836071,
+      "max_joint_velocity_rad_s": 6.676833157901347,
+      "max_tau_cmd_Nm": 3.840201406647887,
+      "max_tau_applied_Nm": 3.840201406647887,
+      "contact_target_error_hold_m": 0.01552978343506891,
+      "retreat_error_m": 0.0020390879101931424,
+      "retreat_clearance_m": 0.029741267519629064,
+      "base_error_m": 0.08037492534042724,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7975,
+        "com_vel_m_s": [
+          -1.7496095889799875e-17,
+          -0.0535451583504265,
+          -0.15954899917050014
+        ],
+        "com_speed_m_s": 0.16829428724434026,
+        "base_vel_m_s": [
+          -2.0701101457054838e-17,
+          -0.061862134060749856,
+          -0.07176436133331388
+        ],
+        "base_speed_m_s": 0.0947472806371171,
+        "base_omega_rad_s": [
+          1.1352092294951228,
+          1.4318758340533889e-16,
+          -6.052510184920975e-17
+        ],
+        "base_omega_norm_rad_s": 1.1352092294951228,
+        "ee_vel_m_s": [
+          1.202413873730876e-17,
+          -0.04696236255721242,
+          -0.04410065397362217
+        ],
+        "ee_speed_m_s": 0.06442306402101831,
+        "attitude_deg": 18.5468188664934,
+        "min_wall_clearance_m": -0.0001130563794107392,
+        "joint_qd_max_rad_s": 6.601980636243953,
+        "tau_max_Nm": 2.5873026681849183,
+        "post_contact_att_max_deg": 18.38229004173609,
+        "post_contact_qd_max_rad_s": 6.643990497760418,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_gain0.3",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "force_base_gain": 0.3
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7875,
+      "contact_free_s": 0.4125000000000001,
+      "hold_samples": 161,
+      "hold_force_mean_N": 2.4977416942454274,
+      "hold_force_min_N": 1.2410320748118222,
+      "hold_force_max_N": 3.163283454698194,
+      "max_normal_force_N": 10.795753459325201,
+      "max_attitude_deg": 8.461529048122172,
+      "max_joint_velocity_rad_s": 7.015929523272765,
+      "max_tau_cmd_Nm": 4.0197003466191985,
+      "max_tau_applied_Nm": 4.0197003466191985,
+      "contact_target_error_hold_m": 0.005269458474190549,
+      "retreat_error_m": 0.0003303444758187403,
+      "retreat_clearance_m": 0.029037949319748055,
+      "base_error_m": 0.027998276829265215,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": true,
+        "SAFETY_PASS": true,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7875,
+        "com_vel_m_s": [
+          -1.998557132675236e-18,
+          -0.04281283069417219,
+          -0.05952865988536615
+        ],
+        "com_speed_m_s": 0.07332530136177726,
+        "base_vel_m_s": [
+          -3.58866465645725e-18,
+          -0.04872536325767159,
+          0.029601608600843033
+        ],
+        "base_speed_m_s": 0.05701242194776115,
+        "base_omega_rad_s": [
+          0.4432840249249976,
+          -1.2457198026600667e-16,
+          -1.084312792261894e-17
+        ],
+        "base_omega_norm_rad_s": 0.4432840249249976,
+        "ee_vel_m_s": [
+          1.969295112626083e-17,
+          -0.04503627805958477,
+          -0.019002080570285074
+        ],
+        "ee_speed_m_s": 0.04888093091850688,
+        "attitude_deg": 7.06787166719863,
+        "min_wall_clearance_m": -0.00010395867125113922,
+        "joint_qd_max_rad_s": 6.405214934625739,
+        "tau_max_Nm": 1.480276511654381,
+        "post_contact_att_max_deg": 7.002118558968197,
+        "post_contact_qd_max_rad_s": 7.015929523272765,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4125000000000001
+      },
+      "recovery_check_pass": true,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_gain0.5",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "force_base_gain": 0.5
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7925,
+      "contact_free_s": 0.4075000000000002,
+      "hold_samples": 161,
+      "hold_force_mean_N": 3.930883681236511,
+      "hold_force_min_N": 1.9447617701949957,
+      "hold_force_max_N": 5.082177338584594,
+      "max_normal_force_N": 11.90614820322267,
+      "max_attitude_deg": 13.370384169721142,
+      "max_joint_velocity_rad_s": 7.015542323053441,
+      "max_tau_cmd_Nm": 4.282031013382822,
+      "max_tau_applied_Nm": 4.282031013382822,
+      "contact_target_error_hold_m": 0.008264292564082001,
+      "retreat_error_m": 0.00018555477049595363,
+      "retreat_clearance_m": 0.029336955675600393,
+      "base_error_m": 0.043959116832556336,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": true,
+        "SAFETY_PASS": true,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7925,
+        "com_vel_m_s": [
+          -1.6095138830129784e-17,
+          -0.05006588057324124,
+          -0.09014348770213232
+        ],
+        "com_speed_m_s": 0.10311372737263713,
+        "base_vel_m_s": [
+          -1.635512403202643e-17,
+          -0.054879583769699876,
+          0.0053213709521343425
+        ],
+        "base_speed_m_s": 0.05513697220147045,
+        "base_omega_rad_s": [
+          0.6749304121141881,
+          1.2899163515883372e-16,
+          -6.334371656465074e-17
+        ],
+        "base_omega_norm_rad_s": 0.6749304121141881,
+        "ee_vel_m_s": [
+          3.251815614792708e-17,
+          -0.05573569281640545,
+          -0.028672262045059682
+        ],
+        "ee_speed_m_s": 0.06267827426234132,
+        "attitude_deg": 10.888233396186045,
+        "min_wall_clearance_m": -6.0859918939629165e-05,
+        "joint_qd_max_rad_s": 6.848696949609769,
+        "tau_max_Nm": 1.7096884824082448,
+        "post_contact_att_max_deg": 10.790212162499694,
+        "post_contact_qd_max_rad_s": 7.015542323053441,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4075000000000002
+      },
+      "recovery_check_pass": true,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_gain0.8",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "force_base_gain": 0.8
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7975,
+      "contact_free_s": 0.4025000000000003,
+      "hold_samples": 161,
+      "hold_force_mean_N": 6.087524355247301,
+      "hold_force_min_N": 3.134496776361409,
+      "hold_force_max_N": 8.037071830307417,
+      "max_normal_force_N": 14.486237264181675,
+      "max_attitude_deg": 20.490298256820903,
+      "max_joint_velocity_rad_s": 6.853424462630417,
+      "max_tau_cmd_Nm": 4.565288086800675,
+      "max_tau_applied_Nm": 4.565288086800675,
+      "contact_target_error_hold_m": 0.01271841252517951,
+      "retreat_error_m": 0.001462631302883893,
+      "retreat_clearance_m": 0.029484507359899034,
+      "base_error_m": 0.06897030332136674,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7975,
+        "com_vel_m_s": [
+          -3.508589643717337e-17,
+          -0.05312846802474902,
+          -0.13744499896422013
+        ],
+        "com_speed_m_s": 0.14735590200236723,
+        "base_vel_m_s": [
+          -3.901500928372678e-17,
+          -0.059517686188175614,
+          -0.04537244545585861
+        ],
+        "base_speed_m_s": 0.07483992100369304,
+        "base_omega_rad_s": [
+          1.009910633508622,
+          -1.2211417973633494e-16,
+          -4.088471668501165e-17
+        ],
+        "base_omega_norm_rad_s": 1.009910633508622,
+        "ee_vel_m_s": [
+          -3.233925871985343e-19,
+          -0.053600130631803466,
+          -0.03983996662570988
+        ],
+        "ee_speed_m_s": 0.06678470591747838,
+        "attitude_deg": 16.261199749610423,
+        "min_wall_clearance_m": -5.565391817470566e-05,
+        "joint_qd_max_rad_s": 6.786180690362328,
+        "tau_max_Nm": 2.365822246507855,
+        "post_contact_att_max_deg": 16.11519565785779,
+        "post_contact_qd_max_rad_s": 6.788020092852708,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "B8_current",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.1,
+        "force_kp_m_per_N": 0.0005,
+        "force_ki_m_per_N_s": 0.0002,
+        "force_anti_windup": false,
+        "retreat_mode": "legacy",
+        "arm_base_mode": "command"
+      },
+      "first_contact_s": 2.8850000000000002,
+      "last_contact_s": 4.1975,
+      "contact_free_s": 0.002500000000000391,
+      "hold_samples": 161,
+      "hold_force_mean_N": 4.3788677390462585,
+      "hold_force_min_N": 1.8616088929565786,
+      "hold_force_max_N": 5.103772405316658,
+      "max_normal_force_N": 27.918803466793502,
+      "max_attitude_deg": 13.668825232537445,
+      "max_joint_velocity_rad_s": 3.224106928663483,
+      "max_tau_cmd_Nm": 1.7210992551476196,
+      "max_tau_applied_Nm": 1.7210992551476196,
+      "contact_target_error_hold_m": 0.007039569405803072,
+      "retreat_error_m": 0.032328578318490266,
+      "retreat_clearance_m": -0.00041101675225636847,
+      "base_error_m": 0.031862819653756896,
+      "final_l2_contact": true,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": false,
+        "RETREAT_TARGET_PASS": false,
+        "RETREAT_CLEARANCE_PASS": false,
+        "BASE_TARGET_PASS": true,
+        "SAFETY_PASS": true,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 4.1975,
+        "com_vel_m_s": [
+          2.808435115047802e-17,
+          0.007860620194399814,
+          -0.021779383841291633
+        ],
+        "com_speed_m_s": 0.023154500865855895,
+        "base_vel_m_s": [
+          2.5289447858979418e-17,
+          0.00756424311002902,
+          -0.01913931997776657
+        ],
+        "base_speed_m_s": 0.020579877138577774,
+        "base_omega_rad_s": [
+          0.0736524075772494,
+          -3.161482545403026e-16,
+          7.32057372700363e-17
+        ],
+        "base_omega_norm_rad_s": 0.0736524075772494,
+        "ee_vel_m_s": [
+          5.954850436033983e-18,
+          -0.0003905505803425413,
+          -0.0029435901133467723
+        ],
+        "ee_speed_m_s": 0.002969385881154344,
+        "attitude_deg": 11.851493640289487,
+        "min_wall_clearance_m": -0.00041101675225636847,
+        "joint_qd_max_rad_s": 0.26345047450800685,
+        "tau_max_Nm": 1.2326328427250817,
+        "post_contact_att_max_deg": null,
+        "post_contact_qd_max_rad_s": null,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.002500000000000391
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "CONTACT_RELEASE_PASS",
+        "RETREAT_TARGET_PASS",
+        "RETREAT_CLEARANCE_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "A8_position",
+      "spec": {
+        "mode": "A",
+        "force_des_N": null,
+        "retreat_mode": "legacy",
+        "arm_base_mode": "command"
+      },
+      "first_contact_s": 2.8850000000000002,
+      "last_contact_s": 3.6675,
+      "contact_free_s": 0.5325000000000002,
+      "hold_samples": 161,
+      "hold_force_mean_N": 0.3776348594988973,
+      "hold_force_min_N": 0.0,
+      "hold_force_max_N": 3.161575624279512,
+      "max_normal_force_N": 3.4225394943006564,
+      "max_attitude_deg": 3.937597998957223,
+      "max_joint_velocity_rad_s": 3.1378581641190135,
+      "max_tau_cmd_Nm": 1.7210992551476196,
+      "max_tau_applied_Nm": 1.7210992551476196,
+      "contact_target_error_hold_m": 0.0018922931930641055,
+      "retreat_error_m": 0.006498042604701314,
+      "retreat_clearance_m": 0.023263904614724926,
+      "base_error_m": 0.006199998511825023,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": true,
+        "SAFETY_PASS": true,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.6675,
+        "com_vel_m_s": [
+          -1.628463447786716e-17,
+          -0.005185559095094439,
+          -0.006699632518358811
+        ],
+        "com_speed_m_s": 0.008472018591207615,
+        "base_vel_m_s": [
+          -1.468246941473132e-17,
+          -0.006559184222393977,
+          0.013718231024400814
+        ],
+        "base_speed_m_s": 0.015205681836147142,
+        "base_omega_rad_s": [
+          0.030924807146113054,
+          1.3155606415069298e-16,
+          -5.609188914285938e-17
+        ],
+        "base_omega_norm_rad_s": 0.030924807146113054,
+        "ee_vel_m_s": [
+          -1.2347414772439935e-17,
+          -0.006080296612753777,
+          -0.004282522097209807
+        ],
+        "ee_speed_m_s": 0.0074370694774323134,
+        "attitude_deg": 0.7893158836940324,
+        "min_wall_clearance_m": -7.285957398697751e-06,
+        "joint_qd_max_rad_s": 1.4601193227035716,
+        "tau_max_Nm": 0.8154797628471584,
+        "post_contact_att_max_deg": 0.7840583723888125,
+        "post_contact_qd_max_rad_s": 2.661664631317437,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.5325000000000002
+      },
+      "recovery_check_pass": true,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C9_default",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 9.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.8000000000000003,
+      "contact_free_s": 0.3999999999999999,
+      "hold_samples": 161,
+      "hold_force_mean_N": 8.15954805324405,
+      "hold_force_min_N": 4.553555471886142,
+      "hold_force_max_N": 10.390501629248847,
+      "max_normal_force_N": 19.15704297289335,
+      "max_attitude_deg": 25.051190318015884,
+      "max_joint_velocity_rad_s": 6.7049751732525005,
+      "max_tau_cmd_Nm": 4.4564561786069055,
+      "max_tau_applied_Nm": 4.4564561786069055,
+      "contact_target_error_hold_m": 0.017234421245684098,
+      "retreat_error_m": 0.0027283963274910526,
+      "retreat_clearance_m": 0.029535616382821414,
+      "base_error_m": 0.08540749129591027,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.8000000000000003,
+        "com_vel_m_s": [
+          -3.2572148400414034e-17,
+          -0.05164055807335699,
+          -0.16848810461107533
+        ],
+        "com_speed_m_s": 0.17622425665486696,
+        "base_vel_m_s": [
+          -4.46902348197489e-17,
+          -0.06000607241936057,
+          -0.08292021373513424
+        ],
+        "base_speed_m_s": 0.1023547291192639,
+        "base_omega_rad_s": [
+          1.1836866074056127,
+          4.18754109157234e-16,
+          -1.6852546817862152e-16
+        ],
+        "base_omega_norm_rad_s": 1.1836866074056127,
+        "ee_vel_m_s": [
+          5.156943927469103e-17,
+          -0.04667752180469442,
+          -0.04402262734286566
+        ],
+        "ee_speed_m_s": 0.06416215987633636,
+        "attitude_deg": 19.400349347879803,
+        "min_wall_clearance_m": -6.912652977637823e-05,
+        "joint_qd_max_rad_s": 6.488364981501944,
+        "tau_max_Nm": 2.7758621679537936,
+        "post_contact_att_max_deg": 19.228972152980663,
+        "post_contact_qd_max_rad_s": 6.490884690422394,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.3999999999999999
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C10_default",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 10.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.8000000000000003,
+      "contact_free_s": 0.3999999999999999,
+      "hold_samples": 161,
+      "hold_force_mean_N": 8.591685081997543,
+      "hold_force_min_N": 5.096549441757137,
+      "hold_force_max_N": 10.641855677405626,
+      "max_normal_force_N": 21.381272499531747,
+      "max_attitude_deg": 25.556050654041737,
+      "max_joint_velocity_rad_s": 6.70388242112523,
+      "max_tau_cmd_Nm": 4.56748433209453,
+      "max_tau_applied_Nm": 4.56748433209453,
+      "contact_target_error_hold_m": 0.018829586339912895,
+      "retreat_error_m": 0.0029684773738726635,
+      "retreat_clearance_m": 0.02955303510699074,
+      "base_error_m": 0.08764156156087499,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": true,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.8000000000000003,
+        "com_vel_m_s": [
+          -4.430340640521115e-17,
+          -0.05415300600004058,
+          -0.17083913004434237
+        ],
+        "com_speed_m_s": 0.1792165070889067,
+        "base_vel_m_s": [
+          -4.958009308533452e-17,
+          -0.06331729337699574,
+          -0.08537110492658741
+        ],
+        "base_speed_m_s": 0.10628878208435236,
+        "base_omega_rad_s": [
+          1.2000432564613939,
+          2.1576641029983216e-16,
+          -8.487331210906448e-17
+        ],
+        "base_omega_norm_rad_s": 1.2000432564613939,
+        "ee_vel_m_s": [
+          2.0087051938875273e-17,
+          -0.04543221120645313,
+          -0.044313814822061204
+        ],
+        "ee_speed_m_s": 0.06346495095083346,
+        "attitude_deg": 19.93429736171502,
+        "min_wall_clearance_m": -0.00010231310852777675,
+        "joint_qd_max_rad_s": 6.494403135758879,
+        "tau_max_Nm": 2.858074155681963,
+        "post_contact_att_max_deg": 19.760362839599235,
+        "post_contact_qd_max_rad_s": 6.509802169898962,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.3999999999999999
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C11_default",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 11.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.8025,
+      "contact_free_s": 0.39749999999999996,
+      "hold_samples": 161,
+      "hold_force_mean_N": 8.831030477797977,
+      "hold_force_min_N": 5.400215691714163,
+      "hold_force_max_N": 10.757829832720201,
+      "max_normal_force_N": 24.124484975368215,
+      "max_attitude_deg": 25.738145259855976,
+      "max_joint_velocity_rad_s": 6.668159029352177,
+      "max_tau_cmd_Nm": 4.333182404808778,
+      "max_tau_applied_Nm": 4.333182404808778,
+      "contact_target_error_hold_m": 0.02032327622983123,
+      "retreat_error_m": 0.0033096982057000896,
+      "retreat_clearance_m": 0.029468247476428552,
+      "base_error_m": 0.08881794343301837,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": false,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": true,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.8025,
+        "com_vel_m_s": [
+          -5.619560142508682e-17,
+          -0.04855002957478427,
+          -0.17248795441808795
+        ],
+        "com_speed_m_s": 0.17919040094561095,
+        "base_vel_m_s": [
+          -6.080898076371172e-17,
+          -0.05696921804614905,
+          -0.0909016705473889
+        ],
+        "base_speed_m_s": 0.10727816885599654,
+        "base_omega_rad_s": [
+          1.195453791059031,
+          4.625836400160347e-16,
+          -1.2876846164268466e-16
+        ],
+        "base_omega_norm_rad_s": 1.195453791059031,
+        "ee_vel_m_s": [
+          1.6785443732226814e-17,
+          -0.045521266212622535,
+          -0.04076752328323607
+        ],
+        "ee_speed_m_s": 0.06110790973556243,
+        "attitude_deg": 19.9972542438813,
+        "min_wall_clearance_m": -1.3403025339212005e-05,
+        "joint_qd_max_rad_s": 6.272514138399887,
+        "tau_max_Nm": 2.973729315978477,
+        "post_contact_att_max_deg": 19.82401934721608,
+        "post_contact_qd_max_rad_s": 6.291391778612313,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.39749999999999996
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "CONTACT_TARGET_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C12_default",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 12.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.8025,
+      "contact_free_s": 0.39749999999999996,
+      "hold_samples": 161,
+      "hold_force_mean_N": 8.971842159193214,
+      "hold_force_min_N": 5.390925368889795,
+      "hold_force_max_N": 10.851365878361628,
+      "max_normal_force_N": 29.283875722389357,
+      "max_attitude_deg": 25.81300815399737,
+      "max_joint_velocity_rad_s": 6.633536642304791,
+      "max_tau_cmd_Nm": 4.224368282112443,
+      "max_tau_applied_Nm": 4.224368282112443,
+      "contact_target_error_hold_m": 0.021345690092374275,
+      "retreat_error_m": 0.0033116420197651262,
+      "retreat_clearance_m": 0.029567666803935563,
+      "base_error_m": 0.08907045354811328,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": false,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": true,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.8025,
+        "com_vel_m_s": [
+          -9.854617909729852e-17,
+          -0.048694993137854414,
+          -0.17227992161110706
+        ],
+        "com_speed_m_s": 0.1790295331698792,
+        "base_vel_m_s": [
+          -1.0803856721699551e-16,
+          -0.05735052344763717,
+          -0.09120792744360506
+        ],
+        "base_speed_m_s": 0.10774028294132101,
+        "base_omega_rad_s": [
+          1.187105519468656,
+          6.295704762709342e-16,
+          -1.7465954456646115e-16
+        ],
+        "base_omega_norm_rad_s": 1.187105519468656,
+        "ee_vel_m_s": [
+          4.697595386158793e-17,
+          -0.044855203191662696,
+          -0.04022742458849038
+        ],
+        "ee_speed_m_s": 0.06025143104016724,
+        "attitude_deg": 20.083159335909738,
+        "min_wall_clearance_m": -2.6980743664098417e-05,
+        "joint_qd_max_rad_s": 6.242228874516186,
+        "tau_max_Nm": 3.0161083459864892,
+        "post_contact_att_max_deg": 19.911027807832706,
+        "post_contact_qd_max_rad_s": 6.269041510157141,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.39749999999999996
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "CONTACT_TARGET_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_qoff_+0.01",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "initial_q_offset": [
+          0.01,
+          -0.01,
+          0.005
+        ]
+      },
+      "first_contact_s": 2.9,
+      "last_contact_s": 3.7975,
+      "contact_free_s": 0.4025000000000003,
+      "hold_samples": 161,
+      "hold_force_mean_N": 7.420070925471706,
+      "hold_force_min_N": 3.94829615109666,
+      "hold_force_max_N": 9.720444344646804,
+      "max_normal_force_N": 18.046485840428932,
+      "max_attitude_deg": 23.73944679262516,
+      "max_joint_velocity_rad_s": 6.673578997380628,
+      "max_tau_cmd_Nm": 3.8354991479733704,
+      "max_tau_applied_Nm": 3.8354991479733704,
+      "contact_target_error_hold_m": 0.01553427440537762,
+      "retreat_error_m": 0.002035753279710743,
+      "retreat_clearance_m": 0.029749479037730828,
+      "base_error_m": 0.08034452595553894,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7975,
+        "com_vel_m_s": [
+          -4.270346999609776e-05,
+          -0.05346153618492888,
+          -0.15929977246456062
+        ],
+        "com_speed_m_s": 0.16803141129592286,
+        "base_vel_m_s": [
+          -3.5937338123015716e-05,
+          -0.06180272859349322,
+          -0.07153411139345658
+        ],
+        "base_speed_m_s": 0.09453416126430017,
+        "base_omega_rad_s": [
+          1.1345039940030632,
+          0.00010209734209666084,
+          -2.340047800869211e-05
+        ],
+        "base_omega_norm_rad_s": 1.134503998838414,
+        "ee_vel_m_s": [
+          1.8312480472534626e-05,
+          -0.046939542868629225,
+          -0.04404133368476337
+        ],
+        "ee_speed_m_s": 0.06436583016473488,
+        "attitude_deg": 18.54012382471692,
+        "min_wall_clearance_m": -0.0001127796301548939,
+        "joint_qd_max_rad_s": 6.598648624426425,
+        "tau_max_Nm": 2.5878214468787313,
+        "post_contact_att_max_deg": 18.375696214506316,
+        "post_contact_qd_max_rad_s": 6.6407747654595175,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    },
+    {
+      "label": "C8_qoff_-0.01",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "initial_q_offset": [
+          -0.01,
+          0.01,
+          -0.005
+        ]
+      },
+      "first_contact_s": 2.9025,
+      "last_contact_s": 3.7975,
+      "contact_free_s": 0.4025000000000003,
+      "hold_samples": 161,
+      "hold_force_mean_N": 7.392131950968986,
+      "hold_force_min_N": 3.9656040528495495,
+      "hold_force_max_N": 9.708073386158071,
+      "max_normal_force_N": 17.830785378979016,
+      "max_attitude_deg": 23.733240675973995,
+      "max_joint_velocity_rad_s": 6.677064316157838,
+      "max_tau_cmd_Nm": 3.8402900596305294,
+      "max_tau_applied_Nm": 3.8402900596305294,
+      "contact_target_error_hold_m": 0.015521027730269806,
+      "retreat_error_m": 0.0020397952254234027,
+      "retreat_clearance_m": 0.029740415770028714,
+      "base_error_m": 0.0803807477629323,
+      "final_l2_contact": false,
+      "final_l1_contact": false,
+      "final_base_contact": false,
+      "checks": {
+        "CONTACT_TARGET_PASS": true,
+        "CONTACT_ESTABLISHED": true,
+        "HOLD_FORCE_PASS": false,
+        "FORCE_TRACKING_PASS": false,
+        "CONTACT_RELEASE_PASS": true,
+        "RETREAT_TARGET_PASS": true,
+        "RETREAT_CLEARANCE_PASS": true,
+        "BASE_TARGET_PASS": false,
+        "SAFETY_PASS": false,
+        "CONTACT_POINT_ON_WALL": true,
+        "NORMAL_FORCE_NONNEGATIVE": true,
+        "COULOMB_CONE": false
+      },
+      "friction_direction": "NOT_VERIFIABLE_FROM_LOG",
+      "contact_end": {
+        "t_s": 3.7975,
+        "com_vel_m_s": [
+          4.359550017552665e-05,
+          -0.05355035978177325,
+          -0.15956418907370207
+        ],
+        "com_speed_m_s": 0.1683103483689376,
+        "base_vel_m_s": [
+          3.674759024354237e-05,
+          -0.06186903254239838,
+          -0.07177531544081851
+        ],
+        "base_speed_m_s": 0.09476008888106184,
+        "base_omega_rad_s": [
+          1.1354282281911834,
+          -0.00010442142278228507,
+          2.3728373824978534e-05
+        ],
+        "base_omega_norm_rad_s": 1.1354282332407624,
+        "ee_vel_m_s": [
+          -1.7803593513327073e-05,
+          -0.04696088027542622,
+          -0.04411252617542161
+        ],
+        "ee_speed_m_s": 0.06443011375737369,
+        "attitude_deg": 18.547868773362058,
+        "min_wall_clearance_m": -0.00011309087848056232,
+        "joint_qd_max_rad_s": 6.602218035374515,
+        "tau_max_Nm": 2.5870105759045527,
+        "post_contact_att_max_deg": 18.383308960775487,
+        "post_contact_qd_max_rad_s": 6.644187305693863,
+        "post_contact_normal_force_max_N": 0.0,
+        "post_contact_no_contact": true,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "recovery_check_pass": false,
+      "FULL_TASK_PASS": false,
+      "failure_reasons": [
+        "HOLD_FORCE_PASS",
+        "FORCE_TRACKING_PASS",
+        "BASE_TARGET_PASS",
+        "SAFETY_PASS",
+        "COULOMB_CONE",
+        "FRICTION_DIRECTION_NOT_LOGGED"
+      ],
+      "full_replay": true
+    }
+  ],
+  "witness": {
+    "found": false,
+    "best_label": "C8_pen0.10",
+    "best_status": "CANDIDATE_WITH_PARTIAL_METRICS",
+    "full_multibody_dynamic_witness": false,
+    "finer_dt_replay_performed": false,
+    "finer_dt_reason": "no candidate passed all checks; no final candidate exists to replay at finer dt"
+  },
+  "failure_analysis": {
+    "all_candidates_fail": true,
+    "dominant_failures": [
+      "BASE_TARGET_PASS",
+      "CONTACT_RELEASE_PASS",
+      "CONTACT_TARGET_PASS",
+      "COULOMB_CONE",
+      "FORCE_TRACKING_PASS",
+      "FRICTION_DIRECTION_NOT_LOGGED",
+      "HOLD_FORCE_PASS",
+      "RETREAT_CLEARANCE_PASS",
+      "RETREAT_TARGET_PASS",
+      "SAFETY_PASS"
+    ],
+    "friction_direction_note": "The current P12 log contains tangent magnitude but not signed tangential force or relative slip velocity; friction direction is therefore not certifiable from this search."
+  },
+  "not_a_success_table": true,
+  "conclusion": "EXPLORATORY_NO_WITNESS_NOT_A_FORMAL_P13_4_SEARCH"
+}

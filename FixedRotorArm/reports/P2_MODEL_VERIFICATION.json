@@ -1,0 +1,76 @@
+{
+  "stage": "P2_model_verification",
+  "certified": false,
+  "scope": "MuJoCo prototype only; no ROS 2/Gazebo/PX4 native run.",
+  "checks": {
+    "nq": 10,
+    "nv": 9,
+    "nu": 0,
+    "nbody": 5,
+    "ngeom": 4,
+    "mass_total_kg": 2.1500000000000004,
+    "wall_mass_kg_not_in_vehicle": 7.92,
+    "free_joint": true,
+    "rotor_positions_m": [
+      [
+        0.28,
+        0.22,
+        0.08
+      ],
+      [
+        -0.28,
+        0.22,
+        0.08
+      ],
+      [
+        -0.28,
+        -0.22,
+        0.08
+      ],
+      [
+        0.28,
+        -0.22,
+        0.08
+      ]
+    ],
+    "input_contract": "4 fixed-direction rotor thrusts + 3 arm joint torques, injected via xfrc_applied/qfrc_applied",
+    "joint_torque_limit_Nm": 5.0,
+    "thrust_limit_N": 20.0,
+    "joint_velocity_limit_rad_s": 8.0,
+    "joint_velocity_limit_mode": "soft braking torque applied beyond the limit; not a hard state projection",
+    "rotor_first_order_tau_s": 0.035,
+    "drag_coefficient": 0.018,
+    "wall_front_y_m": 0.44999999999999996,
+    "arm_link_length_m": 0.21,
+    "free_fall_duration_s": 0.1,
+    "free_fall_drop_m": 0.05027625000000002,
+    "free_fall_analytic_m": 0.04905000000000001,
+    "free_fall_abs_error_m": 0.001226250000000012,
+    "weight_N": 21.091500000000003,
+    "hover_total_thrust_N": 21.091500000000003,
+    "hover_thrust_per_rotor_N": 5.272875000000001,
+    "mixer_shape": [
+      4,
+      4
+    ],
+    "mixer_rank": 4,
+    "controller_input_dim": 7,
+    "controller_output_dim": 7,
+    "has_mujoco_actuator": false,
+    "contact_geoms": [
+      "base_geom",
+      "l1_geom",
+      "l2_geom",
+      "wall_geom"
+    ]
+  },
+  "pass": {
+    "nq_nv_consistent": true,
+    "no_mujoco_actuator": true,
+    "free_base_6dof": true,
+    "seven_inputs": true,
+    "mixer_full_rank": true,
+    "free_fall_within_3pct": true,
+    "total_mass_matches_2_15kg": true
+  }
+}

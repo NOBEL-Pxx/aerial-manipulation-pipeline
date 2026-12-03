@@ -1,0 +1,21 @@
+{
+  "case": "D3",
+  "label": "IDEAL_ACTUATOR_DIAGNOSTIC_ONLY",
+  "duration_s": 6.0,
+  "model": "",
+  "max_att_deg": 10.067134752353642,
+  "first_att_12deg_s": null,
+  "max_abs_x_m": 0.24218730482865164,
+  "max_abs_z_m": 0.13081681058011796,
+  "min_z_m": 0.869183189419882,
+  "saturation_samples": 1939,
+  "first_saturation_s": 0.221,
+  "contact_samples": 0,
+  "max_fn_n": 0.0,
+  "max_model_res10": 7.982152612986394,
+  "nmpc_fail_samples": 0,
+  "nmpc_calls": 600,
+  "constraint_resid_max": NaN,
+  "bound_viol_max": 0.0,
+  "wall_time_s": 1306.5880515570007
+}

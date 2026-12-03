@@ -1,0 +1,18 @@
+{
+ "schema": "handover_volume_check_v1",
+ "run": "unseen_guarded",
+ "frame": 3881,
+ "cert": 148,
+ "cell": [
+  8.25,
+  -24.0,
+  8.25
+ ],
+ "centre_distance_to_body_m": 0.43311480386989426,
+ "segment_to_box_distance_m": 0.0,
+ "body_centre_inside_unknown_cube": true,
+ "body_centre_clearance_to_cube_face_m": 0.073668,
+ "tube_outside_centres": 1,
+ "exact_volume_hits": 1,
+ "note": "the 1.4 mm is a centre-to-centre reading; the body centre lies inside the unknown cube, so the volume intersection is not a 1.4 mm margin"
+}

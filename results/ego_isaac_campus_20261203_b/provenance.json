@@ -1,0 +1,15 @@
+{
+  "frozen_entry_sha256": "dd480185e7c9669d7484ac31d856f65abac92cc0db8b9fdcde744dfaf1741832",
+  "controller_ast_identical": true,
+  "planner_commit": "92fe9f7227b2da819133eb8e0e8c7fc000f6ae20",
+  "integration_sources": {
+    "ego_isaac_pipeline.py": "b016d9ae198af872fec7cdc538e9618908354bbceb580f428714dc93afb41722",
+    "r3_collision_inject_20261115\\ego_ros_udp_bridge.py": "3ad345240e9a22b4b1028378dd5a78bf8f0016b2385d3207beb4d9cff4fb1fa7",
+    "external\\ego_planner_swarm_20261203\\src\\planner\\plan_manage\\src\\ego_replan_fsm.cpp": "a46b2c115ee4e110b66f11064dc626fc22cd5bfea7c8db4e7df64d2f6b8beabd",
+    "external\\ego_planner_swarm_20261203\\src\\planner\\plan_env\\src\\grid_map.cpp": "28f4dd499bc4a3a7b49a5feab92e1755543c238b35df81af27c29877eb89379b",
+    "external\\ego_planner_swarm_20261203\\src\\planner\\plan_env\\include\\plan_env\\grid_map.h": "c470dd064bd515c85e0fb23df08a7aa55ae28c752a0e53106cecf9b92792297e"
+  },
+  "schema": "ego_isaac_reference_v1",
+  "mission": "campus",
+  "scripted_handoff": true
+}

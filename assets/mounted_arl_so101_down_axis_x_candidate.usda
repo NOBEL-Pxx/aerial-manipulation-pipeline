@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    customLayerData = {
+        string base_asset = "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\assets\\mounted_arl_so101_down_yaw_m0_candidate.usda"
+        bool candidate_only = 1
+        double correction_angle_deg = 90.0098176066254
+        double3 correction_axis = (-0.00017134955944038467, 0.9918690480920095, 0.12726257138836722)
+        double3 correction_target = (1, 0, 0)
+        double4 new_quaternion_wxyz = (0, -0.7070462107658386, 0.7014174461364746, 0.08999593555927277)
+        double4 old_quaternion_wxyz = (0, -1, 0, 0)
+    }
+    defaultPrim = "/World/Robot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def Xform "Robot" (
+        prepend references = @C:\Users\Administrator\Doubao\chats\2026-10-30\new-chat\assets\mounted_arl_so101_down.usd@
+    )
+    {
+        over "base_link"
+        {
+            over "MountedArm"
+            {
+                quatf xformOp:orient = (0, -0.7070462, 0.70141745, 0.089995936)
+
+                over "MountJoint"
+                {
+                    quatf physics:localRot0 = (0, -0.7070462, 0.70141745, 0.089995936)
+                }
+            }
+        }
+    }
+}
+

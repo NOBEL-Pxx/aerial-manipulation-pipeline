@@ -1,0 +1,286 @@
+{
+  "run_01": {
+    "run_id": "run_01",
+    "pkl": "/mnt/c/Users/Administrator/Documents/ChatGPT/青苗计划/FixedRotorArm/R2/pac_official/original_runs/run_01_example4/logs/APhI_20261128_170252.pkl",
+    "source": "OFFICIAL_CODE_RUN (viewer replaced by headless no-op only)",
+    "samples": 15000,
+    "dt_s": 0.001,
+    "duration_s": 15.0,
+    "force_threshold_n": 0.1,
+    "contact_onset_s": 5.6080000000000005,
+    "contact_release_s": 10.775,
+    "contact_dwell_s": 5.167,
+    "contact_samples": 5167,
+    "contact_force_norm_mean_n": 4.044585371031043,
+    "contact_force_norm_rms_n": 4.358143916156963,
+    "contact_force_norm_std_n": 1.6231905527009538,
+    "peak_contact_force_n": 12.018680875025147,
+    "peak_contact_force_time_s": 5.626,
+    "peak_contact_force_vector_n": [
+      -12.018680873719346,
+      -1.3053157196111532e-05,
+      0.00017668512576759617
+    ],
+    "steady_contact_force_norm_mean_n": 5.566864878678163,
+    "steady_contact_force_norm_std_n": 0.031748349568570755,
+    "phase_1_contact_force_mean_n": 2.661264904978209,
+    "phase_2_contact_force_mean_n": 5.051727045137816,
+    "release_transition_force_mean_n": 2.6324166421975734,
+    "force_at_end_n": 2.5973267911287557e-83,
+    "post_release_force_max_n": 1.2254452372365453e-05,
+    "recontact_samples_after_release": 0,
+    "force_normal_ratio_mean": 0.9969602508084167,
+    "force_tangential_ratio_mean": 0.046015988945455964,
+    "ee_center_min_x_contact_m": 2.9387476496321128,
+    "min_wall_clearance_contact_m": -0.00010899408947739886,
+    "max_geometric_penetration_contact_m": 0.00010899408947739886,
+    "position_rms_all_m": 0.6919033301823494,
+    "position_max_all_m": 1.965696438904321,
+    "position_rms_contact_m": 0.7179281185451744,
+    "position_rms_post_release_m": 0.1882985893621578,
+    "position_final_m": [
+      2.4634473341212875,
+      4.584602607202284e-06,
+      0.9999118091798568
+    ],
+    "pac_residual_rms_contact_m": 0.5842732795090533,
+    "pac_residual_rms_steady_m": 0.18668119132661565,
+    "pac_residual_max_steady_m": 0.2998856425023661,
+    "pac_residual_rms_release_m": 1.214973414829747,
+    "impedance_position_steady_m": [
+      -0.6863690801163478,
+      0.0010833150399320853,
+      -0.0012200654795889703
+    ],
+    "impedance_position_final_m": [
+      -0.04221508557598197,
+      9.263798035970237e-06,
+      -8.666290282632546e-05
+    ],
+    "impedance_velocity_steady_m_s": [
+      -0.15737654489948752,
+      -6.145870451075953e-06,
+      -0.0008078917718553066
+    ],
+    "release_success": true,
+    "max_attitude_error_deg": 0.7540379751598563,
+    "max_attitude_error_time_s": 6.529,
+    "mean_attitude_error_contact_deg": 0.19283199707540652,
+    "max_absolute_tilt_deg": 0.7413083725610009,
+    "max_absolute_tilt_time_s": 6.524,
+    "rotor_force_min_n": 0.6338460491587501,
+    "rotor_force_max_n": 9.010526596705008,
+    "rotor_force_limit_min_n": 0.25344,
+    "rotor_force_limit_max_n": 11.979,
+    "rotor_force_violations": 0,
+    "control_input_min_n_s": -19.999999999934467,
+    "control_input_max_n_s": 24.99999999999992,
+    "control_input_limit_min_n_s": -20.0,
+    "control_input_limit_max_n_s": 25.0,
+    "control_input_violations": 0,
+    "rotor_integration_max_abs_error_n": 0.0,
+    "rotor_integration_samples": 89994,
+    "quaternion_norm_min": 0.9999999999999988,
+    "quaternion_norm_max": 1.000000000000001,
+    "nan_or_inf_free": true,
+    "control_calls": 1500,
+    "solver_status_calls": 0,
+    "solver_status_counts": null,
+    "solver_status_all_success": null,
+    "solve_time_mean_ms": 0.3224853333333334,
+    "solve_time_p95_ms": 0.406,
+    "solve_time_max_ms": 1.778,
+    "solve_time_mean_all_logged_rows_ms": 0.03224853333333333,
+    "configuration": {
+      "mass_kg": 2.0,
+      "arm_length_m": 0.39,
+      "alpha_tilt_deg": 20.0,
+      "inertia_diag_kg_m2": [
+        0.06185585085,
+        0.46467853407,
+        0.47162119244
+      ],
+      "c_f_n_hz2": 0.00099,
+      "c_t_nm_hz2": 1.9e-05,
+      "w_min_hz": 16.0,
+      "w_max_hz": 110.0,
+      "horizon": 10,
+      "nmpc_dt_s": 0.1,
+      "impedance_M": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "impedance_D": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "impedance_K": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "position_weight": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "velocity_weight": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "angular_velocity_weight": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "quaternion_weight": 100000000.0,
+      "control_weight": 0.1
+    }
+  },
+  "run_02": {
+    "run_id": "run_02",
+    "pkl": "/mnt/c/Users/Administrator/Documents/ChatGPT/青苗计划/FixedRotorArm/R2/pac_official/original_runs/run_02_example4_status/logs/APhI_20261128_170554.pkl",
+    "source": "OFFICIAL_CODE_RUN (viewer replaced by headless no-op only)",
+    "samples": 15000,
+    "dt_s": 0.001,
+    "duration_s": 15.0,
+    "force_threshold_n": 0.1,
+    "contact_onset_s": 5.6080000000000005,
+    "contact_release_s": 10.775,
+    "contact_dwell_s": 5.167,
+    "contact_samples": 5167,
+    "contact_force_norm_mean_n": 4.044585371031043,
+    "contact_force_norm_rms_n": 4.358143916156963,
+    "contact_force_norm_std_n": 1.6231905527009538,
+    "peak_contact_force_n": 12.018680875025147,
+    "peak_contact_force_time_s": 5.626,
+    "peak_contact_force_vector_n": [
+      -12.018680873719346,
+      -1.3053157196111532e-05,
+      0.00017668512576759617
+    ],
+    "steady_contact_force_norm_mean_n": 5.566864878678163,
+    "steady_contact_force_norm_std_n": 0.031748349568570755,
+    "phase_1_contact_force_mean_n": 2.661264904978209,
+    "phase_2_contact_force_mean_n": 5.051727045137816,
+    "release_transition_force_mean_n": 2.6324166421975734,
+    "force_at_end_n": 2.5973267911287557e-83,
+    "post_release_force_max_n": 1.2254452372365453e-05,
+    "recontact_samples_after_release": 0,
+    "force_normal_ratio_mean": 0.9969602508084167,
+    "force_tangential_ratio_mean": 0.046015988945455964,
+    "ee_center_min_x_contact_m": 2.9387476496321128,
+    "min_wall_clearance_contact_m": -0.00010899408947739886,
+    "max_geometric_penetration_contact_m": 0.00010899408947739886,
+    "position_rms_all_m": 0.6919033301823494,
+    "position_max_all_m": 1.965696438904321,
+    "position_rms_contact_m": 0.7179281185451744,
+    "position_rms_post_release_m": 0.1882985893621578,
+    "position_final_m": [
+      2.4634473341212875,
+      4.584602607202284e-06,
+      0.9999118091798568
+    ],
+    "pac_residual_rms_contact_m": 0.5842732795090533,
+    "pac_residual_rms_steady_m": 0.18668119132661565,
+    "pac_residual_max_steady_m": 0.2998856425023661,
+    "pac_residual_rms_release_m": 1.214973414829747,
+    "impedance_position_steady_m": [
+      -0.6863690801163478,
+      0.0010833150399320853,
+      -0.0012200654795889703
+    ],
+    "impedance_position_final_m": [
+      -0.04221508557598197,
+      9.263798035970237e-06,
+      -8.666290282632546e-05
+    ],
+    "impedance_velocity_steady_m_s": [
+      -0.15737654489948752,
+      -6.145870451075953e-06,
+      -0.0008078917718553066
+    ],
+    "release_success": true,
+    "max_attitude_error_deg": 0.7540379751598563,
+    "max_attitude_error_time_s": 6.529,
+    "mean_attitude_error_contact_deg": 0.19283199707540652,
+    "max_absolute_tilt_deg": 0.7413083725610009,
+    "max_absolute_tilt_time_s": 6.524,
+    "rotor_force_min_n": 0.6338460491587501,
+    "rotor_force_max_n": 9.010526596705008,
+    "rotor_force_limit_min_n": 0.25344,
+    "rotor_force_limit_max_n": 11.979,
+    "rotor_force_violations": 0,
+    "control_input_min_n_s": -19.999999999934467,
+    "control_input_max_n_s": 24.99999999999992,
+    "control_input_limit_min_n_s": -20.0,
+    "control_input_limit_max_n_s": 25.0,
+    "control_input_violations": 0,
+    "rotor_integration_max_abs_error_n": 0.0,
+    "rotor_integration_samples": 89994,
+    "quaternion_norm_min": 0.9999999999999988,
+    "quaternion_norm_max": 1.000000000000001,
+    "nan_or_inf_free": true,
+    "control_calls": 1500,
+    "solver_status_calls": 1500,
+    "solver_status_counts": {
+      "0": 1500
+    },
+    "solver_status_all_success": true,
+    "solve_time_mean_ms": 0.31988000000000005,
+    "solve_time_p95_ms": 0.402,
+    "solve_time_max_ms": 1.873,
+    "solve_time_mean_all_logged_rows_ms": 0.031988,
+    "configuration": {
+      "mass_kg": 2.0,
+      "arm_length_m": 0.39,
+      "alpha_tilt_deg": 20.0,
+      "inertia_diag_kg_m2": [
+        0.06185585085,
+        0.46467853407,
+        0.47162119244
+      ],
+      "c_f_n_hz2": 0.00099,
+      "c_t_nm_hz2": 1.9e-05,
+      "w_min_hz": 16.0,
+      "w_max_hz": 110.0,
+      "horizon": 10,
+      "nmpc_dt_s": 0.1,
+      "impedance_M": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "impedance_D": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "impedance_K": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "position_weight": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "velocity_weight": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "angular_velocity_weight": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "quaternion_weight": 100000000.0,
+      "control_weight": 0.1
+    }
+  }
+}

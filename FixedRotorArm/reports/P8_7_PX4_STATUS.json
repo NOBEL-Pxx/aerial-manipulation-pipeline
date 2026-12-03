@@ -1,0 +1,31 @@
+{
+  "stage": "P8.7_PX4_Gazebo_status",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "gazebo": {
+    "package": "gz-harmonic",
+    "dpkg_status": "install ok installed",
+    "package_version": "1.0.0-1~jammy",
+    "gz_sim_versions": "8.15.0",
+    "executable": "/usr/bin/gz",
+    "environment": "WSL Ubuntu 22.04.5 LTS"
+  },
+  "px4": {
+    "target_dir": "/root/PX4-Autopilot",
+    "source_tree_present": false,
+    "cmakelists_present": false,
+    "head_present": false,
+    "clone_process": "stopped after stalling at ~49 MB on gitclone.com mirror",
+    "tarball_fallback": "codeload.github.com reachable, but download stopped at ~24 MB because throughput ~56 KB/s; no complete source archive",
+    "github_direct_git_failure": "GnuTLS recv error (-54), early EOF"
+  },
+  "completed_baselines": [],
+  "not_completed": [
+    "PX4 native SITL no-arm hover",
+    "PX4 native attitude control",
+    "PX4 native position tracking",
+    "arm/body reaction model on PX4",
+    "PX4 native baseline report"
+  ],
+  "note": "No PX4 native success number is claimed; MuJoCo PX4-like results remain separate."
+}

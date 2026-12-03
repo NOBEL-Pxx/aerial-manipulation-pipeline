@@ -1,0 +1,1821 @@
+{
+  "stage": "P7.2_numerical_divergence_attribution",
+  "contract": "Same initial state, controller, reference, control period; only physics dt halved. MuJoCo only; not PX4 native.",
+  "cases": [
+    {
+      "case": {
+        "id": "A_080kg_2p0Hz",
+        "mode": "A",
+        "arm_mass_kg": 0.8,
+        "freq_hz": 2.0,
+        "phase_rad": 0.0
+      },
+      "runs": [
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0025,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.8,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 0.0,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.9385407573320551,
+          "pos_error_final_m": 20.0097366025625,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 19.69878575400219,
+          "max_base_attitude_deg": 179.7420053644809,
+          "max_joint_velocity_rad_s": 9.198677148812983,
+          "max_joint_velocity_excess_rad_s": 1.1986771488129833,
+          "joint_sat_fraction": 0.6791666666666667,
+          "thrust_sat_fraction": 0.6441666666666667,
+          "any_sat_fraction": 0.71,
+          "qvel_exceed_fraction": 0.085,
+          "initial_reference_error_rad": 0.08865606199840186,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.9375,
+            "first_att_loss": 0.985,
+            "first_any_loss": 0.985,
+            "first_pos_loss": 1.375
+          },
+          "max_side_m": 2.8329983754117762,
+          "min_wall_clearance_m": 0.0070175557510066405,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.2679736665110492,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.5,
+              "event": "first_attitude_over_10deg",
+              "value": 10.052786166521498
+            },
+            {
+              "time_s": 0.7975,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10030384045711502
+            },
+            {
+              "time_s": 0.8075,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 0.9375,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.7303878251643248
+            },
+            {
+              "time_s": 0.985,
+              "event": "first_attitude_over_45deg",
+              "value": 45.99884092893937
+            },
+            {
+              "time_s": 1.375,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5012779762836285
+            },
+            {
+              "time_s": 1.375,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                3.864897391141045e-12,
+                -0.1336841604278185,
+                1.0989876220231034
+              ]
+            },
+            {
+              "time_s": 1.485,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0141332724928795
+            }
+          ],
+          "csv": "P7_2_A_080kg_2p0Hz_dt0p0025.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 1,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 324.17215851584575,
+          "min_energy_J": 161.21599949835553,
+          "first_loss_time_s": 1.375,
+          "final_z_m": -17.92533999299608,
+          "final_base_pos": [
+            3.1451045869562237e-09,
+            -2.7583056454310606,
+            -17.92533999299608
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.00125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.8,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 0.0,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.9282040469558304,
+          "pos_error_final_m": 19.89951802467061,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 19.547994683116073,
+          "max_base_attitude_deg": 179.95244761216492,
+          "max_joint_velocity_rad_s": 9.220367851389684,
+          "max_joint_velocity_excess_rad_s": 1.2203678513896836,
+          "joint_sat_fraction": 0.6675,
+          "thrust_sat_fraction": 0.6433333333333333,
+          "any_sat_fraction": 0.7008333333333333,
+          "qvel_exceed_fraction": 0.08166666666666667,
+          "initial_reference_error_rad": 0.08865606199840186,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.9325,
+            "first_att_loss": 0.9825,
+            "first_any_loss": 0.9825,
+            "first_pos_loss": 1.3775
+          },
+          "max_side_m": 3.0902356533931132,
+          "min_wall_clearance_m": 0.042718178261824884,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.19274425016192254,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.5,
+              "event": "first_attitude_over_10deg",
+              "value": 10.062353813608597
+            },
+            {
+              "time_s": 0.7975,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10026798132611801
+            },
+            {
+              "time_s": 0.805,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 0.9325,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.5532628261579777
+            },
+            {
+              "time_s": 0.9825,
+              "event": "first_attitude_over_45deg",
+              "value": 45.64426529078245
+            },
+            {
+              "time_s": 1.3775,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5055491681266583
+            },
+            {
+              "time_s": 1.3775,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                -9.788120087004681e-13,
+                -0.17977546834764105,
+                1.0953284405890948
+              ]
+            },
+            {
+              "time_s": 1.485,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0097348517724443
+            }
+          ],
+          "csv": "P7_2_A_080kg_2p0Hz_dt0p00125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 2,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 315.52202569804615,
+          "min_energy_J": 161.23206723016122,
+          "first_loss_time_s": 1.3775,
+          "final_z_m": -17.72711910808658,
+          "final_base_pos": [
+            -7.705306532999782e-10,
+            -3.080283793930003,
+            -17.72711910808658
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.000625,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.8,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 0.0,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.9236572959131887,
+          "pos_error_final_m": 19.605310570899164,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 19.637261320712387,
+          "max_base_attitude_deg": 179.87621691904187,
+          "max_joint_velocity_rad_s": 9.084516414270077,
+          "max_joint_velocity_excess_rad_s": 1.0845164142700767,
+          "joint_sat_fraction": 0.6766666666666666,
+          "thrust_sat_fraction": 0.6441666666666667,
+          "any_sat_fraction": 0.7108333333333333,
+          "qvel_exceed_fraction": 0.08083333333333333,
+          "initial_reference_error_rad": 0.08865606199840186,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.935,
+            "first_att_loss": 0.985,
+            "first_any_loss": 0.985,
+            "first_pos_loss": 1.3825
+          },
+          "max_side_m": 2.917567232501826,
+          "min_wall_clearance_m": 0.013469327606262113,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.2658810832751139,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.5,
+              "event": "first_attitude_over_10deg",
+              "value": 10.068257734947684
+            },
+            {
+              "time_s": 0.7975,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10028733553823438
+            },
+            {
+              "time_s": 0.805,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 0.935,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.6940276416091233
+            },
+            {
+              "time_s": 0.985,
+              "event": "first_attitude_over_45deg",
+              "value": 45.57488630393157
+            },
+            {
+              "time_s": 1.3825,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5090047755436131
+            },
+            {
+              "time_s": 1.3825,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                9.431508663626214e-12,
+                -0.14892877117138356,
+                1.0909963516879269
+              ]
+            },
+            {
+              "time_s": 1.4875,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0061958247826137
+            }
+          ],
+          "csv": "P7_2_A_080kg_2p0Hz_dt0p000625.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 4,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 313.0934561781417,
+          "min_energy_J": 161.24068983038742,
+          "first_loss_time_s": 1.3825,
+          "final_z_m": -17.841260344728912,
+          "final_base_pos": [
+            7.554810982839041e-09,
+            -2.917567232501826,
+            -17.841260344728912
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0003125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.8,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 0.0,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.9216418148152458,
+          "pos_error_final_m": 19.45911083836524,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 19.66935913275297,
+          "max_base_attitude_deg": 179.79502959897647,
+          "max_joint_velocity_rad_s": 9.069791590106092,
+          "max_joint_velocity_excess_rad_s": 1.0697915901060924,
+          "joint_sat_fraction": 0.6775,
+          "thrust_sat_fraction": 0.6441666666666667,
+          "any_sat_fraction": 0.7108333333333333,
+          "qvel_exceed_fraction": 0.07916666666666666,
+          "initial_reference_error_rad": 0.08865606199840186,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.935,
+            "first_att_loss": 0.985,
+            "first_any_loss": 0.985,
+            "first_pos_loss": 1.3800000000000001
+          },
+          "max_side_m": 2.9197004823557835,
+          "min_wall_clearance_m": 0.01013196560111089,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.2387520835812514,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.5,
+              "event": "first_attitude_over_10deg",
+              "value": 10.071398446618298
+            },
+            {
+              "time_s": 0.7975,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10029749708412683
+            },
+            {
+              "time_s": 0.805,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 0.935,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.6883419011175853
+            },
+            {
+              "time_s": 0.985,
+              "event": "first_attitude_over_45deg",
+              "value": 45.87263991667146
+            },
+            {
+              "time_s": 1.3800000000000001,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5019545579186446
+            },
+            {
+              "time_s": 1.3800000000000001,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                3.572030236944444e-12,
+                -0.14257369844370402,
+                1.0981003802945286
+              ]
+            },
+            {
+              "time_s": 1.4875,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.008934520409906
+            }
+          ],
+          "csv": "P7_2_A_080kg_2p0Hz_dt0p0003125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 8,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 311.71801414585394,
+          "min_energy_J": 161.24510221498772,
+          "first_loss_time_s": 1.3800000000000001,
+          "final_z_m": -17.873377928116394,
+          "final_base_pos": [
+            2.768010359946613e-09,
+            -2.9197004823557835,
+            -17.873377928116394
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "C_055kg_2p0Hz",
+        "mode": "C",
+        "arm_mass_kg": 0.55,
+        "freq_hz": 2.0,
+        "phase_rad": 4.19
+      },
+      "runs": [
+        {
+          "mode": "C",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0025,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.55,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 4.19,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.47559965783351416,
+          "pos_error_final_m": 19.081524320616637,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 18.966907588414774,
+          "max_base_attitude_deg": 179.95804851326875,
+          "max_joint_velocity_rad_s": 12.430145869972831,
+          "max_joint_velocity_excess_rad_s": 4.430145869972831,
+          "joint_sat_fraction": 0.3175,
+          "thrust_sat_fraction": 0.4625,
+          "any_sat_fraction": 0.52,
+          "qvel_exceed_fraction": 0.10083333333333333,
+          "initial_reference_error_rad": 0.4333148337422221,
+          "max_ff_norm_N": 0.5000000000000001,
+          "max_ff_norm_Nm": 0.1383147706367851,
+          "max_dist_F_norm_N": 0.3187219204717705,
+          "max_dist_M_norm_Nm": 0.058890138208559914,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 1.1425,
+            "first_att_loss": 1.365,
+            "first_any_loss": 1.365,
+            "first_pos_loss": 1.8675
+          },
+          "max_side_m": 14.603259874224355,
+          "min_wall_clearance_m": 0.05085496622273166,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.3827865834076268,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                -5.0,
+                -5.0
+              ]
+            },
+            {
+              "time_s": 0.1475,
+              "event": "first_attitude_over_10deg",
+              "value": 10.093354702107101
+            },
+            {
+              "time_s": 1.0675000000000001,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10069179901333945
+            },
+            {
+              "time_s": 1.1425,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.16494272482410288
+            },
+            {
+              "time_s": 1.365,
+              "event": "first_attitude_over_45deg",
+              "value": 45.491951398179296
+            },
+            {
+              "time_s": 1.6125,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.8675,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5050212867780038
+            },
+            {
+              "time_s": 1.9025,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                1.2100880208731468e-05,
+                0.3938814299132831,
+                1.0979733905423115
+              ]
+            },
+            {
+              "time_s": 1.9375,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.017817489651351
+            }
+          ],
+          "csv": "P7_2_C_055kg_2p0Hz_dt0p0025.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 1,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 502.21931462293867,
+          "min_energy_J": 157.2733980875913,
+          "first_loss_time_s": 1.8675,
+          "final_z_m": -10.319937337683887,
+          "final_base_pos": [
+            -0.0006455672559034262,
+            14.603259874224355,
+            -10.319937337683887
+          ]
+        },
+        {
+          "mode": "C",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.00125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.55,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 4.19,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.4644116313550813,
+          "pos_error_final_m": 17.57787042249957,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 17.65194348628566,
+          "max_base_attitude_deg": 179.58887009977957,
+          "max_joint_velocity_rad_s": 10.846761258565314,
+          "max_joint_velocity_excess_rad_s": 2.846761258565314,
+          "joint_sat_fraction": 0.3283333333333333,
+          "thrust_sat_fraction": 0.45666666666666667,
+          "any_sat_fraction": 0.5316666666666666,
+          "qvel_exceed_fraction": 0.08416666666666667,
+          "initial_reference_error_rad": 0.4333148337422221,
+          "max_ff_norm_N": 0.5000000000000001,
+          "max_ff_norm_Nm": 0.13851428873924038,
+          "max_dist_F_norm_N": 0.3406454170158785,
+          "max_dist_M_norm_Nm": 0.06210771359176265,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 1.145,
+            "first_att_loss": 1.3525,
+            "first_any_loss": 1.3525,
+            "first_pos_loss": 1.8800000000000001
+          },
+          "max_side_m": 14.442200381822994,
+          "min_wall_clearance_m": 0.06577210386898513,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.3926383336026144,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                -5.0,
+                -5.0
+              ]
+            },
+            {
+              "time_s": 0.1475,
+              "event": "first_attitude_over_10deg",
+              "value": 10.058845187500372
+            },
+            {
+              "time_s": 1.0575,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.100706800227801
+            },
+            {
+              "time_s": 1.145,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.2504438287818722
+            },
+            {
+              "time_s": 1.3525,
+              "event": "first_attitude_over_45deg",
+              "value": 45.332470500437175
+            },
+            {
+              "time_s": 1.6300000000000001,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.8800000000000001,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.505253911561641
+            },
+            {
+              "time_s": 1.915,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                3.9913507286346483e-05,
+                0.39961221822421866,
+                1.094961680341591
+              ]
+            },
+            {
+              "time_s": 1.9475,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0025014885963155
+            }
+          ],
+          "csv": "P7_2_C_055kg_2p0Hz_dt0p00125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 2,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 479.20705645645296,
+          "min_energy_J": 157.27790919262512,
+          "first_loss_time_s": 1.8800000000000001,
+          "final_z_m": -8.33271334755427,
+          "final_base_pos": [
+            -0.0015540478831636306,
+            14.442200381822994,
+            -8.33271334755427
+          ]
+        },
+        {
+          "mode": "C",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.000625,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.55,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 4.19,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.4583775962076096,
+          "pos_error_final_m": 15.739169660032552,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 16.147576247339295,
+          "max_base_attitude_deg": 179.2320370695725,
+          "max_joint_velocity_rad_s": 9.629544290545272,
+          "max_joint_velocity_excess_rad_s": 1.6295442905452724,
+          "joint_sat_fraction": 0.3383333333333333,
+          "thrust_sat_fraction": 0.4533333333333333,
+          "any_sat_fraction": 0.5391666666666667,
+          "qvel_exceed_fraction": 0.0675,
+          "initial_reference_error_rad": 0.4333148337422221,
+          "max_ff_norm_N": 0.5000000000000001,
+          "max_ff_norm_Nm": 0.1390124017478426,
+          "max_dist_F_norm_N": 0.3523046107774617,
+          "max_dist_M_norm_Nm": 0.06373210212326241,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 1.1475,
+            "first_att_loss": 1.345,
+            "first_any_loss": 1.345,
+            "first_pos_loss": 1.8900000000000001
+          },
+          "max_side_m": 14.003200176965063,
+          "min_wall_clearance_m": 0.06838981954094714,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.3132690832959876,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                -5.0,
+                -5.0
+              ]
+            },
+            {
+              "time_s": 0.1475,
+              "event": "first_attitude_over_10deg",
+              "value": 10.041116148179709
+            },
+            {
+              "time_s": 1.0525,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10045614818062162
+            },
+            {
+              "time_s": 1.1475,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.20015336163224262
+            },
+            {
+              "time_s": 1.345,
+              "event": "first_attitude_over_45deg",
+              "value": 45.185819690475945
+            },
+            {
+              "time_s": 1.425,
+              "event": "first_motor_saturation",
+              "value": [
+                0.0,
+                0.0,
+                20.0,
+                20.0
+              ]
+            },
+            {
+              "time_s": 1.8900000000000001,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5027593298627742
+            },
+            {
+              "time_s": 1.93,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                7.65810670968959e-05,
+                0.44403405056595446,
+                1.0943335131828091
+              ]
+            },
+            {
+              "time_s": 1.96,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0125560044549389
+            }
+          ],
+          "csv": "P7_2_C_055kg_2p0Hz_dt0p000625.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 4,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 451.243706049061,
+          "min_energy_J": 157.2802072979073,
+          "first_loss_time_s": 1.8900000000000001,
+          "final_z_m": -6.173747048840808,
+          "final_base_pos": [
+            -0.00048480010884277515,
+            14.003200176965063,
+            -6.173747048840808
+          ]
+        },
+        {
+          "mode": "C",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0003125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.55,
+          "joint_freq_hz": 2.0,
+          "phase_rad": 4.19,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.4553803729241981,
+          "pos_error_final_m": 14.2955061845532,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 0,
+          "contact_duration_s": 0.0,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 14.943252481273154,
+          "max_base_attitude_deg": 179.58597747176933,
+          "max_joint_velocity_rad_s": 8.881688589642339,
+          "max_joint_velocity_excess_rad_s": 0.881688589642339,
+          "joint_sat_fraction": 0.3416666666666667,
+          "thrust_sat_fraction": 0.45166666666666666,
+          "any_sat_fraction": 0.5441666666666667,
+          "qvel_exceed_fraction": 0.051666666666666666,
+          "initial_reference_error_rad": 0.4333148337422221,
+          "max_ff_norm_N": 0.5000000000000001,
+          "max_ff_norm_Nm": 0.13913472723105674,
+          "max_dist_F_norm_N": 0.35589923078688207,
+          "max_dist_M_norm_Nm": 0.063909889886599,
+          "max_constraint_norm": 0.0,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 1.1500000000000001,
+            "first_att_loss": 1.3425,
+            "first_any_loss": 1.3425,
+            "first_pos_loss": 1.8975
+          },
+          "max_side_m": 13.459529096316933,
+          "min_wall_clearance_m": 0.06814934649336057,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.33823449981961556,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                -5.0,
+                -5.0
+              ]
+            },
+            {
+              "time_s": 0.1475,
+              "event": "first_attitude_over_10deg",
+              "value": 10.031868323000822
+            },
+            {
+              "time_s": 1.05,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10026603160595715
+            },
+            {
+              "time_s": 1.1500000000000001,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.28408830586158906
+            },
+            {
+              "time_s": 1.3425,
+              "event": "first_attitude_over_45deg",
+              "value": 45.59010095927208
+            },
+            {
+              "time_s": 1.42,
+              "event": "first_motor_saturation",
+              "value": [
+                0.0,
+                0.0,
+                20.0,
+                20.0
+              ]
+            },
+            {
+              "time_s": 1.8975,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5038400586037949
+            },
+            {
+              "time_s": 1.945,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                0.00017993224905281605,
+                0.5093871162828303,
+                1.0910138293147542
+              ]
+            },
+            {
+              "time_s": 1.9675,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0034544013623439
+            }
+          ],
+          "csv": "P7_2_C_055kg_2p0Hz_dt0p0003125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 8,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 426.3742785857494,
+          "min_energy_J": 157.2813538679649,
+          "first_loss_time_s": 1.8975,
+          "final_z_m": -4.571021531589727,
+          "final_base_pos": [
+            0.002398381752528484,
+            13.459529096316933,
+            -4.571021531589727
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "A_065kg_2p5Hz",
+        "mode": "A",
+        "arm_mass_kg": 0.65,
+        "freq_hz": 2.5,
+        "phase_rad": 0.7
+      },
+      "runs": [
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0025,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.65,
+          "joint_freq_hz": 2.5,
+          "phase_rad": 0.7,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.6497312008112757,
+          "pos_error_final_m": 9.583627179597642,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 21,
+          "contact_duration_s": 0.0525,
+          "contact_impulse_Ns": 0.0,
+          "max_contact_force_N": 0.0,
+          "max_penetration_m": 0.0,
+          "max_base_pos_error_m": 9.977967929544025,
+          "max_base_attitude_deg": 179.71883670892495,
+          "max_joint_velocity_rad_s": 21.35383169343362,
+          "max_joint_velocity_excess_rad_s": 13.35383169343362,
+          "joint_sat_fraction": 0.4766666666666667,
+          "thrust_sat_fraction": 0.6575,
+          "any_sat_fraction": 0.7191666666666666,
+          "qvel_exceed_fraction": 0.18166666666666667,
+          "initial_reference_error_rad": 0.3221088436188455,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 557.31836204046,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.39,
+            "first_att_loss": 1.0475,
+            "first_any_loss": 1.0475,
+            "first_contact": 1.2925,
+            "contact_speed_m_s": 5.329627116974125,
+            "contact_state": {
+              "base_p": [
+                4.936165071737435e-13,
+                0.25116202320350295,
+                1.4706737930470761
+              ],
+              "q": [
+                7.415738093416853e-14,
+                -0.9715489307200386,
+                0.12023931307659705
+              ],
+              "ee": [
+                2.9322832006703026e-13,
+                -0.22913291405250008,
+                1.5377375992355484
+              ],
+              "base_v": [
+                3.648419842593146e-12,
+                2.3713502073433346,
+                -2.9834282963886345
+              ],
+              "base_omega": [
+                7.224178405846311,
+                -1.402420335859374e-11,
+                -7.010128248345995e-12
+              ]
+            },
+            "first_pos_loss": 1.3225
+          },
+          "max_side_m": 4.081889943625223,
+          "min_wall_clearance_m": 0.04241513935590762,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.2465072502188074,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.315,
+              "event": "first_attitude_over_10deg",
+              "value": 10.19360521701643
+            },
+            {
+              "time_s": 0.39,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.10185478587802166
+            },
+            {
+              "time_s": 0.58,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10051903501674674
+            },
+            {
+              "time_s": 1.0275,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.0475,
+              "event": "first_attitude_over_45deg",
+              "value": 46.41659213051669
+            },
+            {
+              "time_s": 1.3225,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5033870502694604
+            },
+            {
+              "time_s": 1.425,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                6.139027526904211e-13,
+                0.513356492420915,
+                1.0981976821478592
+              ]
+            },
+            {
+              "time_s": 1.47,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0024492043439162
+            }
+          ],
+          "csv": "P7_2_A_065kg_2p5Hz_dt0p0025.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 1,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999999999999975,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 297.15937860001003,
+          "min_energy_J": 145.03228796871878,
+          "first_loss_time_s": 1.3225,
+          "final_z_m": -7.570609874715413,
+          "final_base_pos": [
+            -2.896816133685738e-07,
+            -4.081889943625223,
+            -7.570609874715413
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.00125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.65,
+          "joint_freq_hz": 2.5,
+          "phase_rad": 0.7,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.5696461929542185,
+          "pos_error_final_m": 0.9350554743476586,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 97,
+          "contact_duration_s": 0.2425,
+          "contact_impulse_Ns": 8.421173938858097,
+          "max_contact_force_N": 394.0934001071781,
+          "max_penetration_m": 0.015965683364002517,
+          "max_base_pos_error_m": 1.1104104560285013,
+          "max_base_attitude_deg": 130.5989077665064,
+          "max_joint_velocity_rad_s": 11.611494724937204,
+          "max_joint_velocity_excess_rad_s": 3.611494724937204,
+          "joint_sat_fraction": 0.4041666666666667,
+          "thrust_sat_fraction": 0.4241666666666667,
+          "any_sat_fraction": 0.5766666666666667,
+          "qvel_exceed_fraction": 0.11916666666666667,
+          "initial_reference_error_rad": 0.3221088436188455,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 540.6250666990358,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.39,
+            "first_att_loss": 1.0475,
+            "first_any_loss": 1.0475,
+            "first_contact": 1.2925,
+            "contact_speed_m_s": 5.4838475158886935,
+            "contact_state": {
+              "base_p": [
+                1.0293363316238835e-12,
+                0.26090080735244103,
+                1.4969667033528768
+              ],
+              "q": [
+                3.766712365220649e-14,
+                -0.9869375302351904,
+                0.12153557565563348
+              ],
+              "ee": [
+                6.141675441729952e-13,
+                -0.2227087625539857,
+                1.540402052053477
+              ],
+              "base_v": [
+                6.117854212657252e-12,
+                2.504613785169135,
+                -2.852155659754817
+              ],
+              "base_omega": [
+                7.401383940582095,
+                -1.557378007003307e-11,
+                -8.489181515153667e-12
+              ]
+            },
+            "first_pos_loss": 1.3225
+          },
+          "max_side_m": 0.7170954360104763,
+          "min_wall_clearance_m": -0.015965683364002517,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.25375316659240826,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.315,
+              "event": "first_attitude_over_10deg",
+              "value": 10.00294199322465
+            },
+            {
+              "time_s": 0.39,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.18463289779233705
+            },
+            {
+              "time_s": 0.58,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10049266699065433
+            },
+            {
+              "time_s": 1.025,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.0475,
+              "event": "first_attitude_over_45deg",
+              "value": 45.976826241354054
+            },
+            {
+              "time_s": 1.3225,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5049988563601754
+            },
+            {
+              "time_s": 1.45,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                8.353221776651197e-13,
+                0.47458486725549603,
+                1.0943584222339509
+              ]
+            },
+            {
+              "time_s": 1.52,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0008735708603897
+            }
+          ],
+          "csv": "P7_2_A_065kg_2p5Hz_dt0p00125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 2,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999952898434966,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 187.07255190750917,
+          "min_energy_J": 147.26013773844997,
+          "first_loss_time_s": 1.3225,
+          "final_z_m": 1.8898141063370417,
+          "final_base_pos": [
+            0.00046443255519154316,
+            -0.370300342683193,
+            1.8898141063370417
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.000625,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.65,
+          "joint_freq_hz": 2.5,
+          "phase_rad": 0.7,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.5367735057608539,
+          "pos_error_final_m": 0.7675588590093936,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 86,
+          "contact_duration_s": 0.215,
+          "contact_impulse_Ns": 10.159799134797009,
+          "max_contact_force_N": 511.6923041138623,
+          "max_penetration_m": 0.01724722123048951,
+          "max_base_pos_error_m": 1.1087659861259238,
+          "max_base_attitude_deg": 130.9099814558692,
+          "max_joint_velocity_rad_s": 9.65886744858275,
+          "max_joint_velocity_excess_rad_s": 1.6588674485827504,
+          "joint_sat_fraction": 0.4191666666666667,
+          "thrust_sat_fraction": 0.44416666666666665,
+          "any_sat_fraction": 0.5983333333333334,
+          "qvel_exceed_fraction": 0.11333333333333333,
+          "initial_reference_error_rad": 0.3221088436188455,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 584.8478454760569,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.3875,
+            "first_att_loss": 1.0475,
+            "first_any_loss": 1.0475,
+            "first_contact": 1.29,
+            "contact_speed_m_s": 5.55960295954561,
+            "contact_state": {
+              "base_p": [
+                1.0641517757690519e-12,
+                0.25288242034792874,
+                1.5067065777440483
+              ],
+              "q": [
+                3.332088383519084e-14,
+                -0.9890679682804784,
+                0.13042992520602434
+              ],
+              "ee": [
+                6.015059172673506e-13,
+                -0.22983630305666444,
+                1.5571087300564435
+              ],
+              "base_v": [
+                6.457476312451937e-12,
+                2.794276085271794,
+                -2.832696406453133
+              ],
+              "base_omega": [
+                5.4687005024274224,
+                -1.5188890699177046e-11,
+                -9.212597731944817e-12
+              ]
+            },
+            "first_pos_loss": 1.3225
+          },
+          "max_side_m": 0.7180225748662586,
+          "min_wall_clearance_m": -0.01724722123048951,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.22150375009611403,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.3175,
+              "event": "first_attitude_over_10deg",
+              "value": 10.329476577938852
+            },
+            {
+              "time_s": 0.3875,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.030427139773163248
+            },
+            {
+              "time_s": 0.58,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10048639799235795
+            },
+            {
+              "time_s": 1.025,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.0475,
+              "event": "first_attitude_over_45deg",
+              "value": 45.839504958075686
+            },
+            {
+              "time_s": 1.3225,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5030314463631801
+            },
+            {
+              "time_s": 1.45,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                9.344703853065603e-13,
+                0.4722353385226439,
+                1.0965756630740309
+              ]
+            },
+            {
+              "time_s": 1.5225,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.003863289682261
+            }
+          ],
+          "csv": "P7_2_A_065kg_2p5Hz_dt0p000625.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 4,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999937102228458,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 186.4313640953251,
+          "min_energy_J": 147.3714595387396,
+          "first_loss_time_s": 1.3225,
+          "final_z_m": 1.8246646850102544,
+          "final_base_pos": [
+            0.004323767314372318,
+            -0.21123378386693406,
+            1.8246646850102544
+          ]
+        },
+        {
+          "mode": "A",
+          "scenario": "fast_arm",
+          "duration_s": 3.0,
+          "dt_phys_s": 0.0003125,
+          "control_dt_s": 0.0025,
+          "arm_mass_kg": 0.65,
+          "joint_freq_hz": 2.5,
+          "phase_rad": 0.7,
+          "approach_speed_m_s": null,
+          "contact_variant": "nominal",
+          "task_success": false,
+          "task_error": 0.5338237098073074,
+          "pos_error_final_m": 0.7204994511256351,
+          "flight_stable": false,
+          "safety_ok": false,
+          "contact_effective": false,
+          "contact_steps": 81,
+          "contact_duration_s": 0.2025,
+          "contact_impulse_Ns": 11.190595729803627,
+          "max_contact_force_N": 538.2615375091566,
+          "max_penetration_m": 0.02138315851339974,
+          "max_base_pos_error_m": 1.1086131611024728,
+          "max_base_attitude_deg": 131.08519230973175,
+          "max_joint_velocity_rad_s": 9.327308010234301,
+          "max_joint_velocity_excess_rad_s": 1.327308010234301,
+          "joint_sat_fraction": 0.4116666666666667,
+          "thrust_sat_fraction": 0.44666666666666666,
+          "any_sat_fraction": 0.6141666666666666,
+          "qvel_exceed_fraction": 0.1125,
+          "initial_reference_error_rad": 0.3221088436188455,
+          "max_ff_norm_N": 0.0,
+          "max_ff_norm_Nm": 0.0,
+          "max_dist_F_norm_N": 0.0,
+          "max_dist_M_norm_Nm": 0.0,
+          "max_constraint_norm": 589.7022462365077,
+          "first_events_s": {
+            "first_sat": 0.0,
+            "first_qvel_exceed": 0.3875,
+            "first_att_loss": 1.0475,
+            "first_any_loss": 1.0475,
+            "first_contact": 1.29,
+            "contact_speed_m_s": 5.53594384015401,
+            "contact_state": {
+              "base_p": [
+                1.957590734099257e-12,
+                0.25258996812351914,
+                1.507887292444419
+              ],
+              "q": [
+                6.608596489115672e-14,
+                -0.9884405458833148,
+                0.13088212086144654
+              ],
+              "ee": [
+                1.1002776339066701e-12,
+                -0.22995430454747684,
+                1.5595425241375487
+              ],
+              "base_v": [
+                1.2104543611467612e-11,
+                2.746618638421209,
+                -2.8301089678180626
+              ],
+              "base_omega": [
+                5.706375440296343,
+                -2.93489251385051e-11,
+                -1.7547139713436405e-11
+              ]
+            },
+            "first_pos_loss": 1.3225
+          },
+          "max_side_m": 0.7187762598273246,
+          "min_wall_clearance_m": -0.02138315851339974,
+          "contact_safe_positive": false,
+          "control_ms_mean": 0.22885666679940186,
+          "event_chain": [
+            {
+              "time_s": 0.0,
+              "event": "first_joint_torque_saturation",
+              "value": [
+                0.0,
+                5.0,
+                5.0
+              ]
+            },
+            {
+              "time_s": 0.3175,
+              "event": "first_attitude_over_10deg",
+              "value": 10.2826192993628
+            },
+            {
+              "time_s": 0.3875,
+              "event": "first_joint_speed_over_8rad_s",
+              "value": 0.052208127637255686
+            },
+            {
+              "time_s": 0.58,
+              "event": "first_base_error_over_0p1m",
+              "value": 0.10046626091853691
+            },
+            {
+              "time_s": 1.025,
+              "event": "first_motor_saturation",
+              "value": [
+                20.0,
+                20.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "time_s": 1.0475,
+              "event": "first_attitude_over_45deg",
+              "value": 45.77940868927064
+            },
+            {
+              "time_s": 1.3225,
+              "event": "first_base_error_over_0p5m",
+              "value": 0.5020317973136907
+            },
+            {
+              "time_s": 1.45,
+              "event": "first_vertical_error_over_0p5m",
+              "value": [
+                1.824053190942299e-12,
+                0.4713277552019442,
+                1.0974595074519449
+              ]
+            },
+            {
+              "time_s": 1.5225,
+              "event": "first_base_error_over_1p0m",
+              "value": 1.0028567963636834
+            }
+          ],
+          "csv": "P7_2_A_065kg_2p5Hz_dt0p0003125.csv",
+          "integrator": "implicitfast",
+          "rotor_state_update_period_s": 0.0025,
+          "physics_substeps_per_control": 8,
+          "max_thrust_cmd_N": 20.0,
+          "max_thrust_actual_N": 19.999932435546736,
+          "max_tau_abs_Nm": 5.0,
+          "max_energy_J": 186.2630745359906,
+          "min_energy_J": 147.4100206628038,
+          "first_loss_time_s": 1.3225,
+          "final_z_m": 1.7188366776575226,
+          "final_base_pos": [
+            0.03739096037580776,
+            -0.03169103371216622,
+            1.7188366776575226
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "case_id": "A_080kg_2p0Hz",
+      "dt_list": [
+        0.0025,
+        0.00125,
+        0.000625,
+        0.0003125
+      ],
+      "max_base_error_m": [
+        19.69878575400219,
+        19.547994683116073,
+        19.637261320712387,
+        19.66935913275297
+      ],
+      "first_pos_loss_s": [
+        1.375,
+        1.3775,
+        1.3825,
+        1.3800000000000001
+      ],
+      "final_z_m": [
+        -17.92533999299608,
+        -17.72711910808658,
+        -17.841260344728912,
+        -17.873377928116394
+      ],
+      "max_joint_velocity_rad_s": [
+        9.198677148812983,
+        9.220367851389684,
+        9.084516414270077,
+        9.069791590106092
+      ],
+      "max_constraint_norm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_energy_J": [
+        324.17215851584575,
+        315.52202569804615,
+        313.0934561781417,
+        311.71801414585394
+      ],
+      "motor_sat_fraction": [
+        0.6441666666666667,
+        0.6433333333333333,
+        0.6441666666666667,
+        0.6441666666666667
+      ],
+      "joint_sat_fraction": [
+        0.6791666666666667,
+        0.6675,
+        0.6766666666666666,
+        0.6775
+      ]
+    },
+    {
+      "case_id": "C_055kg_2p0Hz",
+      "dt_list": [
+        0.0025,
+        0.00125,
+        0.000625,
+        0.0003125
+      ],
+      "max_base_error_m": [
+        18.966907588414774,
+        17.65194348628566,
+        16.147576247339295,
+        14.943252481273154
+      ],
+      "first_pos_loss_s": [
+        1.8675,
+        1.8800000000000001,
+        1.8900000000000001,
+        1.8975
+      ],
+      "final_z_m": [
+        -10.319937337683887,
+        -8.33271334755427,
+        -6.173747048840808,
+        -4.571021531589727
+      ],
+      "max_joint_velocity_rad_s": [
+        12.430145869972831,
+        10.846761258565314,
+        9.629544290545272,
+        8.881688589642339
+      ],
+      "max_constraint_norm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_energy_J": [
+        502.21931462293867,
+        479.20705645645296,
+        451.243706049061,
+        426.3742785857494
+      ],
+      "motor_sat_fraction": [
+        0.4625,
+        0.45666666666666667,
+        0.4533333333333333,
+        0.45166666666666666
+      ],
+      "joint_sat_fraction": [
+        0.3175,
+        0.3283333333333333,
+        0.3383333333333333,
+        0.3416666666666667
+      ]
+    },
+    {
+      "case_id": "A_065kg_2p5Hz",
+      "dt_list": [
+        0.0025,
+        0.00125,
+        0.000625,
+        0.0003125
+      ],
+      "max_base_error_m": [
+        9.977967929544025,
+        1.1104104560285013,
+        1.1087659861259238,
+        1.1086131611024728
+      ],
+      "first_pos_loss_s": [
+        1.3225,
+        1.3225,
+        1.3225,
+        1.3225
+      ],
+      "final_z_m": [
+        -7.570609874715413,
+        1.8898141063370417,
+        1.8246646850102544,
+        1.7188366776575226
+      ],
+      "max_joint_velocity_rad_s": [
+        21.35383169343362,
+        11.611494724937204,
+        9.65886744858275,
+        9.327308010234301
+      ],
+      "max_constraint_norm": [
+        557.31836204046,
+        540.6250666990358,
+        584.8478454760569,
+        589.7022462365077
+      ],
+      "max_energy_J": [
+        297.15937860001003,
+        187.07255190750917,
+        186.4313640953251,
+        186.2630745359906
+      ],
+      "motor_sat_fraction": [
+        0.6575,
+        0.4241666666666667,
+        0.44416666666666665,
+        0.44666666666666666
+      ],
+      "joint_sat_fraction": [
+        0.4766666666666667,
+        0.4041666666666667,
+        0.4191666666666667,
+        0.4116666666666667
+      ]
+    }
+  ],
+  "attribution_note": [
+    "If the same event chain and saturation pattern persists while dt is halved, the drift is not merely a coarse-step artifact.",
+    "If drift/onset changes strongly with dt while command-time saturation is unchanged, numerical integration remains a candidate contributor.",
+    "This test does not prove a physical-hardware failure mechanism."
+  ]
+}

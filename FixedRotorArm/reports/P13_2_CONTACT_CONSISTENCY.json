@@ -1,0 +1,85 @@
+{
+  "stage": "P13.2",
+  "certified": false,
+  "px4_native_baseline": false,
+  "candidate": {
+    "source": "P12.4 minimum_allowed_band_witness",
+    "fn_N": 8.0,
+    "vertical_thrust_N": 29.85640646055102,
+    "assumed_friction_vertical_N": -4.0,
+    "assumed_friction_direction": "downward",
+    "assumed_acceleration_m_s2": 2.2162355630469865,
+    "e0_m": 0.05,
+    "v0_m_s": -0.4432471126093973,
+    "eT_m": 0.05000000000000002,
+    "vT_m_s": 0.4432471126093973,
+    "min_e_m": 0.005675288739060279,
+    "max_e_m": 0.05000000000000002,
+    "zero_cross_s": 0.2,
+    "within_0p05_m": false
+  },
+  "checks": {
+    "contact_point_on_wall": {
+      "status": "NOT_AVAILABLE",
+      "reason": "the P12.4 construction is a point-mass vertical channel; it has no EE position or wall geometry"
+    },
+    "normal_force_nonnegative": {
+      "status": "PASS",
+      "value_N": 8.0,
+      "note": "constant positive normal force is assumed, not computed from contact"
+    },
+    "coulomb_cone": {
+      "status": "PASS_AT_BOUNDARY",
+      "value_N": 4.0,
+      "limit_N": 4.0,
+      "note": "4 N equals mu*Fn; any smaller normal force would violate the cone"
+    },
+    "sliding_friction_direction": {
+      "status": "FAIL",
+      "initial_vz_m_s": -0.4432471126093973,
+      "required_direction_at_t0": "upward (opposes downward sliding)",
+      "assumed_direction": "downward",
+      "reason": "friction sign is fixed downward for the whole window, but v_z starts negative and crosses zero"
+    },
+    "zero_relative_tangential_velocity_if_sticking": {
+      "status": "NOT_APPLICABLE",
+      "reason": "the candidate does not model sticking; it assumes sliding friction"
+    },
+    "friction_direction_after_vz_sign_change": {
+      "status": "FAIL",
+      "vz_sign_change": "negative to positive",
+      "required_change": "friction must reverse from upward to downward",
+      "modeled_change": "none"
+    },
+    "arm_stroke_speed_torque": {
+      "status": "NOT_AVAILABLE",
+      "reason": "no arm kinematics, joint state, Jacobian, torque or actuator model in the reduced candidate"
+    },
+    "wall_contact_and_clearance": {
+      "status": "NOT_AVAILABLE",
+      "reason": "no contact point or retreat geometry"
+    }
+  },
+  "piecewise_friction_replay": {
+    "a_down_m_s2": 5.937165795605126,
+    "a_up_m_s2": 2.2162355630469865,
+    "t_cross_s": 0.07465634746759178,
+    "e_cross_m": 0.03345439477351303,
+    "e_end_m": 0.15074699117557516,
+    "v_end_m_s": 0.721038172953925,
+    "min_e_m": 0.03345439477351303,
+    "max_e_m": 0.15074699117557516,
+    "within_0p05_m": false,
+    "note": "Same initial state, but friction opposes sliding instead of staying downward."
+  },
+  "status": "RELAXED_POINT_MASS_TRAJECTORY",
+  "full_multibody_dynamic_witness": false,
+  "reason": "The candidate violates the sliding-friction direction at t=0 (downward motion with downward-assumed friction), has no wall contact point, no arm stroke/speed/torque, and no retreat.  Its positive margin is therefore only a relaxed net-force calculation.",
+  "allowed_labels": [
+    "RELAXED_POINT_MASS_TRAJECTORY"
+  ],
+  "forbidden_labels": [
+    "DYNAMIC_WITNESS_FOUND",
+    "FULL_DYNAMIC_WITNESS_FOUND"
+  ]
+}

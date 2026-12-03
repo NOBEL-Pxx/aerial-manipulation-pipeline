@@ -1,0 +1,361 @@
+{
+  "stage": "P9.2",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "description": "Unified free-base + actual four-rotor allocation checker on Task R trajectories",
+  "allocation_matrix": {
+    "rows": [
+      "sum_thrust_N",
+      "Mx_body_Nm",
+      "My_body_Nm",
+      "Mz_body_Nm"
+    ],
+    "A": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.22,
+        0.22,
+        -0.22,
+        -0.22
+      ],
+      [
+        -0.28,
+        0.28,
+        0.28,
+        -0.28
+      ],
+      [
+        0.018,
+        -0.018,
+        0.018,
+        -0.018
+      ]
+    ],
+    "rotor_positions_m": [
+      [
+        0.28,
+        0.22,
+        0.08
+      ],
+      [
+        -0.28,
+        0.22,
+        0.08
+      ],
+      [
+        -0.28,
+        -0.22,
+        0.08
+      ],
+      [
+        0.28,
+        -0.22,
+        0.08
+      ]
+    ],
+    "rotor_spin": [
+      1.0,
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    "drag_k": 0.018,
+    "motor_min_max_N": [
+      0.0,
+      20.0
+    ]
+  },
+  "constraints": {
+    "joint_torque_Nm": 5.0,
+    "joint_velocity_hard_rad_s": 8.0,
+    "attitude_hard_deg": 15.0,
+    "attitude_advisory_deg": 10.0,
+    "base_y_max_m": 0.3,
+    "wall_clearance_min_m": 0.005,
+    "contact_force_max_N": 30.0,
+    "allocation_residual_threshold": 0.001
+  },
+  "runs": {
+    "C2_2Hz_original_C": {
+      "mode": "C",
+      "ref_mode": "original",
+      "task_success": false,
+      "task_error": 0.47559965783351416,
+      "max_base_pos_error_m": 18.966907588414774,
+      "max_base_attitude_deg": 179.95804851326875,
+      "max_joint_velocity_rad_s": 12.430145869972831,
+      "checker": {
+        "valid": true,
+        "checked_rows": 1200,
+        "stride": 1,
+        "worst": {
+          "motor_actual_max_N": {
+            "value": 19.999999999999975,
+            "t_s": 2.755
+          },
+          "motor_actual_min_N": {
+            "value": 0.008632590850367213,
+            "t_s": 1.1500000000000001
+          },
+          "motor_command_max_N": {
+            "value": 20.0,
+            "t_s": 1.6125
+          },
+          "motor_command_lag_N": {
+            "value": 9.654133111913154,
+            "t_s": 1.8275000000000001
+          },
+          "joint_torque_abs_max_Nm": {
+            "value": 5.0,
+            "t_s": 0.0
+          },
+          "joint_velocity_abs_max_rad_s": {
+            "value": 12.430145869972831,
+            "t_s": 2.765
+          },
+          "base_attitude_deg": {
+            "value": 179.95804851326875,
+            "t_s": 2.5425
+          },
+          "base_pos_error_m": {
+            "value": 18.966907588414774,
+            "t_s": 2.9975
+          },
+          "base_y_abs_m": {
+            "value": 14.603259874224355,
+            "t_s": 2.9975
+          },
+          "wall_clearance_min_m": {
+            "value": 0.05085496622273166,
+            "t_s": 1.4725
+          },
+          "contact_normal_max_N": {
+            "value": 0.0,
+            "t_s": 0.0
+          },
+          "alloc_qp_residual": {
+            "value": 69.59088041562458,
+            "t_s": 2.9975
+          }
+        },
+        "margins": {
+          "motor_min_margin_N": 2.4868995751603507e-14,
+          "joint_torque_margin_Nm": 0.0,
+          "joint_velocity_hard_margin_rad_s": -4.430145869972831,
+          "attitude_hard_margin_deg": -164.95804851326875,
+          "base_y_margin_m": -14.303259874224354,
+          "wall_clearance_margin_m": 0.04585496622273166,
+          "contact_force_margin_N": 30.0,
+          "alloc_qp_margin": -69.58988041562458
+        },
+        "violation_step_counts": {
+          "motor_bounds": 0,
+          "joint_torque": 0,
+          "joint_velocity_hard": 121,
+          "attitude_hard": 791,
+          "base_y": 446,
+          "wall_clearance": 0,
+          "base_contact": 0,
+          "l1_contact": 0,
+          "contact_force": 0,
+          "allocation": 867
+        },
+        "first_violations_s": {
+          "first_alloc_nonzero": 0.0175,
+          "first_attitude_hard": 0.3625,
+          "first_joint_velocity_hard": 1.1425
+        },
+        "max_alloc_qp_residual": 69.59088041562458,
+        "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+      }
+    },
+    "C2_2Hz_smooth_C": {
+      "mode": "C",
+      "ref_mode": "smooth",
+      "task_success": false,
+      "task_error": 0.08197271014525621,
+      "max_base_pos_error_m": 0.18789247439734652,
+      "max_base_attitude_deg": 49.796187617466266,
+      "max_joint_velocity_rad_s": 8.197783300548213,
+      "checker": {
+        "valid": true,
+        "checked_rows": 1200,
+        "stride": 1,
+        "worst": {
+          "motor_actual_max_N": {
+            "value": 19.342216364007896,
+            "t_s": 2.9975
+          },
+          "motor_actual_min_N": {
+            "value": 0.00876803924543574,
+            "t_s": 2.6525
+          },
+          "motor_command_max_N": {
+            "value": 20.0,
+            "t_s": 2.9425
+          },
+          "motor_command_lag_N": {
+            "value": 15.40613785910787,
+            "t_s": 2.9725
+          },
+          "joint_torque_abs_max_Nm": {
+            "value": 5.0,
+            "t_s": 2.5075
+          },
+          "joint_velocity_abs_max_rad_s": {
+            "value": 8.197783300548213,
+            "t_s": 2.6550000000000002
+          },
+          "base_attitude_deg": {
+            "value": 49.796187617466266,
+            "t_s": 2.91
+          },
+          "base_pos_error_m": {
+            "value": 0.18789247439734652,
+            "t_s": 2.9975
+          },
+          "base_y_abs_m": {
+            "value": 0.17254137272138032,
+            "t_s": 2.445
+          },
+          "wall_clearance_min_m": {
+            "value": 0.05808047599480864,
+            "t_s": 1.4625000000000001
+          },
+          "contact_normal_max_N": {
+            "value": 0.0,
+            "t_s": 0.0
+          },
+          "alloc_qp_residual": {
+            "value": 0.8678899066381072,
+            "t_s": 2.9225
+          }
+        },
+        "margins": {
+          "motor_min_margin_N": 0.00876803924543574,
+          "joint_torque_margin_Nm": 0.0,
+          "joint_velocity_hard_margin_rad_s": -0.19778330054821325,
+          "attitude_hard_margin_deg": -34.796187617466266,
+          "base_y_margin_m": 0.12745862727861967,
+          "wall_clearance_margin_m": 0.05308047599480864,
+          "contact_force_margin_N": 30.0,
+          "alloc_qp_margin": -0.8668899066381072
+        },
+        "violation_step_counts": {
+          "motor_bounds": 0,
+          "joint_torque": 0,
+          "joint_velocity_hard": 11,
+          "attitude_hard": 381,
+          "base_y": 0,
+          "wall_clearance": 0,
+          "base_contact": 0,
+          "l1_contact": 0,
+          "contact_force": 0,
+          "allocation": 550
+        },
+        "first_violations_s": {
+          "first_alloc_nonzero": 0.335,
+          "first_attitude_hard": 1.07,
+          "first_joint_velocity_hard": 2.6425
+        },
+        "max_alloc_qp_residual": 0.8678899066381072,
+        "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+      }
+    },
+    "C2_2Hz_original_D": {
+      "mode": "D",
+      "ref_mode": "original",
+      "task_success": false,
+      "task_error": 0.4149504583729572,
+      "max_base_pos_error_m": 0.053384542048165264,
+      "max_base_attitude_deg": 7.178725845427352,
+      "max_joint_velocity_rad_s": 2.6878564954401005,
+      "checker": {
+        "valid": true,
+        "checked_rows": 1200,
+        "stride": 1,
+        "worst": {
+          "motor_actual_max_N": {
+            "value": 8.122503932003196,
+            "t_s": 0.23
+          },
+          "motor_actual_min_N": {
+            "value": 0.36349734546815077,
+            "t_s": 0.0
+          },
+          "motor_command_max_N": {
+            "value": 8.23081995870946,
+            "t_s": 0.1925
+          },
+          "motor_command_lag_N": {
+            "value": 4.9093776545318555,
+            "t_s": 0.0
+          },
+          "joint_torque_abs_max_Nm": {
+            "value": 1.8959658950650629,
+            "t_s": 2.7325
+          },
+          "joint_velocity_abs_max_rad_s": {
+            "value": 2.6878564954401005,
+            "t_s": 1.8125
+          },
+          "base_attitude_deg": {
+            "value": 7.178725845427352,
+            "t_s": 0.5875
+          },
+          "base_pos_error_m": {
+            "value": 0.053384542048165264,
+            "t_s": 0.6325000000000001
+          },
+          "base_y_abs_m": {
+            "value": 0.15856216353824484,
+            "t_s": 2.2825
+          },
+          "wall_clearance_min_m": {
+            "value": 0.09218241174955893,
+            "t_s": 0.615
+          },
+          "contact_normal_max_N": {
+            "value": 0.0,
+            "t_s": 0.0
+          },
+          "alloc_qp_residual": {
+            "value": 1.3428213773629614e-15,
+            "t_s": 1.1775
+          }
+        },
+        "margins": {
+          "motor_min_margin_N": 0.36349734546815077,
+          "joint_torque_margin_Nm": 3.104034104934937,
+          "joint_velocity_hard_margin_rad_s": 5.3121435045598995,
+          "attitude_hard_margin_deg": 7.821274154572648,
+          "base_y_margin_m": 0.14143783646175515,
+          "wall_clearance_margin_m": 0.08718241174955893,
+          "contact_force_margin_N": 30.0,
+          "alloc_qp_margin": 0.0009999999999986571
+        },
+        "violation_step_counts": {
+          "motor_bounds": 0,
+          "joint_torque": 0,
+          "joint_velocity_hard": 0,
+          "attitude_hard": 0,
+          "base_y": 0,
+          "wall_clearance": 0,
+          "base_contact": 0,
+          "l1_contact": 0,
+          "contact_force": 0,
+          "allocation": 0
+        },
+        "first_violations_s": {},
+        "max_alloc_qp_residual": 1.3428213773629614e-15,
+        "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+      }
+    }
+  },
+  "interpretation": "Checker reports margins on sampled logs; a failed run is not an infeasibility proof."
+}

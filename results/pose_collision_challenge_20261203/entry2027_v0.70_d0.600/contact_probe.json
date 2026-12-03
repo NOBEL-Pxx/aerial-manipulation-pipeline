@@ -1,0 +1,113 @@
+{
+  "schema": "contact_probe_v2",
+  "sensors": [
+    "body_contact",
+    "arm_contact"
+  ],
+  "sensor_ok": 2,
+  "sensor_declared": 2,
+  "polled_frames": 2603,
+  "contact_events": 8,
+  "total_sensor_contact_records": 8,
+  "unique_contact_poll_frames": 8,
+  "contact_active_duration_s": 0.13333333333333333,
+  "first_contact_frame": 2384,
+  "last_contact_frame": 2391,
+  "stored_records": 8,
+  "records_truncated": false,
+  "force_metric": "maximum per-body net force L1 norm",
+  "position_semantics": "vehicle root world position, not contact point",
+  "max_net_force_L2_N": 31.836,
+  "max_net_force_N": 46.6464,
+  "errors": [],
+  "events": [
+    {
+      "sensor": "body_contact",
+      "frame": 2384,
+      "net_force_N": 2.5375,
+      "net_force_L2_N": 1.6698,
+      "pos": [
+        5.061,
+        -20.578,
+        5.999
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2385,
+      "net_force_N": 46.6464,
+      "net_force_L2_N": 31.836,
+      "pos": [
+        5.063,
+        -20.581,
+        6.001
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2386,
+      "net_force_N": 2.831,
+      "net_force_L2_N": 2.7704,
+      "pos": [
+        5.064,
+        -20.584,
+        6.003
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2387,
+      "net_force_N": 3.5279,
+      "net_force_L2_N": 3.2313,
+      "pos": [
+        5.066,
+        -20.586,
+        6.004
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2388,
+      "net_force_N": 3.3667,
+      "net_force_L2_N": 3.0598,
+      "pos": [
+        5.067,
+        -20.587,
+        6.005
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2389,
+      "net_force_N": 3.0926,
+      "net_force_L2_N": 2.8695,
+      "pos": [
+        5.068,
+        -20.587,
+        6.005
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2390,
+      "net_force_N": 1.7767,
+      "net_force_L2_N": 1.5208,
+      "pos": [
+        5.069,
+        -20.587,
+        6.005
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 2391,
+      "net_force_N": 0.0002,
+      "net_force_L2_N": 0.0002,
+      "pos": [
+        5.07,
+        -20.586,
+        6.005
+      ]
+    }
+  ]
+}

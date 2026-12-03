@@ -1,0 +1,107 @@
+{
+  "stage": "P14.0",
+  "certified": false,
+  "px4_native_baseline": false,
+  "P13_FILES_PRESERVED": true,
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "sampling_audit": {
+    "A_position": {
+      "n_all": 161,
+      "n_valid": 161,
+      "gap_mean_all": 9.239124781505344,
+      "gap_mean_valid": 9.239124781505344,
+      "gap_integral_all": 3.695359145759237,
+      "gap_integral_valid_only": 3.695359145759237,
+      "p13_gap_mean": 9.239124781505344,
+      "p13_integral": 3.695359145759237,
+      "mean_integral_sample_set_mismatch": false,
+      "note": "P13 gap mean/min/max used valid-only samples; integral used all samples."
+    },
+    "B_current": {
+      "n_all": 161,
+      "n_valid": 161,
+      "gap_mean_all": 2.804907754290473,
+      "gap_mean_valid": 2.804907754290473,
+      "gap_integral_all": 1.1238610908799147,
+      "gap_integral_valid_only": 1.1238610908799147,
+      "p13_gap_mean": 2.804907754290473,
+      "p13_integral": 1.1238610908799147,
+      "mean_integral_sample_set_mismatch": false,
+      "note": "P13 gap mean/min/max used valid-only samples; integral used all samples."
+    },
+    "C_revision": {
+      "n_all": 161,
+      "n_valid": 12,
+      "gap_mean_all": -3.2365527869839545,
+      "gap_mean_valid": 1.2671519106264795,
+      "gap_integral_all": -1.2870575616785163,
+      "gap_integral_valid_only": 0.03305041840778357,
+      "p13_gap_mean": 1.2671519106264795,
+      "p13_integral": -1.2870575616785163,
+      "mean_integral_sample_set_mismatch": true,
+      "note": "P13 gap mean/min/max used valid-only samples; integral used all samples."
+    },
+    "D_hybrid": {
+      "n_all": 161,
+      "n_valid": 92,
+      "gap_mean_all": 1.9331724288380703,
+      "gap_mean_valid": 3.584017994719474,
+      "gap_integral_all": 0.7809470992969925,
+      "gap_integral_valid_only": 0.8222009372181073,
+      "p13_gap_mean": 3.584017994719474,
+      "p13_integral": 0.7809470992969925,
+      "mean_integral_sample_set_mismatch": true,
+      "note": "P13 gap mean/min/max used valid-only samples; integral used all samples."
+    }
+  },
+  "p13_1_mismatch_confirmed": true,
+  "flag_audit": {
+    "coulomb_cone_uses_magnitude_only": true,
+    "friction_direction_available_in_log": false,
+    "sliding_mu_actual": 0.5,
+    "wall_friction_triplet": [
+      0.5,
+      0.1,
+      0.1
+    ],
+    "friction_triplet_semantics": "first=sliding; second=torsional; third=rolling in MuJoCo; not three independent tangential directions",
+    "normal_force_extraction": "abs(mj_contactForce[0]); tangent=hypot(f6[1],f6[2])",
+    "safety_flag_uses": "s['max_contact_force_N'] = max abs(f6[0]), i.e. normal force, not total force norm",
+    "task_force_limit_scope": "Task G-v2 says contact force <= 30 N; the frozen P13.4 check uses normal force, so it is a conditional/partial check",
+    "contact_coordinate": "f6[0] is the contact normal; f6[1],f6[2] are tangent components in the contact frame",
+    "checks": {
+      "friction_triplet_is_not_anisotropic_xy": true,
+      "coulomb_cone_magnitude_test_valid_for_sliding_cone": true,
+      "coulomb_cone_direction_unverified": true,
+      "p13_safety_not_total_force": true,
+      "freejoint_omega_frame_mismatch": true
+    },
+    "omega_frame": {
+      "mujoco_convention": "freejoint qvel[3:6] is body-frame angular velocity; world angular velocity is R_base @ qvel[3:6]",
+      "p13_usage": "fra_lib.metrics assigned omega_world = qvel[3:6] without R_base; P12/P13 world-frame angular velocity and any derived angular momentum are therefore mislabeled",
+      "impact": "logging/observable-frame defect; attitude(R), normal force, and the P14 psi bound do not use this quantity. P14 does not silently reuse the mislabeled omega."
+    }
+  },
+  "duplicate_audit": {
+    "reported_candidates": 14,
+    "unique_metric_signatures": 13,
+    "duplicate_groups": [
+      [
+        "C8_pen0.20",
+        "C8_pen0.30"
+      ]
+    ],
+    "effective_distinct_count": 13,
+    "note": "Duplicates inflate the apparent candidate count; the effective count is the number of unique signatures."
+  },
+  "semantic_separation": {
+    "static_infeasible": "ANALYTICAL_CONSTRAINT_VIOLATION for P12 static assumptions and 8/10/12 N targets only",
+    "point_mass_necessary_violation": "P13.3 bounded calculation; not a full-system theorem",
+    "full_system_infeasible": "not established",
+    "finite_search_no_witness": "P13.4 exploratory replay only; not global, and its gate was not strictly met"
+  },
+  "corrections": {
+    "P13.1": "The valid-only mean and all-sample integral must not be quoted as the same object. P14 reports both.",
+    "P13.4": "COULOMB_CONE is magnitude-only; friction direction and relative slip remain unverified. Safety is normal-force-based, not total-force-based."
+  }
+}

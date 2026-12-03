@@ -1,0 +1,32 @@
+<mujoco model="underactuated_quadrotor_1dof_arm_stage3">
+  <compiler angle="degree" inertiafromgeom="false"/>
+  <option gravity="0 0 -9.81" timestep="0.001"/>
+  <worldbody>
+    <body name="base" pos="0 0 1">
+      <freejoint name="base_free"/>
+      <inertial pos="0 0 0" mass="0.808" diaginertia="0.00312 0.00312 0.00539"/>
+      <geom name="base_geom" type="box" size="0.1 0.1 0.04" rgba="0.6 0.6 0.6 1"/>
+      <body name="arm" pos="0.05 0 0">
+        <joint name="arm_joint" type="hinge" axis="0 1 0" range="-120 120" damping="0"/>
+        <inertial pos="0.1025 0 0" mass="0.02" diaginertia="0.0000008 0.00007 0.00007"/>
+        <geom name="arm_geom" type="capsule" fromto="0 0 0 0.205 0 0" size="0.005" rgba="0.2 0.4 0.8 1" contype="0" conaffinity="0"/>
+        <site name="ee" pos="0.205 0 0" size="0.005" rgba="1 0 0 1"/>
+        <geom name="ee_tool" type="sphere" pos="0.205 0 0" size="0.01" rgba="0.9 0.3 0.3 1" friction="0.5 0.1 0.1"/>
+      </body>
+      <site name="rotor_1" pos="0.35 0.35 0" size="0.01"/>
+      <site name="rotor_2" pos="-0.35 0.35 0" size="0.01"/>
+      <site name="rotor_3" pos="-0.35 -0.35 0" size="0.01"/>
+      <site name="rotor_4" pos="0.35 -0.35 0" size="0.01"/>
+    </body>
+    <geom name="wall" type="plane" pos="0.30 0 0" zaxis="-1 0 0" size="2 2 0.1" rgba="0.8 0.8 0.8 0.3" friction="0.8 0.1 0.1"/>
+  </worldbody>
+  <actuator>
+    <motor name="arm_motor" joint="arm_joint" gear="1" ctrllimited="true" ctrlrange="-2 2"/>
+    <!-- ASSUMED_STANDARD_QUADROTOR: rotor drag torque kappa*T at each site.
+         s_i = +1,-1,+1,-1; kappa = 0.02 m. Not paper values. -->
+    <general name="rotor_act_1" site="rotor_1" gear="0 0 1 0 0 0.02" dyntype="filter" dynprm="0.05" ctrllimited="true" ctrlrange="0 4.0" forcelimited="true" forcerange="0 4.0"/>
+    <general name="rotor_act_2" site="rotor_2" gear="0 0 1 0 0 -0.02" dyntype="filter" dynprm="0.05" ctrllimited="true" ctrlrange="0 4.0" forcelimited="true" forcerange="0 4.0"/>
+    <general name="rotor_act_3" site="rotor_3" gear="0 0 1 0 0 0.02" dyntype="filter" dynprm="0.05" ctrllimited="true" ctrlrange="0 4.0" forcelimited="true" forcerange="0 4.0"/>
+    <general name="rotor_act_4" site="rotor_4" gear="0 0 1 0 0 -0.02" dyntype="filter" dynprm="0.05" ctrllimited="true" ctrlrange="0 4.0" forcelimited="true" forcerange="0 4.0"/>
+  </actuator>
+</mujoco>

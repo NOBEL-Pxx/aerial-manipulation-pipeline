@@ -1,0 +1,116 @@
+{
+  "source": {
+    "task": "write",
+    "body_trajectory_yaml": "/mnt/c/Users/Administrator/Documents/ChatGPT/\u9752\u82d7\u8ba1\u5212/FixedRotorArm/R0/results/diag/diag_iter10000/write/trajectory.yaml",
+    "arm_trajectory_yaml": "/mnt/c/Users/Administrator/Documents/ChatGPT/\u9752\u82d7\u8ba1\u5212/FixedRotorArm/R0/results/diag/diag_iter10000/write/trajectory_arm.yaml",
+    "body_segments": 19,
+    "arm_segments": 19,
+    "time": [
+      1.5879213777171728,
+      1.839798312376221,
+      0.3068221673135279,
+      0.14934317900013705,
+      0.7774182585883685,
+      0.11383260989274853,
+      0.20417580153334436,
+      0.33063351937564023,
+      0.09769765245619562,
+      0.13785618715242506,
+      0.2833100383778595,
+      0.2097836547256056,
+      0.09985737834429206,
+      0.2778278156738414,
+      0.23767971387442324,
+      0.6194615829725784,
+      0.18683740742365632,
+      0.8672604232927195,
+      1.663500025587286
+    ],
+    "total_duration_s": 9.991017105678043,
+    "constraint_source": "misc/write.yaml; OptRelTol1=1e-8"
+  },
+  "task_endpoint_check": {
+    "start_error_m": 0.0,
+    "end_error_m": 1.3506446028928519e-15,
+    "object_position_m": [
+      0.0,
+      0.0,
+      0.62
+    ],
+    "nearest_ee_object_distance_m": 0.08230125471700499,
+    "nearest_ee_object_time_s": 6.172233999239477
+  },
+  "endpoints": {
+    "body_start": [
+      -3.0,
+      0.0,
+      1.5
+    ],
+    "body_end": [
+      3.0000000000000013,
+      -2.220446049250313e-16,
+      1.5
+    ],
+    "arm_start": [
+      0.0,
+      0.0,
+      -0.06
+    ],
+    "arm_end": [
+      0.0,
+      4.440892098500626e-16,
+      -0.05999999999999989
+    ],
+    "ee_start": [
+      -3.0,
+      0.0,
+      1.44
+    ],
+    "ee_end": [
+      3.0000000000000013,
+      1.7493081102855222e-16,
+      1.4400000000000002
+    ]
+  },
+  "continuity": {
+    "max_knot_position_gap_m": 1.9005983804298843e-15,
+    "max_knot_velocity_gap_mps": 1.1401568196867975e-14,
+    "max_knot_acceleration_gap_mps2": 9.201433804804042e-15
+  },
+  "body": {
+    "max_velocity_mps": 1.6071180329749963,
+    "max_velocity_time_s": 8.794388561566844,
+    "max_acceleration_mps2": 4.820987808055211,
+    "max_acceleration_time_s": 7.213207583509447,
+    "max_jerk_mps3": 18.39490598620856,
+    "max_jerk_time_s": 7.401776548274433,
+    "max_thrust_acc_mps2": 11.998970558683043,
+    "min_thrust_acc_mps2": 8.896641987741898,
+    "max_body_rate_radps": 1.556775966123377,
+    "max_body_rate_time_s": 6.864326819979291,
+    "max_abs_roll_deg": 14.070065596984337,
+    "max_abs_pitch_deg": 22.808383303699127,
+    "max_abs_yaw_deg": 1.6670518779397063,
+    "min_z_m": 0.788469024995039,
+    "max_z_m": 1.5
+  },
+  "arm": {
+    "max_velocity_mps": 0.15124240490163537,
+    "max_velocity_time_s": 7.477948769433209,
+    "max_acceleration_mps2": 1.4329592109033495,
+    "max_acceleration_time_s": 5.436702962505087,
+    "min_z_m": -0.23126572205936846,
+    "max_z_m": -0.05999999999999989
+  },
+  "constraints": {
+    "VelMax": 1.5,
+    "ThrustAccMin": 3.0,
+    "ThrustAccMax": 15.0,
+    "BodyRateMax": 1.5,
+    "ArmVelMax": 0.15,
+    "body_velocity_ok": false,
+    "thrust_acc_ok": true,
+    "body_rate_ok": false,
+    "arm_velocity_ok": false
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "run": "runs/free_flight_20261128_175233",
+  "pkl": "PAC_PAPER_FREE_FLIGHT_20261128_175233.pkl",
+  "samples": 30000,
+  "duration_s": 29.999000000000002,
+  "control_calls": 7500,
+  "reference_position": [
+    0.695,
+    0.0,
+    1.0
+  ],
+  "reference_quaternion_wxyz": [
+    0.9659258262890683,
+    0.0,
+    0.0,
+    0.25881904510252074
+  ],
+  "external_force_truth_N": [
+    -4.0,
+    0.0,
+    0.0
+  ],
+  "external_force_window_s": [
+    5.0,
+    20.0
+  ],
+  "pre_pulse_mean_disp_x_m": -2.705769117883894e-06,
+  "pre_pulse_std_disp_x_m": 3.1187326891734077e-06,
+  "pulse_mean_disp_x_m": -0.3330304312437026,
+  "steady_window_s": [
+    10.0,
+    19.9
+  ],
+  "steady_mean_disp_x_m": -0.357140558976252,
+  "steady_std_disp_x_m": 1.5106591911051712e-05,
+  "ideal_steady_disp_x_m": -0.35714285714285715,
+  "steady_error_vs_ideal_m": 2.2981666051302696e-06,
+  "peak_disp_x_m": -0.3571494255456685,
+  "peak_time_s": 11.75,
+  "peak_overshoot_vs_steady_m": -8.866569416454695e-06,
+  "settling_time_2pct_s": 2.904,
+  "release_recovery_time_1cm_s": 2.7119999999999997,
+  "post_release_mean_disp_x_m": -0.02977383552990092,
+  "post_release_max_abs_disp_x_m": 0.33587595433494827,
+  "pos_error_rms_all_m": 0.24615944073614265,
+  "pos_error_rms_pulse_m": 0.3402328575332923,
+  "att_error_max_all_deg": 0.032396049547845494,
+  "att_error_max_pulse_deg": 0.00012218365580432978,
+  "att_error_mean_pulse_deg": 4.289286267866595e-06,
+  "rotor_force_min_N": 2.65970700564559,
+  "rotor_force_max_N": 9.296009705696992,
+  "rotor_limit_violations": 0,
+  "control_min_N_per_s": -17.706198862325813,
+  "control_max_N_per_s": 17.706228189282673,
+  "control_limit_violations": 0,
+  "contact_estimate_mean_pulse_N": -4.0,
+  "contact_estimate_rmse_vs_truth_N": 0.0,
+  "solve_time_mean_ms": 0.48308586666666664,
+  "solve_time_p95_ms": 0.8870499999999992,
+  "solve_time_max_ms": 9.083,
+  "solver_status_counts": {
+    "0": 7500
+  },
+  "control_weight_used": 0.0001,
+  "classification": "PARTIAL_PAPER_PARAMETER_RECONSTRUCTION"
+}

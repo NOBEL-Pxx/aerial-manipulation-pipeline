@@ -1,0 +1,32 @@
+{
+  "pdf": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\main.pdf",
+  "pages": 24,
+  "bytes": 866709,
+  "words": 28053,
+  "table_pages": [
+    16
+  ],
+  "new_claim_pages": {
+    "When Local Safety Checks Do Not Make a System Safe": null,
+    "61.5, 69.6 and 46.9": 15,
+    "not a demonstrated runtime safety assurance method": 1,
+    "1,274 switches": 1,
+    "250 known-free and 155 unknown": 1,
+    "7.35": 1,
+    "19.98": 1,
+    "all 823": 1,
+    "prompt protective-write path": 23,
+    "six states": 15,
+    "physical counterfactual did not confirm": 15
+  },
+  "missing_required": [],
+  "stale_phrases": [],
+  "replacement_glyphs": 0,
+  "question_refs": 0,
+  "contact_sheets": [
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\_verify_r29\\contact_1.png",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\_verify_r29\\contact_2.png",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\_verify_r29\\contact_3.png",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\r3_collision_inject_20261115\\_verify_r29\\contact_4.png"
+  ]
+}

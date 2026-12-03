@@ -1,0 +1,444 @@
+{
+  "stage": "P13.1",
+  "certified": false,
+  "px4_native_baseline": false,
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "source": "reports/P12_2_SYNC.csv (post-step MuJoCo rows)",
+  "dt_s": 0.0025,
+  "window_s": [
+    3.2,
+    3.6
+  ],
+  "mass_kg": 2.15,
+  "gravity_m_s2": 9.81,
+  "mu_sliding": 0.5,
+  "theta_max_deg": 15.0,
+  "cot_theta_max": 3.7320508075688776,
+  "coordinate_definition": {
+    "wall_normal": "+y into the wall",
+    "vertical": "+z upward",
+    "a_n": "a_com_y, whole-body COM normal acceleration, not base-origin acceleration",
+    "a_z": "a_com_z, whole-body COM vertical acceleration",
+    "T_eff": "R @ [0,0,1] times total thrust, i.e. actual thrust axis; 15 deg attitude cap is not by itself the thrust-axis cap"
+  },
+  "derivation": {
+    "normal_channel": "m*a_n = T_n - Fn",
+    "vertical_channel": "m*a_z = T_z - m*g + F_t_z",
+    "thrust_axis_bound": "T_n <= |T|*cos(15), T_z >= |T|*sin(15), since the attitude cap bounds T_eff",
+    "friction": "F_t_z <= mu*Fn with Coulomb upper bound; direction must be checked separately",
+    "result": "a_z - cot(theta_max)*a_n >= ((cot(theta_max)-mu)*Fn - m*g)/m",
+    "assumptions": [
+      "single vertical wall, no other external force except gravity and contact",
+      "sliding Coulomb friction with mu=0.5 and upward vertical friction",
+      "thrust axis coincides with body z axis (R@e_z), not with an arbitrary mixer residual",
+      "point contact at the end effector, no moment transfer",
+      "the 15 deg attitude cap is a necessary bound on the thrust-axis tilt; equality is not assumed"
+    ]
+  },
+  "methods": {
+    "A_position": {
+      "samples_total": 161,
+      "samples_att_and_tilt_leq_15": 161,
+      "valid_fraction": 1.0,
+      "samples_gap_ge_0": 161,
+      "samples_gap_lt_0": 0,
+      "directional_quantity_a_z_minus_cot15_a_n": {
+        "n": 161,
+        "mean": -0.003184496350667864,
+        "min": -0.06726857381867399,
+        "max": 0.009949127338694226,
+        "p05": -0.04021843599988915,
+        "p95": 0.008603018561717614,
+        "std": 0.014674016185015688
+      },
+      "rhs": {
+        "n": 161,
+        "mean": -9.242309277856014,
+        "min": -9.81,
+        "max": -5.057268349003407,
+        "p05": -9.60785230895724,
+        "p95": -8.175105541151407,
+        "std": 0.6599481429826051
+      },
+      "gap": {
+        "n": 161,
+        "mean": 9.239124781505344,
+        "min": 4.995515743895018,
+        "max": 9.749200465874711,
+        "p05": 8.171697579781172,
+        "p95": 9.61476016808886,
+        "std": 0.6655813709689362
+      },
+      "gap_all_samples": {
+        "n": 161,
+        "mean": 9.239124781505344,
+        "min": 4.995515743895018,
+        "max": 9.749200465874711,
+        "p05": 8.171697579781172,
+        "p95": 9.61476016808886,
+        "std": 0.6655813709689362
+      },
+      "integral_directional_quantity": -0.0012817758456989752,
+      "integral_rhs": -3.6966409216049363,
+      "integral_gap": 3.695359145759237,
+      "integral_target_force_N_s": 0.15124205888244543,
+      "necessary_condition_window_holds": true,
+      "interpretation": "NECESSARY_CONDITION_HOLDS_ON_THIS_TRAJECTORY"
+    },
+    "B_current": {
+      "samples_total": 161,
+      "samples_att_and_tilt_leq_15": 161,
+      "valid_fraction": 1.0,
+      "samples_gap_ge_0": 161,
+      "samples_gap_lt_0": 0,
+      "directional_quantity_a_z_minus_cot15_a_n": {
+        "n": 161,
+        "mean": -0.04515632440251218,
+        "min": -0.09322439015810069,
+        "max": -0.016760592765269634,
+        "p05": -0.09042343860370936,
+        "p95": -0.018750024191761597,
+        "std": 0.022030212817068594
+      },
+      "rhs": {
+        "n": 161,
+        "mean": -2.850064078692985,
+        "min": -6.532194262716537,
+        "max": -2.062472681565565,
+        "p05": -5.1608768540701675,
+        "p95": -2.0842751282568197,
+        "std": 0.9333462564974451
+      },
+      "gap": {
+        "n": 161,
+        "mean": 2.804907754290473,
+        "min": 2.0457120888002955,
+        "max": 6.479149465594035,
+        "p05": 2.065525104065058,
+        "p95": 5.074718085733945,
+        "std": 0.9169005102823958
+      },
+      "gap_all_samples": {
+        "n": 161,
+        "mean": 2.804907754290473,
+        "min": 2.0457120888002955,
+        "max": 6.479149465594035,
+        "p05": 2.065525104065058,
+        "p95": 5.074718085733945,
+        "std": 0.9169005102823958
+      },
+      "integral_directional_quantity": -0.018133519090097982,
+      "integral_rhs": -1.1419946099700125,
+      "integral_gap": 1.1238610908799147,
+      "integral_target_force_N_s": 1.8506242459299602,
+      "necessary_condition_window_holds": true,
+      "interpretation": "NECESSARY_CONDITION_HOLDS_ON_THIS_TRAJECTORY"
+    },
+    "C_revision": {
+      "samples_total": 161,
+      "samples_att_and_tilt_leq_15": 12,
+      "valid_fraction": 0.07453416149068323,
+      "samples_gap_ge_0": 11,
+      "samples_gap_lt_0": 1,
+      "directional_quantity_a_z_minus_cot15_a_n": {
+        "n": 12,
+        "mean": -0.16202504333574352,
+        "min": -0.17703251026639327,
+        "max": -0.1568391261184055,
+        "p05": -0.1732845082676737,
+        "p95": -0.15692432872535755,
+        "std": 0.006137774750794231
+      },
+      "rhs": {
+        "n": 12,
+        "mean": -1.429176953962223,
+        "min": -2.148461981839132,
+        "max": 0.2108584333941911,
+        "p05": -2.1445937457953796,
+        "p95": -0.08379729080513754,
+        "std": 0.7836122323299383
+      },
+      "gap": {
+        "n": 12,
+        "mean": 1.2671519106264795,
+        "min": -0.3878909436605844,
+        "max": 1.985655564404327,
+        "p05": -0.08948721746253654,
+        "p95": 1.9829072976406055,
+        "std": 0.7889164694995111
+      },
+      "gap_all_samples": {
+        "n": 161,
+        "mean": -3.2365527869839545,
+        "min": -6.26197403301005,
+        "max": 1.985655564404327,
+        "p05": -6.13004532720987,
+        "p95": 1.7502635624905774,
+        "std": 2.510821304504845
+      },
+      "integral_directional_quantity": -0.05248107598656379,
+      "integral_rhs": 1.2345764856919528,
+      "integral_gap": -1.2870575616785163,
+      "integral_target_force_N_s": 3.431548606310497,
+      "necessary_condition_window_holds": false,
+      "interpretation": "NECESSARY_CONDITION_VIOLATED_ON_THIS_TRAJECTORY"
+    },
+    "D_hybrid": {
+      "samples_total": 161,
+      "samples_att_and_tilt_leq_15": 92,
+      "valid_fraction": 0.5714285714285714,
+      "samples_gap_ge_0": 92,
+      "samples_gap_lt_0": 0,
+      "directional_quantity_a_z_minus_cot15_a_n": {
+        "n": 92,
+        "mean": -0.12504512025809592,
+        "min": -0.13651294355847204,
+        "max": -0.09669228620999754,
+        "p05": -0.13635518314608883,
+        "p95": -0.09900238078132985,
+        "std": 0.011140648631989573
+      },
+      "rhs": {
+        "n": 92,
+        "mean": -3.709063114977571,
+        "min": -6.299101145538398,
+        "max": -0.9622973599924578,
+        "p05": -6.235058391248054,
+        "p95": -1.2046185707372512,
+        "std": 1.661732088562227
+      },
+      "gap": {
+        "n": 92,
+        "mean": 3.584017994719474,
+        "min": 0.8492806269487091,
+        "max": 6.196080322229924,
+        "p05": 1.0871331901893537,
+        "p95": 6.129174325603913,
+        "std": 1.6652637577543135
+      },
+      "gap_all_samples": {
+        "n": 161,
+        "mean": 1.9331724288380703,
+        "min": -1.1380786758676884,
+        "max": 6.196080322229924,
+        "p05": -0.971968552012798,
+        "p95": 6.026828454706703,
+        "std": 2.3170931565405932
+      },
+      "integral_directional_quantity": -0.043740299971840216,
+      "integral_rhs": -0.8246873992688327,
+      "integral_gap": 0.7809470992969925,
+      "integral_target_force_N_s": 2.061700910136452,
+      "necessary_condition_window_holds": true,
+      "interpretation": "NECESSARY_CONDITION_HOLDS_ON_THIS_TRAJECTORY"
+    }
+  },
+  "time_step_sensitivity": {
+    "stride_1_shift_-1": {
+      "A_position": {
+        "n": 161,
+        "integral_gap": 3.695359145759237,
+        "mean_gap": 9.239124781505344
+      },
+      "B_current": {
+        "n": 161,
+        "integral_gap": 1.1238610908799147,
+        "mean_gap": 2.804907754290473
+      },
+      "C_revision": {
+        "n": 161,
+        "integral_gap": -1.2870575616785163,
+        "mean_gap": -3.2365527869839545
+      },
+      "D_hybrid": {
+        "n": 161,
+        "integral_gap": 0.7809470992969925,
+        "mean_gap": 1.9331724288380703
+      }
+    },
+    "stride_1_shift_0": {
+      "A_position": {
+        "n": 161,
+        "integral_gap": 3.695359145759237,
+        "mean_gap": 9.239124781505344
+      },
+      "B_current": {
+        "n": 161,
+        "integral_gap": 1.1238610908799147,
+        "mean_gap": 2.804907754290473
+      },
+      "C_revision": {
+        "n": 161,
+        "integral_gap": -1.2870575616785163,
+        "mean_gap": -3.2365527869839545
+      },
+      "D_hybrid": {
+        "n": 161,
+        "integral_gap": 0.7809470992969925,
+        "mean_gap": 1.9331724288380703
+      }
+    },
+    "stride_1_shift_1": {
+      "A_position": {
+        "n": 160,
+        "integral_gap": 3.67098614459455,
+        "mean_gap": 9.235936808478037
+      },
+      "B_current": {
+        "n": 160,
+        "integral_gap": 1.1076632172159293,
+        "mean_gap": 2.7819437435948253
+      },
+      "C_revision": {
+        "n": 160,
+        "integral_gap": -1.2860878343193651,
+        "mean_gap": -3.2543569235047256
+      },
+      "D_hybrid": {
+        "n": 160,
+        "integral_gap": 0.7670948672068751,
+        "mean_gap": 1.9106241762930147
+      }
+    },
+    "stride_2_shift_-1": {
+      "A_position": {
+        "n": 81,
+        "integral_gap": 3.689544360523291,
+        "mean_gap": 9.22548522991758
+      },
+      "B_current": {
+        "n": 81,
+        "integral_gap": 1.1294965431671344,
+        "mean_gap": 2.8141360582991006
+      },
+      "C_revision": {
+        "n": 81,
+        "integral_gap": -1.2800986786915318,
+        "mean_gap": -3.2380457996458816
+      },
+      "D_hybrid": {
+        "n": 81,
+        "integral_gap": 0.7891384595611689,
+        "mean_gap": 1.9344396695847665
+      }
+    },
+    "stride_2_shift_0": {
+      "A_position": {
+        "n": 81,
+        "integral_gap": 3.689544360523291,
+        "mean_gap": 9.22548522991758
+      },
+      "B_current": {
+        "n": 81,
+        "integral_gap": 1.1294965431671344,
+        "mean_gap": 2.8141360582991006
+      },
+      "C_revision": {
+        "n": 81,
+        "integral_gap": -1.2800986786915318,
+        "mean_gap": -3.2380457996458816
+      },
+      "D_hybrid": {
+        "n": 81,
+        "integral_gap": 0.7891384595611689,
+        "mean_gap": 1.9344396695847665
+      }
+    },
+    "stride_2_shift_1": {
+      "A_position": {
+        "n": 80,
+        "integral_gap": 3.6407983581939174,
+        "mean_gap": 9.218938789468115
+      },
+      "B_current": {
+        "n": 80,
+        "integral_gap": 1.097100795839164,
+        "mean_gap": 2.768323390707914
+      },
+      "C_revision": {
+        "n": 80,
+        "integral_gap": -1.278159223973229,
+        "mean_gap": -3.2736727353456985
+      },
+      "D_hybrid": {
+        "n": 80,
+        "integral_gap": 0.7614339953809344,
+        "mean_gap": 1.8893590050039895
+      }
+    },
+    "stride_5_shift_-1": {
+      "A_position": {
+        "n": 33,
+        "integral_gap": 3.7208978786691165,
+        "mean_gap": 9.303856418551367
+      },
+      "B_current": {
+        "n": 33,
+        "integral_gap": 1.1467829145363573,
+        "mean_gap": 2.842071068233602
+      },
+      "C_revision": {
+        "n": 33,
+        "integral_gap": -1.2606939135510296,
+        "mean_gap": -3.245984458093709
+      },
+      "D_hybrid": {
+        "n": 33,
+        "integral_gap": 0.8131060804854086,
+        "mean_gap": 1.9366790231201514
+      }
+    },
+    "stride_5_shift_0": {
+      "A_position": {
+        "n": 33,
+        "integral_gap": 3.7208978786691165,
+        "mean_gap": 9.303856418551367
+      },
+      "B_current": {
+        "n": 33,
+        "integral_gap": 1.1467829145363573,
+        "mean_gap": 2.842071068233602
+      },
+      "C_revision": {
+        "n": 33,
+        "integral_gap": -1.2606939135510296,
+        "mean_gap": -3.245984458093709
+      },
+      "D_hybrid": {
+        "n": 33,
+        "integral_gap": 0.8131060804854086,
+        "mean_gap": 1.9366790231201514
+      }
+    },
+    "stride_5_shift_1": {
+      "A_position": {
+        "n": 32,
+        "integral_gap": 3.599032872845683,
+        "mean_gap": 9.289939417072514
+      },
+      "B_current": {
+        "n": 32,
+        "integral_gap": 1.0657935462164319,
+        "mean_gap": 2.7284123683160884
+      },
+      "C_revision": {
+        "n": 32,
+        "integral_gap": -1.2558452767552724,
+        "mean_gap": -3.3352998804197442
+      },
+      "D_hybrid": {
+        "n": 32,
+        "integral_gap": 0.7438449200348218,
+        "mean_gap": 1.8240473414661893
+      }
+    }
+  },
+  "comparison_with_full_mujoco": "This is not an external reduced model: a_com_y/a_com_z are exported from the same full MuJoCo rows as the contact force.  The condition is nevertheless only a necessary projection of that trajectory and does not prove global multi-body feasibility.",
+  "conclusion": {
+    "A_position": "WEAK_CONTACT_ONLY_MEAN_0P378_N",
+    "B_current": "DIRECTIONAL_NECESSARY_CONDITION_HOLDS_ON_VALID_SAMPLES_ONLY",
+    "C_revision": "ONLY_12_OF_161_SAMPLES_ARE_WITHIN_15_DEG; WHOLE_TRAJECTORY_IS_NOT_A_15_DEG_TRAJECTORY",
+    "D_hybrid": "ONLY_92_OF_161_SAMPLES_ARE_WITHIN_15_DEG; PARTIAL_GAP_VIOLATION"
+  },
+  "not_a_sufficient_condition": true
+}

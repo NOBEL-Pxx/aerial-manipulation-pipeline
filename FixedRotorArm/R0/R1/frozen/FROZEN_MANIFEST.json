@@ -1,0 +1,411 @@
+{
+  "schema": "R1_FROZEN_MANIFEST_V1",
+  "frozen_at": "2026-11-28T01:13:39.5501809+08:00",
+  "note": "Historical files are frozen and are not optimization targets. true_hollow030 is a target-aware corridor-removal diagnostic, not a faithful reproduction of authors Figure 8(b).",
+  "alias": {
+    "formal_name": "TARGET_AWARE_CORRIDOR_REMOVAL_DIAGNOSTIC",
+    "canonical_path": "results/table1_hollow030/tilt20_hollow030",
+    "alias_path": "results/table1_hollow030/TARGET_AWARE_CORRIDOR_REMOVAL_DIAGNOSTIC",
+    "link_type": "junction",
+    "is_faithful_figure8b": false
+  },
+  "objects": [
+    {
+      "id": "proposed_tilt20",
+      "canonical_path": "results/table1/tilt20",
+      "role": "historical proposed/active baseline",
+      "is_faithful_figure8b": false,
+      "file_count": 24,
+      "files": [
+        {
+          "name": "capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "finish_simulation.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "finish_simulation.yaml",
+          "bytes": 29,
+          "sha256": "E6EB28D89ED3E1F50C54945513B53DD1E6127A6425EB59A52BC1452AC5D17FAA"
+        },
+        {
+          "name": "grasp_metrics.json",
+          "bytes": 2756,
+          "sha256": "05BDBDAC3EC2C3FA7C47410433990BBF6388D9F149AA83A7B27435B5264093BA"
+        },
+        {
+          "name": "grasp_timeseries.csv",
+          "bytes": 9417300,
+          "sha256": "82DCFA9D74D147B277F1669C4160A45BE9BCE6CBD7BF2C462705A2B89FB21FD6"
+        },
+        {
+          "name": "launch.log",
+          "bytes": 7186,
+          "sha256": "B01EF9CB2EF1B79B61FBE34B9E5D5D6F603AA97A17AF4302904F63A6110DC83B"
+        },
+        {
+          "name": "logger.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "logger.yaml",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map_capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.npy",
+          "bytes": 4890944,
+          "sha256": "EF5F5F3FF696C470B1C9E89A4AC8AFF2D023CF47288074716D871035192B3A2A"
+        },
+        {
+          "name": "nodes.txt",
+          "bytes": 118,
+          "sha256": "01AF27C24FC5044AC92974286CD291C30604995A10116337006D41E84DB2EFB0"
+        },
+        {
+          "name": "path.json",
+          "bytes": 10425,
+          "sha256": "AF1637C4A7FFD470DB380C2DE26A52C31E62877862732231B1FB3CC173B2CD08"
+        },
+        {
+          "name": "polyhedra.json",
+          "bytes": 4750,
+          "sha256": "9F540ADAE1CBE8C904C82999FC47D1E2587B2ADF352600ACD11A396F56AE0AE6"
+        },
+        {
+          "name": "roscore.log",
+          "bytes": 864,
+          "sha256": "19046512660899EAABD67964C0FCDE4FE7BA0F4430C51FE19062448135798E3D"
+        },
+        {
+          "name": "start_epoch.txt",
+          "bytes": 21,
+          "sha256": "9F38B850359FDCD30886188662549BFED113DAACB1C46645B14AAB6D9579D903"
+        },
+        {
+          "name": "topics.txt",
+          "bytes": 139,
+          "sha256": "C8446B4A382CC065CC0D2B3568859CEBCF0C014094B9DDC425FF450B7E55964D"
+        },
+        {
+          "name": "trajectory_arm.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory_arm.json",
+          "bytes": 1585,
+          "sha256": "F61C60E975B196992EEDA720989D4E3461E49E22BA41FD16223BDFF54B9CD947"
+        },
+        {
+          "name": "trajectory_arm.yaml",
+          "bytes": 1761,
+          "sha256": "9B4B79B886B803FBC2F469A4A5C4B777BFFD01F582BE4D183C2D02A714391E0D"
+        },
+        {
+          "name": "trajectory_arrival_epoch.txt",
+          "bytes": 21,
+          "sha256": "ABDDDF3EAF5F88FA73A6CCEDE9EC7EE65758AAD59C0952EC320383682F015EAA"
+        },
+        {
+          "name": "trajectory.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory.json",
+          "bytes": 1510,
+          "sha256": "3CBAFA67296799DF8078573445EFB02632E10FF62C0CECF9985BF203A749B9B5"
+        },
+        {
+          "name": "trajectory.yaml",
+          "bytes": 1686,
+          "sha256": "06DC1FBCE50C4DB7390011BF10E5B59B9AAD3398D8C9EA923586771DCDD51613"
+        }
+      ]
+    },
+    {
+      "id": "ablated030",
+      "canonical_path": "results/table1_ablated/tilt20_ablated030",
+      "role": "historical 0.30 m shift only",
+      "is_faithful_figure8b": false,
+      "file_count": 24,
+      "files": [
+        {
+          "name": "capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "finish_simulation.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "finish_simulation.yaml",
+          "bytes": 29,
+          "sha256": "99D18971957E1C7D084DB16DCB06F19E75873C69316B8C465ACD96C72D715777"
+        },
+        {
+          "name": "grasp_metrics.json",
+          "bytes": 2874,
+          "sha256": "FE115494881BDAB97D35EDBB6C75450123DE1821B77910C78EEC0D097CDD1BFA"
+        },
+        {
+          "name": "grasp_timeseries.csv",
+          "bytes": 11730321,
+          "sha256": "A171A4466399E854A7D4614DDB89148070CDBDCE39CC3A04D9AD52F4B4FD3926"
+        },
+        {
+          "name": "launch.log",
+          "bytes": 7354,
+          "sha256": "27D084025DBD20BA6961BB893F6A302E19DF1143D4966CC69892AB688087BA4F"
+        },
+        {
+          "name": "logger.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "logger.yaml",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map_capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.npy",
+          "bytes": 4890944,
+          "sha256": "EF5F5F3FF696C470B1C9E89A4AC8AFF2D023CF47288074716D871035192B3A2A"
+        },
+        {
+          "name": "nodes.txt",
+          "bytes": 118,
+          "sha256": "E8BEEBDA7DD901C12194786F7F33B68AA065BFF519AB2676D75AE6727C2D0245"
+        },
+        {
+          "name": "path.json",
+          "bytes": 10425,
+          "sha256": "AF1637C4A7FFD470DB380C2DE26A52C31E62877862732231B1FB3CC173B2CD08"
+        },
+        {
+          "name": "polyhedra.json",
+          "bytes": 5841,
+          "sha256": "0D559B537826FFCEC8BEFEF3C2866BC2547DCF2DDC45FDFB21547894CFD537E3"
+        },
+        {
+          "name": "roscore.log",
+          "bytes": 864,
+          "sha256": "F829AAF21BE77D9C4729BA86490C2B9C07B07E205AEEC7F65032D479A4DEA584"
+        },
+        {
+          "name": "start_epoch.txt",
+          "bytes": 21,
+          "sha256": "42A6A43559E12E1705A73C28F611BEEA5EFF244B08288FE79BE34CD737497A62"
+        },
+        {
+          "name": "topics.txt",
+          "bytes": 139,
+          "sha256": "C8446B4A382CC065CC0D2B3568859CEBCF0C014094B9DDC425FF450B7E55964D"
+        },
+        {
+          "name": "trajectory_arm.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory_arm.json",
+          "bytes": 2024,
+          "sha256": "21291377B048A1C5E24BCA71E73176140164783A52F0F03789F7BB1B902845B0"
+        },
+        {
+          "name": "trajectory_arm.yaml",
+          "bytes": 2200,
+          "sha256": "AA4865E5D47D2724C729B4CE4CD29EB981E1BD77D2931DA55F036588956E70D1"
+        },
+        {
+          "name": "trajectory_arrival_epoch.txt",
+          "bytes": 21,
+          "sha256": "32F9F6E03C955DF630952D104830CD96DA15C2090DCA512C747F92A7D8657729"
+        },
+        {
+          "name": "trajectory.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory.json",
+          "bytes": 1947,
+          "sha256": "560E685F57020C75E797FE0161909BE7E3823D3DD58101F7F1D8EA2C20B146A7"
+        },
+        {
+          "name": "trajectory.yaml",
+          "bytes": 2123,
+          "sha256": "1C903E2BC4DBD3C39741A307629AC9D2D1CEF2600AD48A4407772BD19EF4A9EA"
+        }
+      ]
+    },
+    {
+      "id": "true_hollow030",
+      "canonical_path": "results/table1_hollow030/tilt20_hollow030",
+      "role": "TARGET_AWARE_CORRIDOR_REMOVAL_DIAGNOSTIC",
+      "is_faithful_figure8b": false,
+      "file_count": 26,
+      "files": [
+        {
+          "name": "capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "eval_grasp.json",
+          "bytes": 2932,
+          "sha256": "67365D84ABC3031277E21C1A40B3CA0C528CD1377F8FA20CE90D9BC821F41CE8"
+        },
+        {
+          "name": "finish_simulation.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "finish_simulation.yaml",
+          "bytes": 28,
+          "sha256": "8E1D4F84042C441557B7C8642A715019D43E51C2C073D64C53F271FC9F2DFE0F"
+        },
+        {
+          "name": "grasp_metrics.json",
+          "bytes": 2930,
+          "sha256": "34EDB40AAB5B82A4018BF2FEA31AFAC2D635FA967D723D8CB00264A4D27F65DA"
+        },
+        {
+          "name": "grasp_timeseries.csv",
+          "bytes": 9463553,
+          "sha256": "F4EC773102B983FD6B0F7D989446DE72F60C87CF6A48933BD6DF08FB44936B07"
+        },
+        {
+          "name": "launch.log",
+          "bytes": 7644,
+          "sha256": "6F4E3E283BA36713867DED52EF122250DFC53867B48B5909125ABFABE048E09F"
+        },
+        {
+          "name": "logger.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "logger.yaml",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map_capture.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.log",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "map.npy",
+          "bytes": 4890944,
+          "sha256": "EF5F5F3FF696C470B1C9E89A4AC8AFF2D023CF47288074716D871035192B3A2A"
+        },
+        {
+          "name": "nodes.txt",
+          "bytes": 118,
+          "sha256": "E3871CA47B03453CB9F04E131EC35BFE479D6B176663506C81A8A425206B541D"
+        },
+        {
+          "name": "path.json",
+          "bytes": 10425,
+          "sha256": "AF1637C4A7FFD470DB380C2DE26A52C31E62877862732231B1FB3CC173B2CD08"
+        },
+        {
+          "name": "polyhedra.json",
+          "bytes": 4497,
+          "sha256": "3CB138387C0E4EF424F5BCA98B2D730056576B1C4B8DE0E27D66369B4B606FB7"
+        },
+        {
+          "name": "roscore.log",
+          "bytes": 864,
+          "sha256": "07D5FDE3D910850A68B9C73FB104E1C5896BE031F67C9457F318F4CA49D966C9"
+        },
+        {
+          "name": "start_epoch.txt",
+          "bytes": 21,
+          "sha256": "CE2E2B0826FCB7912CC4111A49FC02D7B3F855A52FBC71308BFF184DFE75D5C9"
+        },
+        {
+          "name": "topics.txt",
+          "bytes": 139,
+          "sha256": "C8446B4A382CC065CC0D2B3568859CEBCF0C014094B9DDC425FF450B7E55964D"
+        },
+        {
+          "name": "trajectory_arm.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory_arm.json",
+          "bytes": 1605,
+          "sha256": "2347F24C2EAD0FA7C33FE0F42AE0EB29115CC4DCE92AF7AC227F401022AE89AA"
+        },
+        {
+          "name": "trajectory_arm.yaml",
+          "bytes": 1781,
+          "sha256": "01BCE3672D5BD4BB29A20EF0D885EC37540870554FD616579927F710371C3F8C"
+        },
+        {
+          "name": "trajectory_arrival_epoch.txt",
+          "bytes": 21,
+          "sha256": "29B55A2445AFB51B38C09546868226FC5FD72E23562706EA241A38C23AE7B2DB"
+        },
+        {
+          "name": "trajectory.err",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "name": "trajectory.json",
+          "bytes": 1549,
+          "sha256": "E189BD489F9EB06DF689B1CCF5CBCC8276B914447C4AA9E3BBC0958AFA3BF40F"
+        },
+        {
+          "name": "trajectory.yaml",
+          "bytes": 1725,
+          "sha256": "BBCF9FBDBDDB974F83A3D4DB93AB8025042BAE698C559C42871CC192EA797015"
+        },
+        {
+          "name": "true_hollow_summary.json",
+          "bytes": 1314,
+          "sha256": "B070C6A7F37639D7A8EA30DA4A834DD242D3470232456106AE1CBE706CB549C2"
+        }
+      ]
+    }
+  ]
+}

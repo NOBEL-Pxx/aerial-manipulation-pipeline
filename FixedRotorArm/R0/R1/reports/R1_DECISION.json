@@ -1,0 +1,118 @@
+{
+  "schema": "R1_TABLE1_DECISION_V1",
+  "decided_at": "2026-11-28T01:35:32.8243344+08:00",
+  "decision": "STOP_TABLE1_NUMERICAL_FITTING",
+  "result_class": "INDEPENDENT_EXPERIMENT_RECONSTRUCTION",
+  "paper_claim": "NOT_REPRODUCED",
+  "answers": {
+    "q1_active_generation_stably_improves_effective_coverage": false,
+    "q1_note": "C is above B at all tilts but below A at all tilts; no stable improvement over original SFC.",
+    "q2_higher_coverage_lower_waypoint_error_and_better_trajectory": false,
+    "q2_note": "A has highest coverage and worst waypoint EE error at all tilts; zero valid feasible trajectories.",
+    "q3_difference_holds_under_solver_failure_geometry_invalid_or_constraint_violation": false,
+    "q3_note": "C solver fails at 20/30; C assigned waypoint poly has negative target margin at all tilts; A leaves SFC at 30/40; all runs exceed body rate; zero valid successes."
+  },
+  "evidence": {
+    "scenes": 9,
+    "valid_success_count": 0,
+    "optimizer_fail_scenes": [
+      "r1_C_tilt20",
+      "r1_C_tilt30"
+    ],
+    "sfc_trajectory_violation_scenes": [
+      "r1_A_tilt30",
+      "r1_A_tilt40"
+    ],
+    "body_rate_violation_scenes": [
+      "r1_A_tilt20",
+      "r1_B_tilt20",
+      "r1_C_tilt20",
+      "r1_A_tilt30",
+      "r1_B_tilt30",
+      "r1_C_tilt30",
+      "r1_A_tilt40",
+      "r1_B_tilt40",
+      "r1_C_tilt40"
+    ],
+    "coverage_delta_C_minus_A_pp": {
+      "20": -3.921972,
+      "30": -3.066357,
+      "40": -0.541853
+    },
+    "coverage_delta_C_minus_B_pp": {
+      "20": 1.267435,
+      "30": 1.909736,
+      "40": 4.501783
+    },
+    "waypoint_ee_error_m": [
+      {
+        "scene": "r1_A_tilt20",
+        "value": 0.1310344415565613
+      },
+      {
+        "scene": "r1_B_tilt20",
+        "value": 0.04044518889730867
+      },
+      {
+        "scene": "r1_C_tilt20",
+        "value": 0.04170169108292913
+      },
+      {
+        "scene": "r1_A_tilt30",
+        "value": 0.19240518115969094
+      },
+      {
+        "scene": "r1_B_tilt30",
+        "value": 0.04053951157909037
+      },
+      {
+        "scene": "r1_C_tilt30",
+        "value": 0.04979274818596582
+      },
+      {
+        "scene": "r1_A_tilt40",
+        "value": 0.3354013811656562
+      },
+      {
+        "scene": "r1_B_tilt40",
+        "value": 0.17180025516713002
+      },
+      {
+        "scene": "r1_C_tilt40",
+        "value": 0.23555283667733173
+      }
+    ],
+    "c_waypoint_pre_margin_m": {
+      "20": -0.015048530809010252,
+      "30": -0.01523052473,
+      "40": -0.0025366589
+    },
+    "c_target_inside_only_lat_poly": true,
+    "shared_map_path_hashes": {
+      "20": {
+        "map": "EF5F5F3FF696C470",
+        "path": "AF1637C4A7FFD470"
+      },
+      "30": {
+        "map": "248647D754416745",
+        "path": "AF1637C4A7FFD470"
+      },
+      "40": {
+        "map": "92289124D96B60EA",
+        "path": "E976DF021118F47D"
+      }
+    }
+  },
+  "freeze": {
+    "manifest": "R0/R1/frozen/FROZEN_MANIFEST.json",
+    "diagnostic_formal_name": "TARGET_AWARE_CORRIDOR_REMOVAL_DIAGNOSTIC",
+    "canonical_path": "R0/results/table1_hollow030/tilt20_hollow030",
+    "alias_path": "R0/results/table1_hollow030/TARGET_AWARE_CORRIDOR_REMOVAL_DIAGNOSTIC",
+    "is_faithful_figure8b": false
+  },
+  "stop_rule": {
+    "selected": "STOP_NUMERICAL_FITTING_KEEP_INDEPENDENT_RECONSTRUCTION",
+    "no_further_sweeps": true,
+    "next": "Pivot to a public baseline with more complete scene parameters and checkable code; do not adjust offset or target clipping further."
+  }
+}

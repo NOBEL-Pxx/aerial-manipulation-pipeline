@@ -1,0 +1,18 @@
+[
+  {
+    "pair": [
+      "moving_anchor",
+      "fixed_anchor"
+    ],
+    "pre_refusal_max_absolute_difference": 0.0,
+    "ticks_compared": 3306
+  },
+  {
+    "pair": [
+      "delay02_original",
+      "fixed_anchor_delay02"
+    ],
+    "pre_refusal_max_absolute_difference": 0.0,
+    "ticks_compared": 3366
+  }
+]

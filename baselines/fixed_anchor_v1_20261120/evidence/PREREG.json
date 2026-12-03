@@ -1,0 +1,49 @@
+{
+  "schema": "fixed_stop_anchor_v1",
+  "cases": [
+    [
+      "delay02_original",
+      0,
+      0.2
+    ],
+    [
+      "moving_anchor",
+      0,
+      0.0
+    ],
+    [
+      "fixed_anchor",
+      1,
+      0.0
+    ],
+    [
+      "fixed_anchor_delay02",
+      1,
+      0.2
+    ]
+  ],
+  "dt": 0.016666666666666666,
+  "wait_s": 3.0,
+  "settling_frames": 300,
+  "hashes": {
+    "teleop_m1.py": "dd480185e7c9669d7484ac31d856f65abac92cc0db8b9fdcde744dfaf1741832",
+    "campus_inspection.py": "96472a97d1b5daa0bbd71f5ef1f04a1a49f7f536814356af6d790c9394fb1b5a",
+    "collision_probe.py": "748357cd71b2e6eafcb2b7d2761a492eaa4ef86d1aca872ee0c525f459ad3e61",
+    "guarded_inspection.py": "1e6c3a10fc13a3febe85b63bc3a39052320694e07af59347c31681818df26a10",
+    "guarded_inspection_v2.py": "ada7f21a6eee58e347f6d30391cdf7f4a3186ff2b20cefe59d92aaceae933aca",
+    "guarded_inspection_select.py": "1121fa4af323b1cdf5d48c98665106cc36d0a055bf9340682e9bd14e9a3ccbf2"
+  },
+  "fixed": "latch first rejected measured position; remain stopped even if subsequent map query clears",
+  "delay": "12-frame FIFO applied position reference; same as previous audit",
+  "criteria": {
+    "full_contact_frames": 0,
+    "settling_end_speed_m_s": 0.02,
+    "anchor_final_error_m": 0.05
+  },
+  "limitations": [
+    "one seed",
+    "conditional map check",
+    "no invariant safety proof",
+    "5 second post-halt window, not indefinite hover guarantee"
+  ]
+}

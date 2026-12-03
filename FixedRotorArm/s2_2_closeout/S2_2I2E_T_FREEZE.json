@@ -1,0 +1,187 @@
+{
+  "stage": "P0_freeze_S2.2-I2E-T",
+  "created_at": "2026-11-26T20:49:31+08:00",
+  "source_root": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\CARO_Synthesis",
+  "branch_root": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\FixedRotorArm",
+  "immutable": true,
+  "certified": false,
+  "formal_conclusions": {
+    "SAFE_TASK_PROGRESS": true,
+    "INDEPENDENT_RESTORATION": false,
+    "NEW_DYNAMIC_WITNESS": false,
+    "certified": false,
+    "legacy_task_pass": false,
+    "terminal_dwell_pass": false,
+    "continuous_dwell_certified": false,
+    "replay_executed": true,
+    "replay_predicates_pass": false
+  },
+  "semantic_guards": {
+    "normalized_violation_reduction": 0.9808,
+    "normalized_violation_reduction_is_task_success_rate": false,
+    "task_completion_rate": null,
+    "task_completion_rate_note": "No task-completion-rate value is authorized by I2E-T.",
+    "local_12d_20d_failure_is_physical_infeasibility_proof": false,
+    "local_failure_scope": "current 12/20-dimensional local parameter subspace only",
+    "stage1_dependency": "A+C1 safety filter; not cold-start independent restoration"
+  },
+  "source_artifacts": [
+    {
+      "name": "s22i2e_s3_c1.json",
+      "bytes": 6334,
+      "mtime_ns": 1795687818914628800,
+      "sha256": "0c736ab64d84801357958d0e6d5c067fe14146aab6d89665e835467409825eea"
+    },
+    {
+      "name": "s22i2e_s3_s5.json",
+      "bytes": 38168,
+      "mtime_ns": 1795687893758321700,
+      "sha256": "27a57c1fb5f9355755a486d028af050cc582595f1b456dd070a99f67c862d449"
+    },
+    {
+      "name": "s22i2e_s5_acceptance.json",
+      "bytes": 4211,
+      "mtime_ns": 1795687853302298800,
+      "sha256": "67b60d01df088d0755335842bad6f0c1bb96d2609317dba22f6570925f799bb5"
+    },
+    {
+      "name": "s22i2e_s_verify.json",
+      "bytes": 2958,
+      "mtime_ns": 1795687830321004800,
+      "sha256": "93c6d06b0ecf62f12a8c9c3389e8483784cbda5e5eaca692b484f3815fe43fe7"
+    },
+    {
+      "name": "s22i2e_t0_frozen.json",
+      "bytes": 3405,
+      "mtime_ns": 1795692630808869300,
+      "sha256": "9566e6ab340b29e7172b634979cd4585986cd235245871cd453f4e6ca8bed229"
+    },
+    {
+      "name": "s22i2e_t1_active.json",
+      "bytes": 45542,
+      "mtime_ns": 1795692809565498800,
+      "sha256": "d6d0ad5cc0822ef471893cbfe5076624fd8c4c2fad24bbad391405fb10747495"
+    },
+    {
+      "name": "s22i2e_t1_c1_states.csv",
+      "bytes": 66055,
+      "mtime_ns": 1795692630806870600,
+      "sha256": "066dce45358c452254259b6c1785ca1a51fcbea98f6a05e1bed030f0571f7552"
+    },
+    {
+      "name": "s22i2e_t2.json",
+      "bytes": 18170,
+      "mtime_ns": 1795695195541068100,
+      "sha256": "e70b4bfa251d7bf6267e8a371a04539270a1aab75ae3d928202a8cff3ddf6e7e"
+    },
+    {
+      "name": "s22i2e_t3.json",
+      "bytes": 3487,
+      "mtime_ns": 1795695054280310200,
+      "sha256": "0e05b2757a09cf17b4c3ef28938060a3a794c1346f693077f1947ee0a4629626"
+    },
+    {
+      "name": "s22i2e_t3_probe456.json",
+      "bytes": 7660,
+      "mtime_ns": 1795695195544068300,
+      "sha256": "89327399b15a9cf4cda8b445b35bd9e778865c3beddfa10c30c66a2949bcb926"
+    },
+    {
+      "name": "s22i2e_t3_states.csv",
+      "bytes": 51916,
+      "mtime_ns": 1795695052946503500,
+      "sha256": "c4048b7a5e22cfc475aff2bc13788c386608aa6fbd6bb83329e2ce445c6cb6b9"
+    },
+    {
+      "name": "s22i2e_t4.json",
+      "bytes": 30318,
+      "mtime_ns": 1795695054282310000,
+      "sha256": "825fb8ddbb733c32a2b8c44fb5062eb6d328d8a282268f640e67768396194e99"
+    },
+    {
+      "name": "s22i2e_t4_continue460.json",
+      "bytes": 5067,
+      "mtime_ns": 1795695195550068200,
+      "sha256": "18a5c0297e395b46d567c9940d120dd306be234cc47636a2c1b1eec376e2c5d8"
+    },
+    {
+      "name": "s22i2e_t4_continue480.json",
+      "bytes": 5005,
+      "mtime_ns": 1795695195547068100,
+      "sha256": "c5db2e65d25ea1798c27820b096c4c74705f72d29fdd27a1194167741c8569d1"
+    },
+    {
+      "name": "s22i2e_t4_expanded460.json",
+      "bytes": 5650,
+      "mtime_ns": 1795695195553068000,
+      "sha256": "a19be6c1cd3a137ff811a3f8d8880fea9bd04fab9e006cc1935b131d1f4e309b"
+    },
+    {
+      "name": "s22i2e_t4_jac_analysis.json",
+      "bytes": 14794,
+      "mtime_ns": 1795695195562068200,
+      "sha256": "1fe9067c12a7a9ab78edea2ac26d651f1ef3476bb05bd68b6e6de215dc45df68"
+    },
+    {
+      "name": "s22i2e_t4_probe_extra.json",
+      "bytes": 4643,
+      "mtime_ns": 1795695195556068000,
+      "sha256": "9606746d5b0fb1ec45e6e3b565171aa7b96c70475e3f26a85c7ae11e274b8176"
+    },
+    {
+      "name": "s22i2e_t4_probe_late520.json",
+      "bytes": 2679,
+      "mtime_ns": 1795695195559068000,
+      "sha256": "0a3a737b9dfc0859bbc692cb657dbf9e51a0ef4a9d96a4c839049bb68f1a8eb8"
+    },
+    {
+      "name": "s22i2e_t4_probes.json",
+      "bytes": 8102,
+      "mtime_ns": 1795694976146919400,
+      "sha256": "9abef49a786a731e6656bd958e0f4d9a5e6ed4783ecf3671e1181fc329061dc7"
+    },
+    {
+      "name": "s22i2e_t4_states.csv",
+      "bytes": 51952,
+      "mtime_ns": 1795695054261309700,
+      "sha256": "66dc436b12fe75e6cbbbb30cd4e95b13bfee6b0b88db1c24bc0fb63a4f752200"
+    },
+    {
+      "name": "s22i2e_t5_compare.json",
+      "bytes": 26904,
+      "mtime_ns": 1795695408508592500,
+      "sha256": "85c080b2254581e012a2d54da9e39c8fcf791a0940adab82a70fe4d5198a7fd4"
+    },
+    {
+      "name": "s22i2e_t6_acceptance.json",
+      "bytes": 2345,
+      "mtime_ns": 1795695408509593600,
+      "sha256": "6ef704cd882e79ed68c1762c3dfe9e754d0c4b8d348ae5073253a31e514b6417"
+    },
+    {
+      "name": "s22i2e_t_controls.npz",
+      "bytes": 3554,
+      "mtime_ns": 1795695054282310000,
+      "sha256": "151717335f183e9d70f48c0e2fc40629b71cce2b500ff836f0f5a1d8f6fd757c"
+    },
+    {
+      "name": "S2_2I2E_S_DEV_REPORT.md",
+      "bytes": 12131,
+      "mtime_ns": 1795688062631576300,
+      "sha256": "b06ea1a0a277f41a7fc30b05030e812ac86c37d9c294d856f5891766abe143e0"
+    },
+    {
+      "name": "S2_2I2E_T_DEV_REPORT.md",
+      "bytes": 20268,
+      "mtime_ns": 1795695437475124200,
+      "sha256": "3d030dd5713ff7e4d2e57867d35cd6ca196ae970abe8b71c4d0151d600f7a947"
+    }
+  ],
+  "source_artifact_count": 25,
+  "verification": {
+    "hash_algorithm": "SHA-256",
+    "method": "read-only hashes of existing files; no source file opened for writing",
+    "python": "3.12.16",
+    "platform": "Windows-10-10.0.19045-SP0"
+  }
+}

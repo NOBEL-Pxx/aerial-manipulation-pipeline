@@ -1,0 +1,10 @@
+import json, pathlib
+R = pathlib.Path(r"C:\Users\Administrator\Documents\ChatGPT\青苗计划\results")
+ce = json.loads((R / "contract_envelope_20261120" / "summary.json").read_text(encoding="utf-8"))
+mo = json.loads((R / "multi_obstacle_20261120" / "witness.json").read_text(encoding="utf-8"))
+rw = json.loads((R / "revocation_witness_20261120" / "witness.json").read_text(encoding="utf-8"))
+print("ENV", json.dumps(ce["summary"], indent=1)[:2400])
+print("MO", json.dumps(mo, indent=1)[:1600])
+print("GEOM", rw.get("geometry"))
+print("RW worst", json.dumps(rw["per_radius"]["worst"], indent=1)[:900])
+print("RW insc", json.dumps(rw["per_radius"]["inscribed"], indent=1)[:900])

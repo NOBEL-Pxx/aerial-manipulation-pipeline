@@ -1,0 +1,762 @@
+{
+  "schema": "contact_probe_v2",
+  "sensors": [
+    "body_contact",
+    "arm_contact"
+  ],
+  "sensor_ok": 2,
+  "sensor_declared": 2,
+  "polled_frames": 5816,
+  "contact_events": 67,
+  "total_sensor_contact_records": 67,
+  "unique_contact_poll_frames": 67,
+  "contact_active_duration_s": 1.1166666666666667,
+  "first_contact_frame": 5590,
+  "last_contact_frame": 5726,
+  "stored_records": 67,
+  "records_truncated": false,
+  "force_metric": "maximum per-body net force L1 norm",
+  "position_semantics": "vehicle root world position, not contact point",
+  "max_net_force_L2_N": 8.8294,
+  "max_net_force_N": 12.2357,
+  "errors": [],
+  "events": [
+    {
+      "sensor": "body_contact",
+      "frame": 5590,
+      "net_force_N": 5.7081,
+      "net_force_L2_N": 3.7391,
+      "pos": [
+        7.478,
+        -28.173,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5591,
+      "net_force_N": 9.7699,
+      "net_force_L2_N": 6.7298,
+      "pos": [
+        7.479,
+        -28.175,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5592,
+      "net_force_N": 0.0011,
+      "net_force_L2_N": 0.0009,
+      "pos": [
+        7.481,
+        -28.178,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5594,
+      "net_force_N": 1.5732,
+      "net_force_L2_N": 1.0354,
+      "pos": [
+        7.483,
+        -28.182,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5611,
+      "net_force_N": 0.9909,
+      "net_force_L2_N": 0.6532,
+      "pos": [
+        7.498,
+        -28.193,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5612,
+      "net_force_N": 1.3383,
+      "net_force_L2_N": 0.8934,
+      "pos": [
+        7.499,
+        -28.193,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5613,
+      "net_force_N": 2.4638,
+      "net_force_L2_N": 1.7727,
+      "pos": [
+        7.499,
+        -28.193,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5614,
+      "net_force_N": 3.3455,
+      "net_force_L2_N": 2.3924,
+      "pos": [
+        7.5,
+        -28.193,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5615,
+      "net_force_N": 4.4678,
+      "net_force_L2_N": 3.1063,
+      "pos": [
+        7.5,
+        -28.193,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5616,
+      "net_force_N": 4.1511,
+      "net_force_L2_N": 3.3115,
+      "pos": [
+        7.501,
+        -28.192,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5617,
+      "net_force_N": 3.9346,
+      "net_force_L2_N": 3.0432,
+      "pos": [
+        7.501,
+        -28.191,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5618,
+      "net_force_N": 3.536,
+      "net_force_L2_N": 2.6781,
+      "pos": [
+        7.502,
+        -28.19,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5619,
+      "net_force_N": 3.0205,
+      "net_force_L2_N": 2.253,
+      "pos": [
+        7.502,
+        -28.188,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5620,
+      "net_force_N": 2.4886,
+      "net_force_L2_N": 1.8651,
+      "pos": [
+        7.503,
+        -28.186,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5621,
+      "net_force_N": 1.7364,
+      "net_force_L2_N": 1.2707,
+      "pos": [
+        7.503,
+        -28.185,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5622,
+      "net_force_N": 1.5112,
+      "net_force_L2_N": 1.0604,
+      "pos": [
+        7.504,
+        -28.183,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5623,
+      "net_force_N": 0.8619,
+      "net_force_L2_N": 0.6,
+      "pos": [
+        7.504,
+        -28.181,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5624,
+      "net_force_N": 0.456,
+      "net_force_L2_N": 0.3205,
+      "pos": [
+        7.505,
+        -28.18,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5625,
+      "net_force_N": 0.0964,
+      "net_force_L2_N": 0.0688,
+      "pos": [
+        7.505,
+        -28.178,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5626,
+      "net_force_N": 0.0811,
+      "net_force_L2_N": 0.0563,
+      "pos": [
+        7.506,
+        -28.177,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5627,
+      "net_force_N": 0.0513,
+      "net_force_L2_N": 0.035,
+      "pos": [
+        7.506,
+        -28.176,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5628,
+      "net_force_N": 0.1337,
+      "net_force_L2_N": 0.0899,
+      "pos": [
+        7.507,
+        -28.175,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5629,
+      "net_force_N": 0.2663,
+      "net_force_L2_N": 0.1801,
+      "pos": [
+        7.507,
+        -28.175,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5630,
+      "net_force_N": 0.3959,
+      "net_force_L2_N": 0.2797,
+      "pos": [
+        7.508,
+        -28.174,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5631,
+      "net_force_N": 0.5881,
+      "net_force_L2_N": 0.3936,
+      "pos": [
+        7.509,
+        -28.174,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5632,
+      "net_force_N": 0.0801,
+      "net_force_L2_N": 0.0592,
+      "pos": [
+        7.509,
+        -28.174,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5648,
+      "net_force_N": 4.3914,
+      "net_force_L2_N": 3.0242,
+      "pos": [
+        7.52,
+        -28.196,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5649,
+      "net_force_N": 11.7024,
+      "net_force_L2_N": 8.1629,
+      "pos": [
+        7.521,
+        -28.197,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5650,
+      "net_force_N": 8.5435,
+      "net_force_L2_N": 5.9796,
+      "pos": [
+        7.521,
+        -28.199,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5651,
+      "net_force_N": 8.1681,
+      "net_force_L2_N": 5.4208,
+      "pos": [
+        7.521,
+        -28.198,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5652,
+      "net_force_N": 5.665,
+      "net_force_L2_N": 4.1444,
+      "pos": [
+        7.521,
+        -28.198,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5653,
+      "net_force_N": 5.5163,
+      "net_force_L2_N": 3.8396,
+      "pos": [
+        7.522,
+        -28.196,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5654,
+      "net_force_N": 4.6558,
+      "net_force_L2_N": 3.225,
+      "pos": [
+        7.522,
+        -28.195,
+        7.192
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5655,
+      "net_force_N": 3.9425,
+      "net_force_L2_N": 2.7316,
+      "pos": [
+        7.522,
+        -28.193,
+        7.193
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5656,
+      "net_force_N": 3.3518,
+      "net_force_L2_N": 2.3327,
+      "pos": [
+        7.523,
+        -28.191,
+        7.193
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5657,
+      "net_force_N": 2.7727,
+      "net_force_L2_N": 1.9917,
+      "pos": [
+        7.523,
+        -28.189,
+        7.193
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5658,
+      "net_force_N": 1.735,
+      "net_force_L2_N": 1.2727,
+      "pos": [
+        7.523,
+        -28.187,
+        7.193
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5659,
+      "net_force_N": 0.8853,
+      "net_force_L2_N": 0.6517,
+      "pos": [
+        7.523,
+        -28.184,
+        7.193
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5689,
+      "net_force_N": 1.7817,
+      "net_force_L2_N": 1.2889,
+      "pos": [
+        7.53,
+        -28.191,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5690,
+      "net_force_N": 12.2357,
+      "net_force_L2_N": 8.8294,
+      "pos": [
+        7.53,
+        -28.192,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5691,
+      "net_force_N": 0.0005,
+      "net_force_L2_N": 0.0004,
+      "pos": [
+        7.53,
+        -28.193,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5694,
+      "net_force_N": 1.1817,
+      "net_force_L2_N": 0.8003,
+      "pos": [
+        7.53,
+        -28.195,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5695,
+      "net_force_N": 0.4226,
+      "net_force_L2_N": 0.2891,
+      "pos": [
+        7.53,
+        -28.195,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5702,
+      "net_force_N": 0.1276,
+      "net_force_L2_N": 0.0855,
+      "pos": [
+        7.53,
+        -28.197,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5704,
+      "net_force_N": 0.0491,
+      "net_force_L2_N": 0.033,
+      "pos": [
+        7.53,
+        -28.197,
+        7.191
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5705,
+      "net_force_N": 0.0787,
+      "net_force_L2_N": 0.0525,
+      "pos": [
+        7.53,
+        -28.197,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5706,
+      "net_force_N": 0.0482,
+      "net_force_L2_N": 0.032,
+      "pos": [
+        7.53,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5707,
+      "net_force_N": 0.0484,
+      "net_force_L2_N": 0.0321,
+      "pos": [
+        7.53,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5708,
+      "net_force_N": 0.0446,
+      "net_force_L2_N": 0.0295,
+      "pos": [
+        7.53,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5709,
+      "net_force_N": 0.0408,
+      "net_force_L2_N": 0.027,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5710,
+      "net_force_N": 0.0369,
+      "net_force_L2_N": 0.0244,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5711,
+      "net_force_N": 0.033,
+      "net_force_L2_N": 0.0218,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5712,
+      "net_force_N": 0.029,
+      "net_force_L2_N": 0.0193,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5713,
+      "net_force_N": 0.0256,
+      "net_force_L2_N": 0.0172,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5714,
+      "net_force_N": 0.0217,
+      "net_force_L2_N": 0.0148,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5715,
+      "net_force_N": 0.0187,
+      "net_force_L2_N": 0.013,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5716,
+      "net_force_N": 0.0164,
+      "net_force_L2_N": 0.0116,
+      "pos": [
+        7.529,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5717,
+      "net_force_N": 0.0142,
+      "net_force_L2_N": 0.0103,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5718,
+      "net_force_N": 0.0121,
+      "net_force_L2_N": 0.009,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5719,
+      "net_force_N": 0.0108,
+      "net_force_L2_N": 0.008,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5720,
+      "net_force_N": 0.01,
+      "net_force_L2_N": 0.0073,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5721,
+      "net_force_N": 0.0093,
+      "net_force_L2_N": 0.0066,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5722,
+      "net_force_N": 0.0077,
+      "net_force_L2_N": 0.0054,
+      "pos": [
+        7.528,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5723,
+      "net_force_N": 0.0058,
+      "net_force_L2_N": 0.0041,
+      "pos": [
+        7.527,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5724,
+      "net_force_N": 0.0035,
+      "net_force_L2_N": 0.0024,
+      "pos": [
+        7.527,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5725,
+      "net_force_N": 0.0005,
+      "net_force_L2_N": 0.0003,
+      "pos": [
+        7.527,
+        -28.198,
+        7.19
+      ]
+    },
+    {
+      "sensor": "body_contact",
+      "frame": 5726,
+      "net_force_N": 0.0,
+      "net_force_L2_N": 0.0,
+      "pos": [
+        7.527,
+        -28.198,
+        7.19
+      ]
+    }
+  ]
+}

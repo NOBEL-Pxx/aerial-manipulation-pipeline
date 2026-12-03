@@ -1,0 +1,144 @@
+{
+  "stage": "Stage 3.2",
+  "model": "/root/r2/ca/model/underactuated_arm_stage3.xml",
+  "model_sha256": "f3b5576d73e6da780250ae6c262d5a6980c607733d432824da2c0ab4ccad87fd",
+  "source_sha256": {
+    "stage3_common.py": "1841868d9d14bb450ddc98d07869372c8058f7d2ae505abfb6b32b5b6805238c",
+    "stage3_nmpc.py": "06f72ad2fb901715bdf402800d552795ee63a2d266c9d0d1d6f9c62ba0cca1cc",
+    "stage3_closed_loop.py": "2106b40562e71ed0559ec338f49f256c4119de557724b00d505560f64b33e107",
+    "stage3_rotor_audit.py": "b039c0ee53b12168b4bcf62d2533c052ba10ebcc7accbcd7eb7986e61acbcbb3"
+  },
+  "G0_ENGINEERING_VALIDITY": "PARTIAL",
+  "G0_PAPER_PARAMETER_FIDELITY": "PARTIAL",
+  "checks": {
+    "MASS_AND_INERTIA": {
+      "status": "PASS",
+      "mass_kg": 0.8280000000000001,
+      "inertia_eigenvalues": [
+        0.003394989504789375,
+        0.0034501249999999975,
+        0.005445935495210622
+      ]
+    },
+    "HOVER_THRUST_BALANCE": {
+      "status": "PASS",
+      "p_drift_max_m": 6.353452045485143e-14,
+      "qacc_max_norm": 8.128694360682539e-13,
+      "linear_momentum_max_kg_m_s": 2.106308823374093e-13,
+      "angular_momentum_max_kg_m2_s": 4.649011172757769e-16,
+      "all_finite": true
+    },
+    "ROTOR_CONTROL_ALLOCATION": {
+      "status": "PASS",
+      "rank_H": 4,
+      "rank_H4": 4,
+      "cond_H4": 50.000000000000014,
+      "yaw_range_Nm": [
+        -0.15749999999999997,
+        0.15750000000000008
+      ]
+    },
+    "MOTOR_DYNAMICS_AND_SATURATION": {
+      "status": "PASS",
+      "command_n": 2.0,
+      "final_force_n": 1.8017803994285166,
+      "t63_s": 0.042,
+      "overshoot_n": 0.017530064396060085,
+      "saturation_command_n": 6.0,
+      "saturation_force_n": 3.960928273502429
+    },
+    "DIFFERENTIAL_TORQUE_SIGN": {
+      "status": "PASS",
+      "forces_n": [
+        2.2376771428571423,
+        1.8236628571428584,
+        1.823662857142857,
+        2.2376771428571436
+      ],
+      "wrench_ft": [
+        0.0,
+        0.0,
+        8.122680000000003,
+        0.0,
+        -0.2898099999999997,
+        -5.551115123125783e-17
+      ],
+      "qacc": [
+        1.6321712812922052e-17,
+        1.0138448852002843e-17,
+        -0.10671707778150431,
+        -2.6321828649619938e-16,
+        -88.36174040308555,
+        -8.934233136775559e-15
+      ],
+      "pitch_sign_consistent": true,
+      "roll_sign_consistent": true
+    },
+    "FREE_BASE_JOINT_REACTION": {
+      "status": "PASS",
+      "source": "Stage 2 g0_checks_v3 freebase_joint",
+      "final_base_pitch_deg": -0.11794974067119143,
+      "final_eta_error_rad": -2.312916975999446e-10
+    },
+    "MOMENTUM_CONSISTENCY": {
+      "status": "PARTIAL",
+      "note": "hover momentum is bounded and finite; strict conservation under joint motion remains NOT_PROVEN",
+      "dt_1ms": {
+        "p_drift_max_m": 6.353452045485143e-14,
+        "qacc_max_norm": 8.128694360682539e-13,
+        "linear_momentum_max_kg_m_s": 2.106308823374093e-13,
+        "angular_momentum_max_kg_m2_s": 4.649011172757769e-16,
+        "all_finite": true
+      },
+      "dt_0.5ms": {
+        "p_drift_max_m": 6.343603098412587e-14,
+        "qacc_max_norm": 8.124810731554019e-13,
+        "linear_momentum_max_kg_m_s": 2.109198789395474e-13,
+        "angular_momentum_max_kg_m2_s": 4.880295839961023e-16,
+        "all_finite": true
+      }
+    },
+    "CONTACT_NORMAL_PENETRATION": {
+      "status": "PASS",
+      "rows": [
+        {
+          "base_x_m": 0.065,
+          "ncon": 1,
+          "dist_m": -0.029999999999999798,
+          "normal_force_n": 49.00756806558972
+        },
+        {
+          "base_x_m": 0.055,
+          "ncon": 1,
+          "dist_m": -0.01999999999999979,
+          "normal_force_n": 32.67171204372639
+        },
+        {
+          "base_x_m": 0.045,
+          "ncon": 1,
+          "dist_m": -0.009999999999999778,
+          "normal_force_n": 16.335856021862995
+        },
+        {
+          "base_x_m": 0.035,
+          "ncon": 0,
+          "dist_m": null,
+          "normal_force_n": null
+        }
+      ]
+    },
+    "FRICTION_DIRECTION": {
+      "status": "NOT_PROVEN",
+      "note": "no independent tangential slip test in this run; inherited Stage 2 contact calibration is partial"
+    },
+    "FINITE_STATES": {
+      "status": "PASS",
+      "all_finite": true
+    }
+  },
+  "declared_gaps": [
+    "strict momentum conservation under joint motion not proven",
+    "friction direction/slip test not independently executed",
+    "paper CAD inertia and rotor coefficients unavailable"
+  ]
+}

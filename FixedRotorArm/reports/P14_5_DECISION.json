@@ -1,0 +1,63 @@
+{
+  "stage": "P14.5",
+  "certified": false,
+  "px4_native_baseline": false,
+  "FINAL_VERDICT": "C_BOUND_INCONCLUSIVE",
+  "A_SOUND_NECESSARY_CONDITION_EXCLUSION": false,
+  "B_FULL_DYNAMIC_WITNESS_FOUND": false,
+  "C_BOUND_INCONCLUSIVE": true,
+  "D_MODEL_OR_CERTIFICATE_ERROR": false,
+  "D_COMPONENT_P13_ARTIFACT_ERRORS": true,
+  "P14_CERTIFICATE_SOUND": true,
+  "FULL_TASK_G_V2": "UNRESOLVED",
+  "FULL_DYNAMIC_WITNESS_FOUND": false,
+  "NO_WITNESS_FOUND": true,
+  "NO_WITNESS_SCOPE": "P13.4 six-candidate diagnostic replay and the original 14-row exploratory replay; not a global proof",
+  "SOUND_NECESSARY_CONDITION_ESTABLISHED": true,
+  "SOUND_EXCLUSION_ESTABLISHED": false,
+  "OUTER_PSI_RANGE_M": 1.027601578264195,
+  "REQUIRED_PSI_RANGE_M": 0.04432,
+  "OUTER_RANGE_EXCEEDS_REQUIRED": true,
+  "STOP_RULE_TRIGGERED": true,
+  "REASON_FOR_C": "The contact-force necessary condition is valid and independently re-derived, but its outer reachable-psi interval is 1.0276 m, far above the required 0.04432 m. A superset wider than the requirement cannot exclude the task.  No full witness was found.",
+  "P13_ARTIFACT_DEFECTS": {
+    "P13_1_sampling_mismatch": true,
+    "P13_1_valid_integral_m": 0.03305041840778357,
+    "P13_1_all_integral_m": -1.2870575616785163,
+    "P13_4_coulomb_cone_magnitude_only": true,
+    "P13_4_safety_normal_not_total": true,
+    "P13_omega_world_frame_mislabeled": true,
+    "effect_on_final_C": "The defects are confined to P13 certificates and observables; P14 corrects the sampling, the COM map, and the omega frame. They do not make the P14 bound false."
+  },
+  "P14_4_BASELINE": "NOT_RUN_BUDGET_STOP",
+  "P14_4_SIM_EVALUATIONS": 0,
+  "P13_EVIDENCE_PRESERVED": true,
+  "MODEL_SHA256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "ARTIFACTS": [
+    "reports/P14_0_AUDIT.json",
+    "reports/P14_0_AUDIT.md",
+    "reports/P14_1_COM.json",
+    "reports/P14_1_COM.md",
+    "reports/P14_2_BOUND.json",
+    "reports/P14_2_BOUND.md",
+    "reports/P14_3_RECOVERY.json",
+    "reports/P14_3_RECOVERY.md",
+    "reports/P14_4_BASELINE.json",
+    "reports/P14_4_BASELINE.md",
+    "reports/P14_REPORT.md",
+    "reports/P14_STAGE_ACCEPTANCE.json",
+    "reports/P14_VALIDATION.json"
+  ],
+  "STANDARD_VS_NEW": {
+    "standard_rigid_body_kinematics": "p_COM = p_base + R_base rho(q) and the COM velocity transport are textbook rigid-body kinematics; no new method claimed.",
+    "standard_contact_force_bound": "The psi acceleration bound is a standard Newton-Euler / friction-cone necessary condition, not an original controller or algorithm.",
+    "new_in_P14": "Only the audit/certificate: the corrected sampling comparison, the explicit outer-interval superset proof, and the exact COM map verification. No new controller or optimizer is claimed."
+  },
+  "LIMITATIONS": [
+    "The outer interval uses the full arm-offset ball and the base \u00b10.05 box; it is conservative by design. Its width exceeding 0.04432 m is enough to prevent exclusion, but it does not prove reachability of any psi value.",
+    "If the base tolerance is terminal-only, the window-wide bound is not required; the true window reachable set can be larger, so the C conclusion is unchanged.",
+    "The 0.4 s window is assumed continuous and within 8-12 N; no full-system certificate is claimed.",
+    "P13.4's candidate replay remains exploratory and its gate was not formally satisfied.",
+    "No mature baseline was run; absence of a witness is bounded, not global."
+  ]
+}

@@ -1,0 +1,692 @@
+{
+  "stage": "P14.3",
+  "certified": false,
+  "px4_native_baseline": false,
+  "note": "Diagnostic replay of six P13.4 candidates; not a witness search, not a new controller.",
+  "window_s": [
+    3.2,
+    3.6
+  ],
+  "deadline_s": 4.2,
+  "angmom_definition": "MuJoCo mj_subtreeVel subtree_angmom of the base subtree about its own subtree COM, world axes; includes base, arm_base, l2.",
+  "omega_correction": "base_omega is logged as qvel[3:6] (body frame); world angular velocity is R_base @ base_omega.",
+  "rows": [
+    {
+      "label": "C8_pen0.10",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.1,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          2.3394509317718823e-17,
+          0.00367149581508297,
+          -0.02564737422803276
+        ],
+        "com_vel_mujoco_m_s": [
+          2.24298331769341e-17,
+          0.0036101443386749193,
+          -0.025556286383274566
+        ],
+        "com_speed_m_s": 0.02581001580491596,
+        "com_vel_log_minus_mujoco_m_s": 0.0001098225801925109,
+        "base_omega_log_body_frame_rad_s": [
+          -0.06587294320481375,
+          -4.3000143623980427e-17,
+          3.922555053674552e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.06587294320481367,
+          -3.2986878613443865e-17,
+          4.8875287105500315e-17
+        ],
+        "base_omega_world_norm_rad_s": 0.06587294320481367,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0006032160113691083,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0006032160113691083,
+          -5.61181949089521e-19,
+          4.029277889460502e-18
+        ],
+        "attitude_deg": 14.07260646274758,
+        "joint_qd_max_rad_s": 0.13976567492300626,
+        "tau_cmd_max_Nm": 1.5177389017397327,
+        "normal_force_N": 5.584243030562442,
+        "tangent_force_N": 0.9131408611640777,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 3.7875,
+        "com_vel_log_m_s": [
+          -1.1080478947304182e-17,
+          -0.04129803372742158,
+          -0.08922294773112682
+        ],
+        "com_vel_mujoco_m_s": [
+          -1.0986563095309431e-17,
+          -0.0396868872760538,
+          -0.09092080552781824
+        ],
+        "com_speed_m_s": 0.09920504976809168,
+        "com_vel_log_minus_mujoco_m_s": 0.002340622563665663,
+        "base_omega_log_body_frame_rad_s": [
+          0.653167641713412,
+          6.336279295981448e-17,
+          -5.180154342129528e-17
+        ],
+        "base_omega_world_rad_s": [
+          0.6531676417134117,
+          5.965799365810675e-17,
+          -6.763395662538849e-17
+        ],
+        "base_omega_world_norm_rad_s": 0.6531676417134117,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0050540220310923535,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0050540220310923535,
+          1.1207944952922707e-18,
+          -4.815180299371925e-18
+        ],
+        "attitude_deg": 11.782468052675128,
+        "joint_qd_max_rad_s": 6.159719681432187,
+        "tau_cmd_max_Nm": 1.9947724054700906,
+        "normal_force_N": 2.784624480269993,
+        "tangent_force_N": 2.784624480269993,
+        "remaining_time_s": 0.4125000000000001
+      },
+      "p13_4_last_contact_s": 3.7875,
+      "p13_4_remaining_time_s": 0.4125000000000001,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_PASS",
+        "remaining_time_s": 0.4125000000000001,
+        "post_contact_att_max_deg": 11.687060266537493,
+        "post_contact_qd_max_rad_s": 6.364626596789779,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.002227987662054956,
+        "retreat_clearance_m": 0.0309241693967323,
+        "base_error_m": 0.04653481741990618,
+        "safe_recovery_possible": true
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": true,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    },
+    {
+      "label": "C8_pen0.20",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          3.032050983305958e-17,
+          0.004514507508146526,
+          -0.05091250896374078
+        ],
+        "com_vel_mujoco_m_s": [
+          3.034951171419461e-17,
+          0.004210649213703148,
+          -0.05128833450315908
+        ],
+        "com_speed_m_s": 0.051460886340101035,
+        "com_vel_log_minus_mujoco_m_s": 0.0004832956643516452,
+        "base_omega_log_body_frame_rad_s": [
+          -0.10836767580110736,
+          -3.3294027411488006e-16,
+          4.0611386360645173e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.10836767580110732,
+          -2.9011916729531325e-16,
+          1.7327772601967078e-16
+        ],
+        "base_omega_world_norm_rad_s": 0.10836767580110732,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0006028638641659973,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0006028638641659973,
+          -1.0537081905226784e-17,
+          8.258197626380277e-18
+        ],
+        "attitude_deg": 23.588430619932808,
+        "joint_qd_max_rad_s": 0.2517766455385612,
+        "tau_cmd_max_Nm": 1.625748546444329,
+        "normal_force_N": 9.70715401077316,
+        "tangent_force_N": 0.8827694406266224,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 3.7975,
+        "com_vel_log_m_s": [
+          -1.7496095889799875e-17,
+          -0.0535451583504265,
+          -0.15954899917050014
+        ],
+        "com_vel_mujoco_m_s": [
+          -1.800722701511024e-17,
+          -0.04866611616369151,
+          -0.1607694248020546
+        ],
+        "com_speed_m_s": 0.16797380395062025,
+        "com_vel_log_minus_mujoco_m_s": 0.005029362920101804,
+        "base_omega_log_body_frame_rad_s": [
+          1.1352092294951228,
+          1.4318758340533889e-16,
+          -6.052510184920975e-17
+        ],
+        "base_omega_world_rad_s": [
+          1.135209229495121,
+          1.4779307508215453e-16,
+          -9.290887953811041e-17
+        ],
+        "base_omega_world_norm_rad_s": 1.135209229495121,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.014717250364318802,
+        "whole_body_angmom_world_kg_m2_s": [
+          0.014717250364318802,
+          4.1024468844956796e-18,
+          -5.929919395596628e-18
+        ],
+        "attitude_deg": 18.5468188664934,
+        "joint_qd_max_rad_s": 6.601980636243953,
+        "tau_cmd_max_Nm": 2.5873026681849183,
+        "normal_force_N": 3.0671534808226215,
+        "tangent_force_N": 3.0671534808226215,
+        "remaining_time_s": 0.4025000000000003
+      },
+      "p13_4_last_contact_s": 3.7975,
+      "p13_4_remaining_time_s": 0.4025000000000003,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_FAIL",
+        "remaining_time_s": 0.4025000000000003,
+        "post_contact_att_max_deg": 18.38229004173609,
+        "post_contact_qd_max_rad_s": 6.643990497760418,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.0020390879101931424,
+        "retreat_clearance_m": 0.029741267519629064,
+        "base_error_m": 0.08037492534042724,
+        "safe_recovery_possible": false
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": false,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    },
+    {
+      "label": "C8_gain0.3",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "force_base_gain": 0.3
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          4.982199117781987e-18,
+          0.004210537480953125,
+          -0.011647656427271613
+        ],
+        "com_vel_mujoco_m_s": [
+          4.42820480971699e-18,
+          0.004153636898847424,
+          -0.011639563369289209
+        ],
+        "com_speed_m_s": 0.0123584843292034,
+        "com_vel_log_minus_mujoco_m_s": 5.747324448362173e-05,
+        "base_omega_log_body_frame_rad_s": [
+          -0.07016128522341696,
+          8.229440097949114e-17,
+          1.0093199604056902e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.0701612852234169,
+          8.216871082983489e-17,
+          -2.2350955613380403e-18
+        ],
+        "base_omega_world_norm_rad_s": 0.0701612852234169,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0017660821892107664,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0017660821892107664,
+          3.399301447374273e-18,
+          5.439931980478291e-19
+        ],
+        "attitude_deg": 8.292746407448222,
+        "joint_qd_max_rad_s": 0.10369151608895712,
+        "tau_cmd_max_Nm": 1.2281350466414926,
+        "normal_force_N": 3.163283454698194,
+        "tangent_force_N": 0.2952576746878415,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 3.7875,
+        "com_vel_log_m_s": [
+          -1.998557132675236e-18,
+          -0.04281283069417219,
+          -0.05952865988536615
+        ],
+        "com_vel_mujoco_m_s": [
+          -1.3669471525693967e-18,
+          -0.044440945688705075,
+          -0.06290267387019663
+        ],
+        "com_speed_m_s": 0.07701781633964151,
+        "com_vel_log_minus_mujoco_m_s": 0.0037462953441038853,
+        "base_omega_log_body_frame_rad_s": [
+          0.4432840249249976,
+          -1.2457198026600667e-16,
+          -1.084312792261894e-17
+        ],
+        "base_omega_world_rad_s": [
+          0.4432840249249975,
+          -1.2432028143109788e-16,
+          -5.786620512818407e-18
+        ],
+        "base_omega_world_norm_rad_s": 0.4432840249249975,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.01616908599390295,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.01616908599390295,
+          -5.562501853249443e-18,
+          -1.2273070918244132e-18
+        ],
+        "attitude_deg": 7.06787166719863,
+        "joint_qd_max_rad_s": 6.405214934625739,
+        "tau_cmd_max_Nm": 1.480276511654381,
+        "normal_force_N": 3.4317147287034357,
+        "tangent_force_N": 3.4317147287034357,
+        "remaining_time_s": 0.4125000000000001
+      },
+      "p13_4_last_contact_s": 3.7875,
+      "p13_4_remaining_time_s": 0.4125000000000001,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_PASS",
+        "remaining_time_s": 0.4125000000000001,
+        "post_contact_att_max_deg": 7.002118558968197,
+        "post_contact_qd_max_rad_s": 7.015929523272765,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.0003303444758187403,
+        "retreat_clearance_m": 0.029037949319748055,
+        "base_error_m": 0.027998276829265215,
+        "safe_recovery_possible": true
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": true,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    },
+    {
+      "label": "C8_gain0.5",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual",
+        "force_base_gain": 0.5
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          2.4296757180444675e-17,
+          0.006471404938418468,
+          -0.020829465585325835
+        ],
+        "com_vel_mujoco_m_s": [
+          2.3353547898884866e-17,
+          0.006378129978235181,
+          -0.020849806387520174
+        ],
+        "com_speed_m_s": 0.021803554031770585,
+        "com_vel_log_minus_mujoco_m_s": 9.546709606509993e-05,
+        "base_omega_log_body_frame_rad_s": [
+          -0.11307759306943332,
+          -1.6713538845714883e-16,
+          5.945249211697079e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.11307759306943328,
+          -1.5142711710986924e-16,
+          9.314801711436643e-17
+        ],
+        "base_omega_world_norm_rad_s": 0.11307759306943328,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0027414148459148453,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0027414148459148453,
+          -5.378627349373876e-18,
+          5.360033917780528e-18
+        ],
+        "attitude_deg": 13.102370815710051,
+        "joint_qd_max_rad_s": 0.17011290094564702,
+        "tau_cmd_max_Nm": 1.3194917993720774,
+        "normal_force_N": 5.082177338584594,
+        "tangent_force_N": 0.444899131778278,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 3.7925,
+        "com_vel_log_m_s": [
+          -1.6095138830129784e-17,
+          -0.05006588057324124,
+          -0.09014348770213232
+        ],
+        "com_vel_mujoco_m_s": [
+          -1.523020905284274e-17,
+          -0.04886433865730094,
+          -0.09208451037178787
+        ],
+        "com_speed_m_s": 0.10424625001805726,
+        "com_vel_log_minus_mujoco_m_s": 0.0022828210573494915,
+        "base_omega_log_body_frame_rad_s": [
+          0.6749304121141881,
+          1.2899163515883372e-16,
+          -6.334371656465074e-17
+        ],
+        "base_omega_world_rad_s": [
+          0.6749304121141878,
+          1.1505065500822325e-16,
+          -1.1017594998419125e-16
+        ],
+        "base_omega_world_norm_rad_s": 0.6749304121141878,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.008228847149210497,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.008228847149210497,
+          3.363857632324533e-18,
+          -6.229141429814135e-18
+        ],
+        "attitude_deg": 10.888233396186045,
+        "joint_qd_max_rad_s": 6.848696949609769,
+        "tau_cmd_max_Nm": 1.7096884824082448,
+        "normal_force_N": 2.543753532351433,
+        "tangent_force_N": 2.543753532351433,
+        "remaining_time_s": 0.4075000000000002
+      },
+      "p13_4_last_contact_s": 3.7925,
+      "p13_4_remaining_time_s": 0.4075000000000002,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_PASS",
+        "remaining_time_s": 0.4075000000000002,
+        "post_contact_att_max_deg": 10.790212162499694,
+        "post_contact_qd_max_rad_s": 7.015542323053441,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.00018555477049595363,
+        "retreat_clearance_m": 0.029336955675600393,
+        "base_error_m": 0.043959116832556336,
+        "safe_recovery_possible": true
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": true,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    },
+    {
+      "label": "C10_default",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 10.0,
+        "force_penetration_max_m": 0.2,
+        "force_kp_m_per_N": 0.0002,
+        "force_ki_m_per_N_s": 5e-05,
+        "force_anti_windup": true,
+        "retreat_mode": "force_exit",
+        "force_exit_ramp_s": 0.2,
+        "arm_base_mode": "actual"
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          4.224504311991165e-17,
+          0.0038461408143952713,
+          -0.060252143098704636
+        ],
+        "com_vel_mujoco_m_s": [
+          4.161649983130952e-17,
+          0.003673660389575857,
+          -0.060260131287418466
+        ],
+        "com_speed_m_s": 0.060372006786546764,
+        "com_vel_log_minus_mujoco_m_s": 0.00017266530660446368,
+        "base_omega_log_body_frame_rad_s": [
+          -0.10372312044359686,
+          -1.89886641087653e-16,
+          3.5670074926195475e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.10372312044359686,
+          -1.5832025204941728e-16,
+          1.1415784735795508e-16
+        ],
+        "base_omega_world_norm_rad_s": 0.10372312044359686,
+        "whole_body_angmom_world_norm_kg_m2_s": 1.509830976152769e-05,
+        "whole_body_angmom_world_kg_m2_s": [
+          1.509830976152769e-05,
+          -5.070142270711888e-18,
+          6.7283460191548175e-18
+        ],
+        "attitude_deg": 25.394745910901293,
+        "joint_qd_max_rad_s": 0.2616481152691428,
+        "tau_cmd_max_Nm": 1.7070616826200642,
+        "normal_force_N": 10.641855677405626,
+        "tangent_force_N": 1.0376057768978435,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 3.8000000000000003,
+        "com_vel_log_m_s": [
+          -4.430340640521115e-17,
+          -0.05415300600004058,
+          -0.17083913004434237
+        ],
+        "com_vel_mujoco_m_s": [
+          -4.44114332624596e-17,
+          -0.048520256349237324,
+          -0.17180387171698758
+        ],
+        "com_speed_m_s": 0.17852390767945572,
+        "com_vel_log_minus_mujoco_m_s": 0.005714769909940601,
+        "base_omega_log_body_frame_rad_s": [
+          1.2000432564613939,
+          2.1576641029983216e-16,
+          -8.487331210906448e-17
+        ],
+        "base_omega_world_rad_s": [
+          1.200043256461394,
+          1.950492472944551e-16,
+          -1.5836130916079094e-16
+        ],
+        "base_omega_world_norm_rad_s": 1.200043256461394,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.018573499991865,
+        "whole_body_angmom_world_kg_m2_s": [
+          0.018573499991865,
+          5.463120082980982e-18,
+          -9.948911658378987e-18
+        ],
+        "attitude_deg": 19.93429736171502,
+        "joint_qd_max_rad_s": 6.494403135758879,
+        "tau_cmd_max_Nm": 2.858074155681963,
+        "normal_force_N": 3.2343061083601152,
+        "tangent_force_N": 3.2343061083601152,
+        "remaining_time_s": 0.3999999999999999
+      },
+      "p13_4_last_contact_s": 3.8000000000000003,
+      "p13_4_remaining_time_s": 0.3999999999999999,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_FAIL",
+        "remaining_time_s": 0.3999999999999999,
+        "post_contact_att_max_deg": 19.760362839599235,
+        "post_contact_qd_max_rad_s": 6.509802169898962,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.0029684773738726635,
+        "retreat_clearance_m": 0.02955303510699074,
+        "base_error_m": 0.08764156156087499,
+        "safe_recovery_possible": false
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": false,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    },
+    {
+      "label": "B8_current",
+      "spec": {
+        "mode": "A",
+        "force_des_N": 8.0,
+        "force_penetration_max_m": 0.1,
+        "force_kp_m_per_N": 0.0005,
+        "force_ki_m_per_N_s": 0.0002,
+        "force_anti_windup": false,
+        "retreat_mode": "legacy",
+        "arm_base_mode": "command"
+      },
+      "reproduction_hold_mean_diff_N": 0.0,
+      "window_end_3p60": {
+        "t_s": 3.6,
+        "com_vel_log_m_s": [
+          -2.4073810007717987e-17,
+          0.0030010736868202326,
+          -0.009115941166015773
+        ],
+        "com_vel_mujoco_m_s": [
+          -2.4064312542833012e-17,
+          0.002944806410585492,
+          -0.009075897059754368
+        ],
+        "com_speed_m_s": 0.00954168707488793,
+        "com_vel_log_minus_mujoco_m_s": 6.906183331733463e-05,
+        "base_omega_log_body_frame_rad_s": [
+          -0.05161776479885199,
+          2.512408366536929e-16,
+          -3.306455053419029e-17
+        ],
+        "base_omega_world_rad_s": [
+          -0.051617764798852,
+          2.364521006652695e-16,
+          -9.002664632976554e-17
+        ],
+        "base_omega_world_norm_rad_s": 0.051617764798852,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0013123109228847184,
+        "whole_body_angmom_world_kg_m2_s": [
+          -0.0013123109228847184,
+          8.971338664664334e-18,
+          -4.3853635158133916e-18
+        ],
+        "attitude_deg": 13.34589685635661,
+        "joint_qd_max_rad_s": 0.0733985256201857,
+        "tau_cmd_max_Nm": 1.1996416887719787,
+        "normal_force_N": 5.103772405316658,
+        "tangent_force_N": 0.19594093948181257,
+        "remaining_time_s": 0.6000000000000001
+      },
+      "actual_release": {
+        "t_s": 4.1975,
+        "com_vel_log_m_s": [
+          2.808435115047802e-17,
+          0.007860620194399814,
+          -0.021779383841291633
+        ],
+        "com_vel_mujoco_m_s": [
+          2.829963763068888e-17,
+          0.00762878332643678,
+          -0.02075129790093394
+        ],
+        "com_speed_m_s": 0.02210915420397228,
+        "com_vel_log_minus_mujoco_m_s": 0.0010539018142635824,
+        "base_omega_log_body_frame_rad_s": [
+          0.0736524075772494,
+          -3.161482545403026e-16,
+          7.32057372700363e-17
+        ],
+        "base_omega_world_rad_s": [
+          0.07365240757724939,
+          -2.943621988891423e-16,
+          1.3602693544531025e-16
+        ],
+        "base_omega_world_norm_rad_s": 0.07365240757724939,
+        "whole_body_angmom_world_norm_kg_m2_s": 0.0023972012490718854,
+        "whole_body_angmom_world_kg_m2_s": [
+          0.0023972012490718854,
+          -1.1537950668900103e-17,
+          6.0778146185887496e-18
+        ],
+        "attitude_deg": 11.851493640289487,
+        "joint_qd_max_rad_s": 0.26345047450800685,
+        "tau_cmd_max_Nm": 1.2326328427250817,
+        "normal_force_N": 4.88272033484415,
+        "tangent_force_N": 0.32475832269970883,
+        "remaining_time_s": 0.002500000000000391
+      },
+      "p13_4_last_contact_s": 4.1975,
+      "p13_4_remaining_time_s": 0.002500000000000391,
+      "p13_5_recovery": {
+        "status": "RECOVERY_CHECKS_FAIL",
+        "remaining_time_s": 0.002500000000000391,
+        "post_contact_att_max_deg": null,
+        "post_contact_qd_max_rad_s": null,
+        "post_contact_no_contact": true,
+        "retreat_error_m": 0.032328578318490266,
+        "retreat_clearance_m": -0.00041101675225636847,
+        "base_error_m": 0.031862819653756896,
+        "safe_recovery_possible": false
+      },
+      "at_window_end_checks": {
+        "attitude_le_15": true,
+        "qvel_le_8": true,
+        "tau_le_5": true,
+        "normal_le_30": true
+      },
+      "FULL_TASK_PASS": false
+    }
+  ],
+  "summary": {
+    "candidates_replayed": 6,
+    "full_task_pass_count": 0,
+    "any_safe_recovery": true,
+    "any_release_with_at_least_0p60_s": false,
+    "best_release_remaining_s": 0.4125000000000001,
+    "min_window_end_com_speed_m_s": 0.00954168707488793,
+    "max_window_end_angmom_norm": 0.0027414148459148453
+  },
+  "verdict": "NO_FULL_TASK_WITNESS_IN_REPLAY; C_BOUND_INCONCLUSIVE remains the stage verdict."
+}

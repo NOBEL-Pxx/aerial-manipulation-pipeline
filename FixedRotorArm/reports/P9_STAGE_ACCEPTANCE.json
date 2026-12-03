@@ -1,0 +1,138 @@
+{
+  "stage": "P9",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "experiment_platform": "MuJoCo 3.12.0 prototype",
+  "task_semantics": {
+    "ORIGINAL_2HZ_REFERENCE_WITNESS": false,
+    "TIME_RELAXED_TASK_WITNESS": false,
+    "SAME_TASK_DEADLINE_WITNESS": false,
+    "P8_5_0_5HZ_CLASSIFICATION": "TASK_ALTERED_DEMO_NOT_A_WITNESS_FOR_TASK_R",
+    "P8_5_0_5HZ_CYCLES": 1.5,
+    "TASK_R_CYCLES": 6
+  },
+  "tasks": {
+    "Task_R": {
+      "mass_kg": 0.55,
+      "frequency_hz": 2.0,
+      "duration_s": 3.0,
+      "cycles": 6,
+      "phase": 4.19,
+      "task_error_max_rad": 0.12,
+      "attitude_hard_deg": 15.0,
+      "joint_torque_max_Nm": 5.0,
+      "joint_velocity_max_rad_s": 8.0,
+      "motor_thrust_max_N": 20.0,
+      "base_y_max_m": 0.30,
+      "wall_clearance_min_m": 0.005
+    },
+    "Task_G": {
+      "deadline_s": 4.2,
+      "phases_s": {"approach": [0.0, 2.95], "establish": [2.95, 3.05], "hold": [3.05, 3.8], "retreat": [3.8, 4.2]},
+      "force_window_N": [5.0, 30.0],
+      "sustained_min_s": 0.2,
+      "final_ee_tolerance_m": 0.02,
+      "operations": 1
+    }
+  },
+  "checker": {
+    "script": "src/p9_check.py",
+    "allocation_matrix": "actual four-rotor A_MIX",
+    "allocation_solver": "scipy.optimize.lsq_linear, 0 <= thrust <= 20 N",
+    "allocation_residual_threshold": 0.001,
+    "worst_case_sampling": "stride=1",
+    "P9_2_runs": {
+      "C2_original_C": {"task_success": false, "task_error": 0.47559965783351416, "attitude_deg": 179.95804851326875, "joint_velocity_rad_s": 12.430145869972831, "alloc_residual": 69.59088041562458, "violations": {"joint_velocity_hard": 121, "attitude_hard": 791, "base_y": 446, "allocation": 867}},
+      "C2_smooth_C": {"task_success": false, "task_error": 0.08197271014525621, "attitude_deg": 49.796187617466266, "joint_velocity_rad_s": 8.197783300548213, "alloc_residual": 0.8678900000000001, "violations": {"joint_velocity_hard": 11, "attitude_hard": 381, "allocation": 550}},
+      "C2_original_D": {"task_success": false, "task_error": 0.4149504583729572, "attitude_deg": 7.178725845427352, "joint_velocity_rad_s": 2.6878564954401005, "alloc_residual": 0.0, "violations": {}}
+    }
+  },
+  "time_scaling": {
+    "A_original_2Hz": {"task_success": false, "task_error": 0.47559965783351416, "classification": "FAIL"},
+    "B_0_25": {"duration_s": 12.0, "cycles": 6.0, "task_success": true, "task_error": 0.027407, "attitude_deg": 12.7016, "alloc_residual": 0.106607, "allocation_violations": 11, "classification": "TASK_SUCCESS_ALLOCATION_VIOLATION", "valid_witness": false},
+    "B_0_50": {"duration_s": 6.0, "task_success": false, "task_error": 0.04558, "attitude_deg": 19.127, "classification": "FAIL"},
+    "B_0_75": {"duration_s": 4.0, "task_success": false, "task_error": 0.06566, "attitude_deg": 18.49, "classification": "FAIL"},
+    "C_quintic": {"task_success": false, "task_error": 0.081973, "attitude_deg": 49.796, "classification": "FAIL"},
+    "D_scalar": {"task_success": false, "task_error": 0.4756, "attitude_deg": 179.958, "classification": "FAIL"},
+    "E_joint_topp": {"task_success": false, "task_error": 0.4756, "attitude_deg": 179.958, "classification": "FAIL"}
+  },
+  "expanded_search": {
+    "dimension": 12,
+    "evaluations_per_group": 72,
+    "total_elapsed_s": 198.27,
+    "expanded_seed_11": {"task_success": false, "task_error": 0.318677, "attitude_deg": 13.666, "joint_velocity_rad_s": 4.779, "alloc_residual": 0.037525, "allocation_violations": 87, "classification": "NO_WITNESS_FOUND"},
+    "expanded_seed_23": {"task_success": false, "task_error": 0.176147, "attitude_deg": 12.772, "joint_velocity_rad_s": 5.5555, "alloc_residual": 0.020779, "allocation_violations": 196, "classification": "NO_WITNESS_FOUND"},
+    "baseline_6param_seed_31": {"task_success": false, "task_error": 0.388925, "attitude_deg": 9.339, "joint_velocity_rad_s": 8.2159, "alloc_residual": 0.076878, "allocation_violations": 27, "classification": "NO_WITNESS_FOUND"},
+    "hot_start": {"task_success": false, "task_error": 0.4756, "attitude_deg": 179.958, "classification": "NO_WITNESS_FOUND"}
+  },
+  "contact": {
+    "task": "Task_G",
+    "positive_example": {
+      "label": "admittance_A_nominal",
+      "task_success": true,
+      "safety_ok": true,
+      "sustained_s": 0.61,
+      "window_start_s": 3.48,
+      "window_end_s": 4.0875,
+      "min_force_in_window_N": 5.00171075667502,
+      "max_force_in_window_N": 5.23443930245594,
+      "peak_force_N": 25.805852857429247,
+      "impulse_Ns": 5.5811053436241185,
+      "pre_contact_ee_speed_m_s": 0.028134645987709404,
+      "attitude_deg": 13.702642123822862,
+      "joint_velocity_rad_s": 3.1378581641190135,
+      "final_pos_error_m": 0.007021602155684346,
+      "max_wall_penetration_m": 0.0013819295291188222,
+      "l1_contact": false,
+      "base_contact": false,
+      "allocation_violations": 0
+    },
+    "repeatability": {"n": 9, "positive": 6, "soft": "3/3", "nominal": "3/3", "stiff": "0/3"},
+    "caveat": "Prototype threshold pass; the force window sits at the 5 N lower bound, not a 10 N force-tracking demonstration. Stiff contact model exceeds 30 N."
+  },
+  "px4": {
+    "native_sitl_started": false,
+    "x500_takeoff_hover": "NOT_RUN",
+    "attitude_tracking": "NOT_RUN",
+    "position_tracking": "NOT_RUN",
+    "actuator_saturation": "NOT_RUN",
+    "amd64_prebuilt_package_found": false,
+    "wsl_docker": false,
+    "wsl_snap": false,
+    "gazebo_version": "8.15.0",
+    "source_tree_present": false,
+    "reason": "Documented amd64 px4/px4-gazebo .deb assets were not present in checked stable release assets; WSL has no Docker/snap and no source tree."
+  },
+  "innovation_gate": {
+    "non_trivial_gap_established": false,
+    "mature_baselines_proven_insufficient": false,
+    "repeatable_same_budget_gain": false,
+    "algorithmic_novelty_or_proof": false,
+    "verdict": "NO_NEW_ALGORITHM_CONTRIBUTION_CANDIDATE"
+  },
+  "final_question_answer": "NOT_PROVEN",
+  "final_question_text": "Can time allocation and flight-arm coordination make the original task succeed without lowering task requirements?",
+  "negative_result_preserved": true,
+  "deliverables": [
+    "P9_0_SEMANTIC_AUDIT.md",
+    "P9_0_SEMANTIC_AUDIT.json",
+    "P9_1_TASKS.md",
+    "P9_1_TASKS.json",
+    "P9_2_CHECKER.md",
+    "P9_2_CHECKER.json",
+    "P9_3_TIME_SCALING.md",
+    "P9_3_TIME_SCALING.json",
+    "P9_3_VERIFY_025.json",
+    "P9_4_EXPANDED_SEARCH.md",
+    "P9_4_EXPANDED_SEARCH.json",
+    "P9_5_CONTACT.md",
+    "P9_5_CONTACT.json",
+    "P9_5_FORCE_TRACE.csv",
+    "P9_6_PX4_STATUS.md",
+    "P9_6_PX4_STATUS.json",
+    "P9_7_LITERATURE_GATE.md",
+    "P9_REPORT.md",
+    "P9_REPORT.md",
+    "P9_REPORT.md"
+  ]
+}

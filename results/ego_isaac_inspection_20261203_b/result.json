@@ -1,0 +1,18 @@
+{
+  "completed": false,
+  "passed": false,
+  "fault": "flight_envelope_exceeded",
+  "contact_frames": 0,
+  "steps": 1063,
+  "tracking_rms_m": 0.16475359518174154,
+  "tracking_max_m": 0.7302142741683595,
+  "final_error_m": 3.9252748489379883,
+  "plans": 30,
+  "cloud_frames": 89,
+  "photo_saved": false,
+  "handoffs": 1,
+  "scripted_handoff": true,
+  "physical_keyboard_acceptance": false,
+  "controller_ast_identical": true,
+  "stage": "inspection"
+}

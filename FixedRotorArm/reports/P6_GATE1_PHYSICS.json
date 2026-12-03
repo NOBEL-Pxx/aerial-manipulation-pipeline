@@ -1,0 +1,285 @@
+{
+  "gate": "G1_PHYSICAL_MODEL_CREDIBILITY",
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "checks": {
+    "rotor_single_channel": {
+      "thrust_N": 5.0,
+      "total_mass_kg": 2.1500000000000004,
+      "rows": [
+        {
+          "rotor": 0,
+          "thrust_N": 5.0,
+          "force_world_N": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "torque_body_Nm": [
+            1.1,
+            -1.4000000000000001,
+            0.09
+          ],
+          "linear_accel_world": [
+            -0.23427426335720128,
+            -0.5609313991545214,
+            2.6930113605756674
+          ],
+          "angular_accel_world": [
+            27.40914791323227,
+            -35.538596479644056,
+            1.9163014134976668
+          ],
+          "expected_linear_z_m_s2": 2.325581395348837,
+          "linear_z_error_m_s2": 0.36742996522683047,
+          "lateral_linear_norm_m_s2": 0.6078885301015379
+        },
+        {
+          "rotor": 1,
+          "thrust_N": 5.0,
+          "force_world_N": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "torque_body_Nm": [
+            1.1,
+            1.4000000000000001,
+            -0.09
+          ],
+          "linear_accel_world": [
+            0.23427426335720128,
+            -0.5609313991545214,
+            2.6930113605756674
+          ],
+          "angular_accel_world": [
+            27.40914791323227,
+            35.538596479644056,
+            -1.9163014134976668
+          ],
+          "expected_linear_z_m_s2": 2.325581395348837,
+          "linear_z_error_m_s2": 0.36742996522683047,
+          "lateral_linear_norm_m_s2": 0.6078885301015379
+        },
+        {
+          "rotor": 2,
+          "thrust_N": 5.0,
+          "force_world_N": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "torque_body_Nm": [
+            -1.1,
+            1.4000000000000001,
+            0.09
+          ],
+          "linear_accel_world": [
+            0.24715508182963553,
+            0.5825755658389055,
+            2.925686152432796
+          ],
+          "angular_accel_world": [
+            -28.46676060349195,
+            35.49582748445672,
+            1.2510059328058623
+          ],
+          "expected_linear_z_m_s2": 2.325581395348837,
+          "linear_z_error_m_s2": 0.600104757083959,
+          "lateral_linear_norm_m_s2": 0.6328348318374508
+        },
+        {
+          "rotor": 3,
+          "thrust_N": 5.0,
+          "force_world_N": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "torque_body_Nm": [
+            -1.1,
+            -1.4000000000000001,
+            -0.09
+          ],
+          "linear_accel_world": [
+            -0.24715508182963553,
+            0.5825755658389055,
+            2.925686152432796
+          ],
+          "angular_accel_world": [
+            -28.46676060349195,
+            -35.49582748445672,
+            -1.2510059328058623
+          ],
+          "expected_linear_z_m_s2": 2.325581395348837,
+          "linear_z_error_m_s2": 0.600104757083959,
+          "lateral_linear_norm_m_s2": 0.6328348318374508
+        }
+      ],
+      "all_positive_vertical_accel": true,
+      "all_torque_signs_match": true,
+      "max_lateral_uncommanded_accel_m_s2": 0.6328348318374508,
+      "max_vertical_error_m_s2": 0.600104757083959
+    },
+    "forward_inverse": {
+      "samples": 60,
+      "max_abs_residual_N": 1.1949089603693334e-14,
+      "max_relative_residual": 7.119365948702984e-15,
+      "median_relative_residual": 2.1674985909287008e-15,
+      "pass": true
+    },
+    "timestep_convergence": {
+      "duration_s": 0.5,
+      "states": [
+        {
+          "dt": 0.005,
+          "steps": 100,
+          "z_m": 0.7614507044139825,
+          "quat": [
+            0.9977120487767399,
+            0.05089296485151444,
+            -0.024263515400800136,
+            0.03730758200070637
+          ],
+          "z_error_m": 0.011496715613578234,
+          "orientation_error_rad": 2.0294002977767653e-05
+        },
+        {
+          "dt": 0.0025,
+          "steps": 200,
+          "z_m": 0.7675822865169565,
+          "quat": [
+            0.9977121166369091,
+            0.05088887197354084,
+            -0.024266575145588054,
+            0.037309360164216994
+          ],
+          "z_error_m": 0.005365133510604303,
+          "orientation_error_rad": 9.471888857610014e-06
+        },
+        {
+          "dt": 0.00125,
+          "steps": 400,
+          "z_m": 0.7706480771893736,
+          "quat": [
+            0.9977121506388859,
+            0.050886824779208736,
+            -0.024268106125214586,
+            0.03731024733925541
+          ],
+          "z_error_m": 0.002299342838187224,
+          "orientation_error_rad": 4.058809348639521e-06
+        },
+        {
+          "dt": 0.000625,
+          "steps": 800,
+          "z_m": 0.7721809724306712,
+          "quat": [
+            0.997712167657943,
+            0.050885800992096206,
+            -0.024268871892580885,
+            0.0373106904484817
+          ],
+          "z_error_m": 0.0007664475968895967,
+          "orientation_error_rad": 1.3536292253942467e-06
+        },
+        {
+          "dt": 0.0003125,
+          "steps": 1600,
+          "z_m": 0.7729474200275608,
+          "quat": [
+            0.9977121761720023,
+            0.05088528905091431,
+            -0.02426925484574583,
+            0.03731091188331897
+          ],
+          "z_error_m": 0.0,
+          "orientation_error_rad": 0.0
+        }
+      ],
+      "z_error_ratios": [
+        2.333333429665545,
+        3.000000061998281
+      ],
+      "pass": true
+    },
+    "joint_reaction": {
+      "rows": [
+        {
+          "torque_sign": 1.0,
+          "base_angular_accel": [
+            -20.895734877350367,
+            0.0,
+            0.0
+          ],
+          "base_linear_accel": [
+            0.0,
+            0.887177578082535,
+            -11.693481519141054
+          ],
+          "joint_accel": 77.5452746490862
+        },
+        {
+          "torque_sign": -1.0,
+          "base_angular_accel": [
+            20.895734877350375,
+            0.0,
+            0.0
+          ],
+          "base_linear_accel": [
+            0.0,
+            -0.887177578082535,
+            -7.926518480858947
+          ],
+          "joint_accel": -77.54527464908621
+        }
+      ],
+      "opposite_base_rotation": true,
+      "reaction_symmetry_relative": 1.700209970912013e-16,
+      "pass": true
+    },
+    "contact_sensitivity": {
+      "rows": [
+        {
+          "variant": "soft",
+          "solref": "0.04 1.0",
+          "solimp": "0.8 0.90 0.010",
+          "friction": "0.5 0.1 0.1",
+          "peak_contact_force_N": 1.4286818843674562,
+          "min_contact_dist_m": -0.0005000000000000698,
+          "finite": true
+        },
+        {
+          "variant": "nominal",
+          "solref": "0.02 1.0",
+          "solimp": "0.9 0.95 0.001",
+          "friction": "0.5 0.1 0.1",
+          "peak_contact_force_N": 2.0531219646929335,
+          "min_contact_dist_m": -0.0005000000000000698,
+          "finite": true
+        },
+        {
+          "variant": "stiff",
+          "solref": "0.005 1.0",
+          "solimp": "0.98 0.999 0.0001",
+          "friction": "0.5 0.1 0.1",
+          "peak_contact_force_N": 5.445465998764525,
+          "min_contact_dist_m": -0.0005000000000000698,
+          "finite": true
+        },
+        {
+          "variant": "low_friction",
+          "solref": "0.02 1.0",
+          "solimp": "0.9 0.95 0.001",
+          "friction": "0.2 0.05 0.01",
+          "peak_contact_force_N": 2.0531219646929335,
+          "min_contact_dist_m": -0.0005000000000000698,
+          "finite": true
+        }
+      ],
+      "force_span_N": 4.016784114397069,
+      "force_ratio_max_min": 3.811531495113403,
+      "pass": true
+    }
+  },
+  "pass": true
+}

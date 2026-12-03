@@ -1,0 +1,21 @@
+{
+  "case": "D2",
+  "label": "NO_WALL_COLLISION_DIAGNOSTIC_ONLY",
+  "duration_s": 6.0,
+  "model": "",
+  "max_att_deg": 34.47605938222762,
+  "first_att_12deg_s": 4.351000000000001,
+  "max_abs_x_m": 0.294876002857514,
+  "max_abs_z_m": 0.3260466030657152,
+  "min_z_m": 0.6739533969342848,
+  "saturation_samples": 371,
+  "first_saturation_s": 4.703,
+  "contact_samples": 0,
+  "max_fn_n": 0.0,
+  "max_model_res10": 4.919147529192579,
+  "nmpc_fail_samples": 0,
+  "nmpc_calls": 600,
+  "constraint_resid_max": NaN,
+  "bound_viol_max": 0.0,
+  "wall_time_s": 473.6819201219996
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "ego_isaac_v1",
+  "mission": "inspection",
+  "horizon_s": 180,
+  "goals": [
+    [
+      5.679724836227251e-06,
+      7.9999962866972965,
+      1.3001666069030762
+    ],
+    [
+      5.679724836227251e-06,
+      -3.713302703545196e-06,
+      1.3001666069030762
+    ]
+  ],
+  "controller": "frozen AST verified",
+  "dt": 0.016666666666666666,
+  "odom": "PhysX only",
+  "command_timeout_sim_s": 0.25,
+  "position_lead_limit_m": 1.0,
+  "manual_altitude_band_m": [
+    1.1,
+    3.0
+  ],
+  "abort_altitude_band_m": [
+    1.0,
+    3.5
+  ],
+  "success_goal_error_m": 0.15,
+  "success_speed_m_s": 0.08,
+  "goal_dwell_s": 1.0,
+  "rgbd": true,
+  "scripted_handoff": true,
+  "controller_yaw": "locked baseline",
+  "stage": "controlled RGB-D inspection fixture"
+}

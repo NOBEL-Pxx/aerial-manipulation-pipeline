@@ -1,0 +1,23 @@
+{
+ "pages": 23,
+ "bytes": 860447,
+ "words": 26379,
+ "abstract_words": 333,
+ "key_pages": {
+  "corrected_audit": 16,
+  "sweep": 15,
+  "hold": 16,
+  "withdrawal": 1,
+  "stop_withdrawn": 13
+ },
+ "checks": {
+  "pages_23_or_less": true,
+  "abstract_under_400_words": true,
+  "corrected_audit": true,
+  "bootstrap_sweep": true,
+  "hold_response": true,
+  "stop_count_withdrawn": true,
+  "stale_phrases_absent": true
+ },
+ "all_checks_pass": true
+}

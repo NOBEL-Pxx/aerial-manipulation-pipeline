@@ -1,0 +1,254 @@
+[
+  {
+    "case": "original/grasp",
+    "task": "grasp",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/original/grasp",
+    "TRAJECTORY_PUBLISHED": true,
+    "OPTIMIZER_RETURN_OK": "NOT_REPORTED",
+    "TRAJECTORY_FEASIBLE": "false",
+    "launch": {
+      "ret_phase1": null,
+      "ret_phase2": null,
+      "final_cost": 2591.91,
+      "optimization_ms": 43389.9,
+      "duration_s": 4.87885
+    },
+    "total_duration_s": 4.878847337662577,
+    "body_max_speed_mps": 2.368355763348532,
+    "body_max_speed_time_s": 3.7361387529302768,
+    "body_max_rate_radps": 1.5053072355993538,
+    "body_max_rate_time_s": 0.0,
+    "arm_max_speed_mps": 0.13778179396575582,
+    "arm_max_speed_time_s": 3.8571376023816795,
+    "ee_max_speed_mps": 2.5246656597916095,
+    "thrust_min_mps2": 9.120575319494002,
+    "thrust_max_mps2": 10.79163567565586,
+    "arm_norm_max_m": 0.209266706358896,
+    "checks": {
+      "body_velocity_max_mps": 2.368355763348532,
+      "body_velocity_ok": true,
+      "body_rate_max_radps": 1.5053072355993538,
+      "body_rate_ok": false,
+      "arm_velocity_max_mps": 0.13778179396575582,
+      "arm_velocity_ok": true,
+      "thrust_min_mps2": 9.120575319494002,
+      "thrust_max_mps2": 10.79163567565586,
+      "thrust_ok": true,
+      "arm_norm_max_m": 0.209266706358896,
+      "arm_workspace_norm_ok": true
+    },
+    "ee_to_map_min_clearance_m": "NOT_EVALUATED",
+    "feasibility_failed_checks": [
+      "body_rate_ok"
+    ]
+  },
+  {
+    "case": "original/lift",
+    "task": "lift",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/original/lift",
+    "TRAJECTORY_PUBLISHED": true,
+    "OPTIMIZER_RETURN_OK": "NOT_REPORTED",
+    "TRAJECTORY_FEASIBLE": "false",
+    "launch": {
+      "ret_phase1": null,
+      "ret_phase2": null,
+      "final_cost": 6020.82,
+      "optimization_ms": 7611.91,
+      "duration_s": 11.9853
+    },
+    "total_duration_s": 11.985277108647736,
+    "body_max_speed_mps": 1.0109604574785556,
+    "body_max_speed_time_s": 2.476026475898928,
+    "body_max_rate_radps": 0.14060801295451472,
+    "body_max_rate_time_s": 0.0,
+    "arm_max_speed_mps": 0.06400826118931635,
+    "arm_max_speed_time_s": 2.2977954522865027,
+    "ee_max_speed_mps": 1.050154925225693,
+    "thrust_min_mps2": 9.71417624547761,
+    "thrust_max_mps2": 9.92910328543549,
+    "arm_norm_max_m": 0.23408243475820376,
+    "checks": {
+      "body_velocity_max_mps": 1.0109604574785556,
+      "body_velocity_ok": false,
+      "body_rate_max_radps": 0.14060801295451472,
+      "body_rate_ok": true,
+      "arm_velocity_max_mps": 0.06400826118931635,
+      "arm_velocity_ok": true,
+      "thrust_min_mps2": 9.71417624547761,
+      "thrust_max_mps2": 9.92910328543549,
+      "thrust_ok": true,
+      "arm_norm_max_m": 0.23408243475820376,
+      "arm_workspace_norm_ok": true
+    },
+    "ee_to_map_min_clearance_m": "NOT_EVALUATED",
+    "feasibility_failed_checks": [
+      "body_velocity_ok"
+    ]
+  },
+  {
+    "case": "original/write",
+    "task": "write",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/original/write",
+    "TRAJECTORY_PUBLISHED": false,
+    "OPTIMIZER_RETURN_OK": "NOT_REPORTED",
+    "TRAJECTORY_FEASIBLE": "NO_TRAJECTORY",
+    "launch": {
+      "ret_phase1": null,
+      "ret_phase2": null,
+      "final_cost": null,
+      "optimization_ms": null,
+      "duration_s": null
+    },
+    "reason": "empty /trajectory or /trajectory_arm"
+  },
+  {
+    "case": "original/pull",
+    "task": "pull",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/original/pull",
+    "TRAJECTORY_PUBLISHED": false,
+    "OPTIMIZER_RETURN_OK": "NOT_REPORTED",
+    "TRAJECTORY_FEASIBLE": "NO_TRAJECTORY",
+    "launch": {
+      "ret_phase1": null,
+      "ret_phase2": null,
+      "final_cost": null,
+      "optimization_ms": null,
+      "duration_s": null
+    },
+    "reason": "empty /trajectory or /trajectory_arm"
+  },
+  {
+    "case": "table1/active_tilt20",
+    "task": "grasp",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/table1/tilt20",
+    "TRAJECTORY_PUBLISHED": true,
+    "OPTIMIZER_RETURN_OK": "false",
+    "TRAJECTORY_FEASIBLE": "false",
+    "launch": {
+      "ret_phase1": -1004,
+      "ret_phase2": -1004,
+      "final_cost": 3140.22,
+      "optimization_ms": 15784.6,
+      "duration_s": 5.67208
+    },
+    "total_duration_s": 5.67208085473839,
+    "body_max_speed_mps": 2.3000619300847895,
+    "body_max_speed_time_s": 4.539384764804886,
+    "body_max_rate_radps": 1.5123691428795123,
+    "body_max_rate_time_s": 0.0,
+    "arm_max_speed_mps": 0.15011311058739057,
+    "arm_max_speed_time_s": 3.2139465674148964,
+    "ee_max_speed_mps": 2.4623639566638857,
+    "thrust_min_mps2": 9.520746322055407,
+    "thrust_max_mps2": 11.214472396894223,
+    "arm_norm_max_m": 0.2305314020670442,
+    "checks": {
+      "body_velocity_max_mps": 2.3000619300847895,
+      "body_velocity_ok": true,
+      "body_rate_max_radps": 1.5123691428795123,
+      "body_rate_ok": false,
+      "arm_velocity_max_mps": 0.15011311058739057,
+      "arm_velocity_ok": false,
+      "thrust_min_mps2": 9.520746322055407,
+      "thrust_max_mps2": 11.214472396894223,
+      "thrust_ok": true,
+      "arm_norm_max_m": 0.2305314020670442,
+      "arm_workspace_norm_ok": true
+    },
+    "ee_to_map_min_clearance_m": 0.0932307780400942,
+    "ee_to_map_min_clearance_time_s": 3.0851950147892,
+    "feasibility_failed_checks": [
+      "body_rate_ok",
+      "arm_velocity_ok"
+    ]
+  },
+  {
+    "case": "table1/ablated030_tilt20",
+    "task": "grasp",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/table1_ablated/tilt20_ablated030",
+    "TRAJECTORY_PUBLISHED": true,
+    "OPTIMIZER_RETURN_OK": "true",
+    "TRAJECTORY_FEASIBLE": "false",
+    "launch": {
+      "ret_phase1": 1,
+      "ret_phase2": 1,
+      "final_cost": 38880.3,
+      "optimization_ms": 20048.5,
+      "duration_s": 5.46162
+    },
+    "total_duration_s": 5.461618766121273,
+    "body_max_speed_mps": 2.556707457746081,
+    "body_max_speed_time_s": 1.9847747708142438,
+    "body_max_rate_radps": 1.5156323362172748,
+    "body_max_rate_time_s": 0.0,
+    "arm_max_speed_mps": 0.1502775344788322,
+    "arm_max_speed_time_s": 3.2385245955261976,
+    "ee_max_speed_mps": 2.6787141679569677,
+    "thrust_min_mps2": 8.50939332365806,
+    "thrust_max_mps2": 12.331929497481891,
+    "arm_norm_max_m": 0.24198717689579213,
+    "checks": {
+      "body_velocity_max_mps": 2.556707457746081,
+      "body_velocity_ok": true,
+      "body_rate_max_radps": 1.5156323362172748,
+      "body_rate_ok": false,
+      "arm_velocity_max_mps": 0.1502775344788322,
+      "arm_velocity_ok": false,
+      "thrust_min_mps2": 8.50939332365806,
+      "thrust_max_mps2": 12.331929497481891,
+      "thrust_ok": true,
+      "arm_norm_max_m": 0.24198717689579213,
+      "arm_workspace_norm_ok": true
+    },
+    "ee_to_map_min_clearance_m": 0.16260097387377231,
+    "ee_to_map_min_clearance_time_s": 2.9717295449257497,
+    "feasibility_failed_checks": [
+      "body_rate_ok",
+      "arm_velocity_ok"
+    ]
+  },
+  {
+    "case": "table1/truehollow030_tilt20",
+    "task": "grasp",
+    "result_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\FixedRotorArm\\R0\\results/table1_hollow030/tilt20_hollow030",
+    "TRAJECTORY_PUBLISHED": true,
+    "OPTIMIZER_RETURN_OK": "true",
+    "TRAJECTORY_FEASIBLE": "false",
+    "launch": {
+      "ret_phase1": 1,
+      "ret_phase2": 1,
+      "final_cost": 83910.8,
+      "optimization_ms": 16088.6,
+      "duration_s": 6.03851
+    },
+    "total_duration_s": 6.038514987804856,
+    "body_max_speed_mps": 2.42915787199208,
+    "body_max_speed_time_s": 2.2875762684564487,
+    "body_max_rate_radps": 1.5104255902478771,
+    "body_max_rate_time_s": 0.0,
+    "arm_max_speed_mps": 0.11465365491235863,
+    "arm_max_speed_time_s": 0.9822035175544058,
+    "ee_max_speed_mps": 2.5277262873605246,
+    "thrust_min_mps2": 8.446010329445187,
+    "thrust_max_mps2": 12.177617305907667,
+    "arm_norm_max_m": 0.19656693280243634,
+    "checks": {
+      "body_velocity_max_mps": 2.42915787199208,
+      "body_velocity_ok": true,
+      "body_rate_max_radps": 1.5104255902478771,
+      "body_rate_ok": false,
+      "arm_velocity_max_mps": 0.11465365491235863,
+      "arm_velocity_ok": true,
+      "thrust_min_mps2": 8.446010329445187,
+      "thrust_max_mps2": 12.177617305907667,
+      "thrust_ok": true,
+      "arm_norm_max_m": 0.19656693280243634,
+      "arm_workspace_norm_ok": true
+    },
+    "ee_to_map_min_clearance_m": 0.3844980453125978,
+    "ee_to_map_min_clearance_time_s": 2.935938614908475,
+    "feasibility_failed_checks": [
+      "body_rate_ok"
+    ]
+  }
+]

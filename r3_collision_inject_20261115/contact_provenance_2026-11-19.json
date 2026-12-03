@@ -1,0 +1,306 @@
+{
+  "schema": "contact_provenance_v1",
+  "generated_utc": "2026-11-19T09:03:31.339023+00:00",
+  "probe_source": {
+    "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\collision_probe.py",
+    "bytes": 2690,
+    "sha256": "9af461df2b83783418aecd73bf70f0bb4139ff900734fb1d10fbaa4aa45b2e58",
+    "mtime_utc": "2026-11-15T12:58:48.866535+00:00"
+  },
+  "runs": [
+    {
+      "run": "sweep_d_rep",
+      "files": [
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_d_rep\\contact_probe.json",
+          "bytes": 34993,
+          "sha256": "12363c4cba3d8c67b4c707de0d9ab2ed6e7571ca422eebc72a337403d8dd4d9b",
+          "mtime_utc": "2026-11-18T12:34:58.930395+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_d_rep\\summary.json",
+          "bytes": 60145,
+          "sha256": "0f1c725bbd3caa7d9c3e67d2f020a9c52a16456e5e0e0d68d5e739ea1b5549b2",
+          "mtime_utc": "2026-11-18T12:34:58.916985+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_d_rep\\flight.npy",
+          "bytes": 246800,
+          "sha256": "427dd0d6f58712a103b7a83e12931a04a01bebcd761ddb8b54c60b8e8e4f2366",
+          "mtime_utc": "2026-11-18T12:34:58.761032+00:00"
+        }
+      ],
+      "result": "reached",
+      "passed": false,
+      "minimum_center_clearance_m": 0.24998072180418518,
+      "sensors": [
+        "body_contact",
+        "arm_contact"
+      ],
+      "sensor_ok": 2,
+      "errors": [],
+      "polled_frames": 20616,
+      "reported_contact_events": 200,
+      "stored_records": 200,
+      "distinct_stored_contact_frames": 200,
+      "record_cap_reached": true,
+      "total_contact_records_lower_bound": 200,
+      "first_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2212,
+        "net_force_N": 130.8436,
+        "pos": [
+          8.829,
+          -24.219,
+          8.005
+        ]
+      },
+      "last_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2426,
+        "net_force_N": 3.752,
+        "pos": [
+          9.644,
+          -24.187,
+          8.008
+        ]
+      },
+      "maximum_force_L1_N": 130.8436,
+      "stored_event_sensors": [
+        "body_contact"
+      ],
+      "positions_are": "vehicle positions, not contact points",
+      "contact_points_and_normals_recorded": false,
+      "total_duration_recoverable": false
+    },
+    {
+      "run": "sweep_m8_local_sticky_deg",
+      "files": [
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_local_sticky_deg\\contact_probe.json",
+          "bytes": 34993,
+          "sha256": "12363c4cba3d8c67b4c707de0d9ab2ed6e7571ca422eebc72a337403d8dd4d9b",
+          "mtime_utc": "2026-11-19T06:18:44.671041+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_local_sticky_deg\\summary.json",
+          "bytes": 52240,
+          "sha256": "bc80ad68358cb4f86e88b4d30a8c9708042c7bf9a60f4470b16f49aec12b2277",
+          "mtime_utc": "2026-11-19T06:18:44.659041+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_local_sticky_deg\\flight.npy",
+          "bytes": 246800,
+          "sha256": "427dd0d6f58712a103b7a83e12931a04a01bebcd761ddb8b54c60b8e8e4f2366",
+          "mtime_utc": "2026-11-19T06:18:44.516540+00:00"
+        }
+      ],
+      "result": "reached",
+      "passed": false,
+      "minimum_center_clearance_m": 0.24998072180418518,
+      "sensors": [
+        "body_contact",
+        "arm_contact"
+      ],
+      "sensor_ok": 2,
+      "errors": [],
+      "polled_frames": 20616,
+      "reported_contact_events": 200,
+      "stored_records": 200,
+      "distinct_stored_contact_frames": 200,
+      "record_cap_reached": true,
+      "total_contact_records_lower_bound": 200,
+      "first_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2212,
+        "net_force_N": 130.8436,
+        "pos": [
+          8.829,
+          -24.219,
+          8.005
+        ]
+      },
+      "last_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2426,
+        "net_force_N": 3.752,
+        "pos": [
+          9.644,
+          -24.187,
+          8.008
+        ]
+      },
+      "maximum_force_L1_N": 130.8436,
+      "stored_event_sensors": [
+        "body_contact"
+      ],
+      "positions_are": "vehicle positions, not contact points",
+      "contact_points_and_normals_recorded": false,
+      "total_duration_recoverable": false
+    },
+    {
+      "run": "sweep_m8_leg_tick_deg",
+      "files": [
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_tick_deg\\contact_probe.json",
+          "bytes": 34998,
+          "sha256": "757e5f475edcbf4e21b683327d8d478e2963c7763fc397e4a6ba17d3292d155d",
+          "mtime_utc": "2026-11-19T06:31:31.505736+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_tick_deg\\summary.json",
+          "bytes": 9933,
+          "sha256": "450bbdcbc8990e02d9fe125a2693e76bb5166720f26a7061952d844453cbcb90",
+          "mtime_utc": "2026-11-19T06:31:31.498235+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_tick_deg\\flight.npy",
+          "bytes": 247064,
+          "sha256": "d846dc4c4ce4513d838e6761962d66e29e2caa35f119fcbf167c921dd59eaa25",
+          "mtime_utc": "2026-11-19T06:31:31.420235+00:00"
+        }
+      ],
+      "result": "reached",
+      "passed": false,
+      "minimum_center_clearance_m": 0.250104699465318,
+      "sensors": [
+        "body_contact",
+        "arm_contact"
+      ],
+      "sensor_ok": 2,
+      "errors": [],
+      "polled_frames": 20638,
+      "reported_contact_events": 200,
+      "stored_records": 200,
+      "distinct_stored_contact_frames": 200,
+      "record_cap_reached": true,
+      "total_contact_records_lower_bound": 200,
+      "first_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2233,
+        "net_force_N": 142.5619,
+        "pos": [
+          8.852,
+          -24.219,
+          8.007
+        ]
+      },
+      "last_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2439,
+        "net_force_N": 3.7555,
+        "pos": [
+          9.609,
+          -24.187,
+          8.009
+        ]
+      },
+      "maximum_force_L1_N": 142.5619,
+      "stored_event_sensors": [
+        "body_contact"
+      ],
+      "positions_are": "vehicle positions, not contact points",
+      "contact_points_and_normals_recorded": false,
+      "total_duration_recoverable": false
+    },
+    {
+      "run": "sweep_m8_leg_sticky_deg",
+      "files": [
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_sticky_deg\\contact_probe.json",
+          "bytes": 34998,
+          "sha256": "757e5f475edcbf4e21b683327d8d478e2963c7763fc397e4a6ba17d3292d155d",
+          "mtime_utc": "2026-11-19T06:44:19.883221+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_sticky_deg\\summary.json",
+          "bytes": 9933,
+          "sha256": "450bbdcbc8990e02d9fe125a2693e76bb5166720f26a7061952d844453cbcb90",
+          "mtime_utc": "2026-11-19T06:44:19.875722+00:00"
+        },
+        {
+          "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\sweep_m8_leg_sticky_deg\\flight.npy",
+          "bytes": 247064,
+          "sha256": "d846dc4c4ce4513d838e6761962d66e29e2caa35f119fcbf167c921dd59eaa25",
+          "mtime_utc": "2026-11-19T06:44:19.802222+00:00"
+        }
+      ],
+      "result": "reached",
+      "passed": false,
+      "minimum_center_clearance_m": 0.250104699465318,
+      "sensors": [
+        "body_contact",
+        "arm_contact"
+      ],
+      "sensor_ok": 2,
+      "errors": [],
+      "polled_frames": 20638,
+      "reported_contact_events": 200,
+      "stored_records": 200,
+      "distinct_stored_contact_frames": 200,
+      "record_cap_reached": true,
+      "total_contact_records_lower_bound": 200,
+      "first_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2233,
+        "net_force_N": 142.5619,
+        "pos": [
+          8.852,
+          -24.219,
+          8.007
+        ]
+      },
+      "last_stored_event": {
+        "sensor": "body_contact",
+        "frame": 2439,
+        "net_force_N": 3.7555,
+        "pos": [
+          9.609,
+          -24.187,
+          8.009
+        ]
+      },
+      "maximum_force_L1_N": 142.5619,
+      "stored_event_sensors": [
+        "body_contact"
+      ],
+      "positions_are": "vehicle positions, not contact points",
+      "contact_points_and_normals_recorded": false,
+      "total_duration_recoverable": false
+    }
+  ],
+  "manuscripts": [
+    {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\r3_collision_inject_20261115\\main.tex.bak_round10_20261119_163047",
+      "bytes": 57441,
+      "sha256": "5e1bf606883b4ef279a64e73acfe4b8bfb4aec1cff41fbe25428775a4ab8c790",
+      "mtime_utc": "2026-11-19T08:16:07.363368+00:00",
+      "disable_rows": [
+        "3\\,m & tick & disable & pass, 0.049 & 0.250  & 200 \\\\",
+        "3\\,m & leg  & disable & pass, 0.048 & 0.250  & 0   \\\\",
+        "leg  & tick & disable & pass, 0.048 & 0.250  & 0   \\\\",
+        "leg  & leg  & disable & pass, 0.048 & 0.250  & 0   \\\\"
+      ]
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\r3_collision_inject_20261115\\main.tex",
+      "bytes": 57469,
+      "sha256": "1f2c9ea826931cb215cd78e3fcd043396b5a33e0aaf144ad53cf0c849d72f167",
+      "mtime_utc": "2026-11-19T08:44:12.241520+00:00",
+      "disable_rows": [
+        "3\\,m & tick & disable & pass, 0.049 & 0.250  & 200 \\\\",
+        "3\\,m & leg  & disable & pass, 0.048 & 0.250  & 200 \\\\",
+        "leg  & tick & disable & pass, 0.048 & 0.250  & 200 \\\\",
+        "leg  & leg  & disable & pass, 0.048 & 0.250  & 200 \\\\"
+      ]
+    }
+  ],
+  "interpretation": {
+    "collision_in_all_four_runs": true,
+    "exactly_200_physical_contacts_proven": false,
+    "historical_sensor_configuration_proven_by_current_source": false,
+    "mtime_is_immutable_provenance": false,
+    "new_simulation_performed_by_this_audit": false,
+    "original_zero_reading_script_identified": false
+  }
+}

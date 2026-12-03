@@ -1,0 +1,123 @@
+{
+  "u0": [
+    2.3567338309966424,
+    2.26250909388601,
+    2.3807500001715463,
+    2.3188763524794864,
+    -1.5504650479432283
+  ],
+  "eta_ref": -1.5707963267948966,
+  "nmpc_v_y_next": 0.0002707344011850956,
+  "f_eff0": [
+    2.1550515389919127,
+    2.111529477241831,
+    2.155027875769758,
+    2.1411245509508623
+  ],
+  "m13_0": [
+    0.0020500000000000006,
+    0.0,
+    -4.336808689942018e-19,
+    0.0,
+    0.0002801250000000001,
+    0.0
+  ],
+  "cases": {
+    "joint_fixed_eta": {
+      "case": "joint_fixed_eta",
+      "eta_cmd_mode": "fixed_eta",
+      "eta_cmd_first": -1.5707963267948966,
+      "eta_cmd_last": -1.5707963267948966,
+      "eta_dd_des_first": 0.0,
+      "eta_dd_des_mean": -6.605787748401039e-17,
+      "qacc_joint_mean": 1.035595112268417e-14,
+      "max_abs_qacc_joint_minus_des": 1.7319405494183384e-13,
+      "qacc_y_mean": -0.0003089105200409093,
+      "v_y_final": -1.5445526002045447e-05,
+      "integral_qacc_y": -1.5445526002045463e-05,
+      "integral_qacc_y_error": -1.6940658945086007e-20,
+      "Qacc_y_integral_minus_final": -1.6940658945086007e-20,
+      "eta_dot_final": 5.177975561342088e-16,
+      "integral_eta_dd": -3.3028938742005196e-18,
+      "integral_eta_dd_error": -5.211004500084093e-16,
+      "A_y_mean": -0.00029651028394718314,
+      "B_y_mean": -0.00030891052004091357,
+      "A_res_mean": -1.240023609372593e-05,
+      "B_res_mean": 4.229286327617557e-18,
+      "max_abs_A_res": 4.707975370825228e-05,
+      "max_abs_B_res": 4.805184028455756e-16,
+      "replay_v_y_model_final": -4.249351061947168e-05,
+      "replay_v_y_actual_final": -1.5445526002045447e-05,
+      "replay_v_y_error_final": -2.7047984617426234e-05,
+      "replay_a_y_model_mean": -0.0008498702123894335,
+      "replay_a_y_actual_mean": -0.0003089105200409093,
+      "replay_a_y_error_mean": -0.0005409596923485243,
+      "decomposition": {
+        "nmpc_const_ff_pd": {
+          "v_y_final": 0.00023143093474657477,
+          "a_y_mean": 0.004628618694931495
+        },
+        "actual_f_pd": {
+          "v_y_final": -4.249351061947168e-05,
+          "a_y_mean": -0.0008498702123894335
+        },
+        "actual_f_qacc": {
+          "v_y_final": -4.249351061947168e-05,
+          "a_y_mean": -0.0008498702123894335
+        },
+        "actual_mujoco": {
+          "v_y_final": -1.5445526002045447e-05,
+          "a_y_mean": -0.0003089105200409093
+        }
+      }
+    },
+    "full_u0": {
+      "case": "full_u0",
+      "eta_cmd_mode": "full_u0",
+      "eta_cmd_first": -1.5504650479432283,
+      "eta_cmd_last": -1.5504650479432283,
+      "eta_dd_des_first": 0.0813251154066732,
+      "eta_dd_des_mean": 0.0807931226984341,
+      "qacc_joint_mean": 0.0807931226984341,
+      "max_abs_qacc_joint_minus_des": 1.4556411631616584e-13,
+      "qacc_y_mean": -0.00030897994266493615,
+      "v_y_final": -1.544899713324682e-05,
+      "integral_qacc_y": -1.5448997133246806e-05,
+      "integral_qacc_y_error": 1.3552527156068805e-20,
+      "Qacc_y_integral_minus_final": 1.3552527156068805e-20,
+      "eta_dot_final": 0.004039656134921705,
+      "integral_eta_dd": 0.004039656134921705,
+      "integral_eta_dd_error": 0.0,
+      "A_y_mean": -0.00029651328329403427,
+      "B_y_mean": -0.00030897994266494667,
+      "A_res_mean": -1.2466659370902068e-05,
+      "B_res_mean": 1.0281048744547466e-17,
+      "max_abs_A_res": 4.7325010232943804e-05,
+      "max_abs_B_res": 4.85722573273506e-16,
+      "replay_v_y_model_final": -4.249354700493904e-05,
+      "replay_v_y_actual_final": -1.544899713324682e-05,
+      "replay_v_y_error_final": -2.704454987169222e-05,
+      "replay_a_y_model_mean": -0.0008498709400987807,
+      "replay_a_y_actual_mean": -0.00030897994266493615,
+      "replay_a_y_error_mean": -0.0005408909974338444,
+      "decomposition": {
+        "nmpc_const_ff_pd": {
+          "v_y_final": 0.0002314308616701524,
+          "a_y_mean": 0.0046286172334030476
+        },
+        "actual_f_pd": {
+          "v_y_final": -4.249354700493904e-05,
+          "a_y_mean": -0.0008498709400987807
+        },
+        "actual_f_qacc": {
+          "v_y_final": -4.249354700493904e-05,
+          "a_y_mean": -0.0008498709400987807
+        },
+        "actual_mujoco": {
+          "v_y_final": -1.544899713324682e-05,
+          "a_y_mean": -0.00030897994266493615
+        }
+      }
+    }
+  }
+}

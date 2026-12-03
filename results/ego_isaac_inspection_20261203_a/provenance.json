@@ -1,0 +1,8 @@
+{
+  "frozen_entry_sha256": "dd480185e7c9669d7484ac31d856f65abac92cc0db8b9fdcde744dfaf1741832",
+  "controller_ast_identical": true,
+  "planner_commit": "92fe9f7227b2da819133eb8e0e8c7fc000f6ae20",
+  "schema": "ego_isaac_reference_v1",
+  "mission": "inspection",
+  "scripted_handoff": true
+}

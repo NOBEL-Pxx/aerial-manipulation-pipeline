@@ -1,0 +1,92 @@
+{
+  "stage": "P8_stage_acceptance",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "P8_0_revision": {
+    "complete": true,
+    "files": ["reports/P8_0_REVISION.md", "reports/P8_0_REVISION.json"],
+    "p7_overwritten": false
+  },
+  "P8_1_initial_continuity": {
+    "complete": true,
+    "protocols": ["original", "smooth"],
+    "runs": 16,
+    "c1_original_task_success_but_attitude_gt_10": true,
+    "c2_smooth_still_fails": true,
+    "smooth_is_new_protocol": true
+  },
+  "P8_2_ablation": {
+    "complete": true,
+    "configs": 5,
+    "physical_dts": [0.0025, 0.00125],
+    "control_dt": 0.0025,
+    "all_task_success_false": true,
+    "cap_release_changes_max_base_from_m": 18.966907588414774,
+    "cap_release_changes_max_base_to_m": 0.1872102697486993,
+    "cap_release_still_fails_by_attitude_deg": 38.09456208254302,
+    "confirmed_implementation_bug": false,
+    "unresolved_step_sensitivity_no_ff_M": [0.6059775346604687, 2.3294533975172502]
+  },
+  "P8_3_mass_phase": {
+    "complete": true,
+    "deterministic_runs": 120,
+    "perturbation_runs": 80,
+    "boundary_stable": true,
+    "boundary_is_physical_feasibility": false,
+    "c2_original_max_base_m": 18.96374924752614
+  },
+  "P8_4_joint_dynamics_screen": {
+    "complete": true,
+    "c1_screen_pass": true,
+    "c2_screen_pass": true,
+    "necessary_only": true,
+    "assumed_base_motion": "hover pose, zero base acceleration"
+  },
+  "P8_5_witness_search": {
+    "complete": true,
+    "problem1_original_reference": "NO_WITNESS_FOUND",
+    "problem2_time_reparameterised": "TASK_FEASIBLE_WITNESS",
+    "problem2_freq_hz": 0.5,
+    "problem2_phase_rad": 8.803234349665637,
+    "problem2_task_error": 0.005707977670551817,
+    "problem2_max_attitude_deg": 7.961072864131658,
+    "problem2_max_base_pos_m": 0.0478028174534247,
+    "problem2_safety_ok": true,
+    "problem2_is_original_reference_witness": false,
+    "problem2_also_uses_smooth_ramp": true
+  },
+  "P8_6_contact": {
+    "complete": true,
+    "legacy_counts_unchanged": {"SAFE_EFFECTIVE_OPERATION": 14,
+                                "SAFE_BUT_NO_EFFECTIVE_OPERATION": 12,
+                                "UNSAFE_CONTACT": 10},
+    "sustained_effective_contact": 0,
+    "total_cases": 36,
+    "longest_sustained_s": 0.0375
+  },
+  "P8_7_px4": {
+    "complete": false,
+    "gazebo_available": true,
+    "gazebo_version": "8.15.0",
+    "px4_source_ready": false,
+    "px4_head_present": false,
+    "native_hover_baseline": false,
+    "native_attitude_baseline": false,
+    "native_position_baseline": false
+  },
+  "decision": {
+    "original_reference": "SCENARIO_3_OPEN_NOT_PROVEN_INFEASIBLE",
+    "task_level_time_reparameterised": "SCENARIO_2_CONDITIONAL_TASK_FEASIBLE_WITNESS",
+    "combined": "SCENARIO_2_CONDITIONAL_TASK_LEVEL + SCENARIO_3_FOR_ORIGINAL_REFERENCE",
+    "new_algorithm_design_authorized": false,
+    "exploratory_development_allowed": true,
+    "performance_or_theory_claim_allowed": false,
+    "certified": false
+  },
+  "next_hypotheses": [
+    "joint attitude-margin and time-allocation optimization for the original 2.0 Hz reference",
+    "rate/phase-aware feedforward limiting instead of a fixed 0.5 N cap",
+    "low-speed approach-hold-retreat contact timing for sustained 5-30 N contact",
+    "PX4 native no-arm hover/attitude/position baseline before arm reaction integration"
+  ]
+}

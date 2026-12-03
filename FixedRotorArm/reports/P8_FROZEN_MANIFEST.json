@@ -1,0 +1,274 @@
+{
+  "schema": "P8_FROZEN_MANIFEST_V1",
+  "created_at": "2026-11-28T15:21:49.1782251+08:00",
+  "root": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\FixedRotorArm",
+  "file_count": 44,
+  "p8_files_modified_after_p9": false,
+  "note": "P8 original files retained; P9/P10 do not modify P8 simulator or controller.",
+  "files": [
+    {
+      "relative_path": "reports\\P8_0_REVISION.json",
+      "bytes": 1797,
+      "sha256": "593E41F8CF3719D3B6862862A0EDFA4F1B9ACC0B7E2C4CAB63DCEA7CCE825E40",
+      "last_write_time": "2026-11-26T23:48:54.8023902+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_0_REVISION.md",
+      "bytes": 4392,
+      "sha256": "91BA0EBE017DF303CD82AF91BF42F48159BCA18A7BE91C54A588CBC4FB007AFE",
+      "last_write_time": "2026-11-26T23:48:49.2382933+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_1_INITIAL_CONTINUITY.json",
+      "bytes": 1935840,
+      "sha256": "E39F0A7702C3D9E4F1D4F3B201686A4EF72F2BB52C8DEA84320DD91E9E960401",
+      "last_write_time": "2026-11-26T23:44:08.6724070+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_1_INITIAL.md",
+      "bytes": 5052,
+      "sha256": "54ED8D1CB0D7ADECD384A10BC67A83897226B82686FDEAE3A2D3529E53D99765",
+      "last_write_time": "2026-11-27T00:01:36.4599627+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_1_stdout.txt",
+      "bytes": 622,
+      "sha256": "88154C3524FFA96539AE5235C600AEC4C32D08DA47AA278CCF3FB866B3E7E0F9",
+      "last_write_time": "2026-11-26T23:44:08.6734272+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ABLATION.json",
+      "bytes": 10785,
+      "sha256": "6232ADE76E75CB0B4B15B96F80EE97874BB8653271D186029C1339E7339461B4",
+      "last_write_time": "2026-11-26T23:44:55.3076981+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_CAUSAL.md",
+      "bytes": 6300,
+      "sha256": "072F6640144EDF223C901EC5B7512DF19D265968234DE80ED322B376A2CE2AE6",
+      "last_write_time": "2026-11-26T23:56:37.8074874+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_limited_obs_off_dt0p0013.csv",
+      "bytes": 341379,
+      "sha256": "92333EF24B28374DB41C70D47928C29D87C1A4575C9DAB6C7EEBE74E860F90B1",
+      "last_write_time": "2026-11-26T23:44:51.3868530+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_limited_obs_off_dt0p0025.csv",
+      "bytes": 341780,
+      "sha256": "F425A2E3AA88CAF5CBA9F99DCDCDABCAAB6440DAC267C32EDE598B60B7647B9F",
+      "last_write_time": "2026-11-26T23:44:50.7251069+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_limited_obs_on_dt0p0013.csv",
+      "bytes": 394052,
+      "sha256": "E8B595F500942C976DEE69151279914F315BD4CDFB488403630641868A485A5B",
+      "last_write_time": "2026-11-26T23:44:50.1346658+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_limited_obs_on_dt0p0025.csv",
+      "bytes": 394074,
+      "sha256": "1A24B099873DD9CB922685FD729F8F5726BDB3ED3B4FCE68E860BF483A739BEB",
+      "last_write_time": "2026-11-26T23:44:49.4626998+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_unlimited_obs_off_dt0p0013.csv",
+      "bytes": 357215,
+      "sha256": "F7E38F49406BAC9316FA257815314A3D4CDF3D1F7972F01ABE3A160987827F59",
+      "last_write_time": "2026-11-26T23:44:54.1677467+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_unlimited_obs_off_dt0p0025.csv",
+      "bytes": 357328,
+      "sha256": "BB4AE2D0842FAE520239C0FCB0234E98AE091E15908F21CF44402D3B4D07AD01",
+      "last_write_time": "2026-11-26T23:44:53.5816213+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_unlimited_obs_on_dt0p0013.csv",
+      "bytes": 414421,
+      "sha256": "ABB09FA100324B7065987C667C4C0E5316CE56E3CFB5BCE01F003E4BB1E34937",
+      "last_write_time": "2026-11-26T23:44:52.9218743+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_ff_unlimited_obs_on_dt0p0025.csv",
+      "bytes": 414591,
+      "sha256": "CE3CECADF3DA97E0A3635603FFEC7A5E7AE56DF1F3D8CF9355BE8E8BE632FDF6",
+      "last_write_time": "2026-11-26T23:44:52.1183126+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_no_ff_dt0p0013.csv",
+      "bytes": 261616,
+      "sha256": "2B5E87F20426EB6230D7059B615E794A3A2ED274645D78D778434D5D13371AC6",
+      "last_write_time": "2026-11-26T23:44:55.3056525+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_2_no_ff_dt0p0025.csv",
+      "bytes": 258626,
+      "sha256": "1F819B4FD46D8A2EE95A55642793EBE27088D4C2BF4B37CE43CF8E4025B7DD7F",
+      "last_write_time": "2026-11-26T23:44:54.7506223+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_2_stdout.txt",
+      "bytes": 495,
+      "sha256": "781F2B0B867121E93C84F2047CE82B8DFE386607254C820FE38834D5A3EFF37F",
+      "last_write_time": "2026-11-26T23:44:55.3076981+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_3_MASS_PHASE.json",
+      "bytes": 90648,
+      "sha256": "7B7EF4DFF9DB00E103A8E40CED316E9B10BB7060DB0A484CA7CA4AEB8F0070E4",
+      "last_write_time": "2026-11-26T23:51:14.4084947+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_3_MASS_PHASE.md",
+      "bytes": 5080,
+      "sha256": "AB8C35554D1B8D57BE64E37683B9464A594C3D558E62F6AE49F0F6763624A541",
+      "last_write_time": "2026-11-26T23:57:15.9767682+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_3_stdout.txt",
+      "bytes": 3892,
+      "sha256": "749EE15459642FEFB578550C8F2D61A5651DCC51C82A58D9F7C317D16577E464",
+      "last_write_time": "2026-11-26T23:51:14.4084947+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_3B_PERTURBATION.json",
+      "bytes": 62444,
+      "sha256": "EE49E0B4542952226230C5FF0ADDAA8E12AA078C9F07C59B7F76A15B48B6F00F",
+      "last_write_time": "2026-11-26T23:52:52.8394320+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_3b_stdout.txt",
+      "bytes": 2706,
+      "sha256": "3A2E95845D1E8D8AFAC4EE10872E4D0E1CD8CE6479147F5425A20A043423A6AF",
+      "last_write_time": "2026-11-26T23:52:52.8404317+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_4_JOINT_DYNAMICS_SCREEN.json",
+      "bytes": 316563,
+      "sha256": "7EC859FF1694558604EA869332210F681DF92C07381980E4088CA0737BF80375",
+      "last_write_time": "2026-11-27T00:00:14.4213688+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_4_JOINT_DYNAMICS.md",
+      "bytes": 2395,
+      "sha256": "0E8534BB1CCB6BD6AB535ACD4AD19C4229DACEF4426D50353F5F2535BEBF6B0B",
+      "last_write_time": "2026-11-26T23:57:26.0041722+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_4_stdout.txt",
+      "bytes": 83,
+      "sha256": "2E43B8B62ED1EE6530F15CC7483ACD82E9D551B6552DF673A1CE917C0F0950A9",
+      "last_write_time": "2026-11-27T00:00:14.4223705+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_5_stdout.txt",
+      "bytes": 1657,
+      "sha256": "BE706F204E247775E76EA9D8C938A0A5FB171FBAD13D27D88EC5768CA48EB28C",
+      "last_write_time": "2026-11-26T23:59:29.4953792+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_5_WITNESS_SEARCH.json",
+      "bytes": 54363,
+      "sha256": "1F7381757B9F1717BBB4F14C22F9B749C428456061D93D2BF1EEFFF86F209391",
+      "last_write_time": "2026-11-26T23:59:29.4943845+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_5_WITNESS.md",
+      "bytes": 3845,
+      "sha256": "15CA0D95475727A74204142A82FD1CCCE2B988071A37927470A464AD6C9FB3AD",
+      "last_write_time": "2026-11-27T00:10:29.6067668+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_6_CONTACT_RECOUNT.json",
+      "bytes": 21590,
+      "sha256": "90C004C5EA4FFA9113BAE96F6FCA395C895D603C7D38D65CD48170532B042484",
+      "last_write_time": "2026-11-26T23:49:15.5492403+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_6_CONTACT.md",
+      "bytes": 2898,
+      "sha256": "CCA09B2702884E3A20DE1E09EC8DCE4CDC2BEB2726D46619B053FB6E60F29B83",
+      "last_write_time": "2026-11-26T23:57:42.0835335+08:00"
+    },
+    {
+      "relative_path": "reports\\p8_6_stdout.txt",
+      "bytes": 1976,
+      "sha256": "9A7D8C47D2765871849A320EA98A2DDB674D51B5E190EA8C83381F16592C4C61",
+      "last_write_time": "2026-11-26T23:49:15.5500625+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_7_PX4_STATUS.json",
+      "bytes": 1110,
+      "sha256": "B53A879E590D9E052B343774827DEC4FE2885E86665BFCF90D86D64D4B877CB4",
+      "last_write_time": "2026-11-27T00:10:08.3138033+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_7_PX4_STATUS.md",
+      "bytes": 1685,
+      "sha256": "9AE171D1A6DC7D6002C6F54BEE3CA2DABA1E271BF069303DD61A3A855FAD61D9",
+      "last_write_time": "2026-11-27T00:10:15.3917530+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_REPORT.md",
+      "bytes": 13220,
+      "sha256": "9FB7BAB6D4D0207CC9556D3E2C0604C52959FF59C11BF908D4CE4544E4D53857",
+      "last_write_time": "2026-11-27T00:10:36.2430363+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_STAGE_ACCEPTANCE.json",
+      "bytes": 3345,
+      "sha256": "41480626CB1C7C98B99DE08522AAC95F7F334003E160529A0AC3684AB3DA338B",
+      "last_write_time": "2026-11-27T00:10:33.0776677+08:00"
+    },
+    {
+      "relative_path": "reports\\P8_STAGE_ACCEPTANCE.md",
+      "bytes": 1794,
+      "sha256": "BF2531A13A07F7BBDA0B8A45EDD33C9A21FFFF7E3F16C300AB0A45E5077D29F9",
+      "last_write_time": "2026-11-27T00:01:48.4854357+08:00"
+    },
+    {
+      "relative_path": "src\\p8_1_initial_continuity.py",
+      "bytes": 3451,
+      "sha256": "EE2C58A303DE79E5608B1C6660DB4E550994C1565A7CC54A8C29D97ECB0E67B6",
+      "last_write_time": "2026-11-26T23:43:55.2796669+08:00"
+    },
+    {
+      "relative_path": "src\\p8_2_ablation.py",
+      "bytes": 5687,
+      "sha256": "0F595769B4625DC721413160897A57FC758E353D96599DCEAF06129695B612B3",
+      "last_write_time": "2026-11-26T23:44:44.6807083+08:00"
+    },
+    {
+      "relative_path": "src\\p8_3_mass_phase.py",
+      "bytes": 3604,
+      "sha256": "44E1905189E607FBD86D4E85B22C56DE60303410196EBEC8AA2E63DCE9E1AB31",
+      "last_write_time": "2026-11-26T23:49:59.5213170+08:00"
+    },
+    {
+      "relative_path": "src\\p8_3b_perturbation.py",
+      "bytes": 4100,
+      "sha256": "35671022BF415CF2993A691A17F31EF4B47983D17C18BCE75340E79F9D2AABF3",
+      "last_write_time": "2026-11-26T23:52:03.7202227+08:00"
+    },
+    {
+      "relative_path": "src\\p8_4_joint_dynamics.py",
+      "bytes": 4156,
+      "sha256": "5232836BE0FA860A0CDD92C5D0BB39A5CA1E37853D497009E235D54A1571E616",
+      "last_write_time": "2026-11-27T00:00:09.9261217+08:00"
+    },
+    {
+      "relative_path": "src\\p8_5_witness_search.py",
+      "bytes": 8666,
+      "sha256": "2059216661E1E682BE1DBD4C3E8078BDE1A99BE798D6F73C9E97B2CE0C3A12E8",
+      "last_write_time": "2026-11-26T23:55:34.7578636+08:00"
+    },
+    {
+      "relative_path": "src\\p8_6_contact_recount.py",
+      "bytes": 5086,
+      "sha256": "EE9BCA3EEF50AA5E6E2C3CE6659A34850889039B9124B51B6859D96697C7A316",
+      "last_write_time": "2026-11-26T23:48:30.4507983+08:00"
+    }
+  ]
+}

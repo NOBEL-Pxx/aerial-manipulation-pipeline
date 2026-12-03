@@ -1,0 +1,50 @@
+{
+  "stage": "P7.6_scientific_route_decision",
+  "criteria": {
+    "repeatable_failure_without_obvious_implementation_error": {
+      "value": true,
+      "basis": "P6 reproducibility + P7.4 independent replay; replay is exact only if replay_consistent=true."
+    },
+    "reasonable_feasibility_evidence_or_clear_verifiable_question": {
+      "value": true,
+      "basis": "C1 empirical witness; C2 no witness; C3/C4/C5 necessary-limit violations. This is not a full oracle."
+    },
+    "mature_control_planning_baseline_still_has_measurable_gap": {
+      "value": false,
+      "basis": "PX4/Gazebo native baseline is not established; no mature controller/planner comparison under identical conditions."
+    },
+    "specific_information_planning_or_control_limit_identified": {
+      "value": true,
+      "basis": "P7.1 saturations/initial reference mismatch, P7.2 event chain, P7.3 feedforward path, P7.5 contact separation."
+    }
+  },
+  "all_four_met": false,
+  "new_algorithm_design_authorized": false,
+  "exploratory_development_allowed": true,
+  "performance_or_theory_claim_allowed": false,
+  "decision": "Do not design or claim a new algorithm yet. The evidence supports an exploratory mechanism study only; the mature-baseline criterion is missing and feasibility is only partially separated.",
+  "revised_scientific_question": "Which boundary reference trajectories violate actuator/joint necessary limits, which failures are numerical or implementation artifacts, and which remaining failures are attributable to the coupled flight-arm control under a mature PX4-native baseline?",
+  "next_stage_acceptance_criteria": [
+    "PX4/Gazebo native SITL builds and runs; a native hover + no-wall + wall-contact baseline is recorded with the same task definitions.",
+    "Every P7.1 boundary condition has a necessary-condition audit and an explicit state; no REFERENCE_CONSTRAINT_VIOLATION is confused with general infeasibility.",
+    "P7.2 time-step halving is repeated for every failure case used in the scientific claim; the first-event chain and replay error are reported.",
+    "P7.3 ablation keeps flight gains fixed and reports the 0.5 N/0.5 Nm clamp activity; no gain retuning is credited to B/C.",
+    "P7.4 has either a feasible witness for a non-C1 boundary condition or a strictly derived PROVEN_INFEASIBLE_UNDER_ASSUMPTIONS; otherwise no new algorithm.",
+    "P7.5 keeps the 30 N safety threshold separate from the >=5 N and >=0.20 s effective-operation criterion; a low-force contact is not called a completed operation.",
+    "A new algorithm is authorized only after a mature PX4-native baseline succeeds under the same condition where the frozen baseline has a measurable, repeatable gap."
+  ],
+  "contact_and_safety": {
+    "safety_threshold_N": 30.0,
+    "effective_operation_threshold_N": 5.0,
+    "effective_operation_duration_s": 0.2,
+    "counts": {
+      "SAFE_BUT_NO_EFFECTIVE_OPERATION": 12,
+      "SAFE_EFFECTIVE_OPERATION": 14,
+      "UNSAFE_CONTACT": 10
+    }
+  },
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "new_controller_added": false,
+  "innovation_claimed": false
+}

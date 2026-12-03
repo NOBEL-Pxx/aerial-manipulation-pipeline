@@ -1,0 +1,41 @@
+{
+  "classification": "PARTIAL_PAPER_PARAMETER_RECONSTRUCTION",
+  "official_repo_commit": "0794c77f0799fb21c70391e8d89a868598b4495b",
+  "pac_standalone_sha256": "d2becf4cbc8ced7913b89fc4d65fdd6cbf3e83c4e051e71dffed1ee7b0e4faa3",
+  "paper": "Alharbat et al., Predictive Admittance Control for Aerial Physical Interaction, IEEE RA-L 2025",
+  "experiment": "free-flight 4 N pulse along -x_W, 5 s to 20 s, 30 s total",
+  "hover_reference": "end-effector [0.695, 0, 1.0] m, chosen as the model's initial EE position; only the displacement response is compared",
+  "parameter_status": {
+    "mass": "EXPLICIT_IN_PAPER: 2.8 kg",
+    "inertia": "EXPLICIT_IN_PAPER: [0.115, 0.114, 0.194]",
+    "thrust_coefficient": "EXPLICIT_IN_PAPER: 11.75e-4 N/Hz^2",
+    "torque_drag_coefficient": "EXPLICIT_IN_PAPER: 2.388e-5 Nm/Hz^2",
+    "rotor_tilt": "EXPLICIT_IN_PAPER: +/-20 deg",
+    "rotor_to_rotor_distance": "EXPLICIT_IN_PAPER: 0.7 m; arm_length=0.35 derived",
+    "control_rate": "EXPLICIT_IN_PAPER: 250 Hz; dt_control=0.004 s",
+    "nmpc_horizon": "EXPLICIT_IN_PAPER: N=15, dt=0.1 s, tf=1.5 s",
+    "weights": "EXPLICIT_IN_TABLE_II: Qp=50, Qdp=50, Qddp=0, Qq=5e5, Qomega=1, Qdomega=0, no input penalty",
+    "input_penalty": "PAPER: no explicit input penalty; NUMERICAL_REGULARIZATION: control_weight=1e-6 to keep the acados QP Hessian nonsingular",
+    "impedance": "EXPLICIT_IN_PAPER: M=2.8I, D=11.2I, K=11.2I",
+    "force_deadband": "EXPLICIT_IN_PAPER: 0.2 N; implemented after the author Butterworth filter",
+    "actuator_thrust_limits": "UNSPECIFIED in paper; author repo w_min=16, w_max=110 used",
+    "thrust_rate_limits": "DERIVED_FROM_FIGURE_6: visible +/-20 N/s dashed bounds; code uses -20/+20",
+    "end_effector_offset": "UNSPECIFIED in paper; author repo [0.6019, -0.3475, 0] used",
+    "com_offset": "UNSPECIFIED in paper; zero used",
+    "solver": "author repo acados SQP_RTI + HPIPM, not paper MATMPC/qpOASES"
+  },
+  "harness_changes": [
+    "impedance_update_every=25 instead of hard-coded 10 (control-rate parameterisation fix)",
+    "external 4 N pulse applied at EE and injected as measured force",
+    "0.2 N component-wise deadband applied after author Butterworth filter"
+  ],
+  "run_started": "20261128_174835",
+  "run_dir": "/mnt/c/Users/Administrator/Documents/ChatGPT/青苗计划/FixedRotorArm/R2/pac_paper_params/runs/free_flight_20261128_174835",
+  "elapsed_s": 72.81051731109619,
+  "control_calls": 7500,
+  "solver_status_counts": {
+    "0": 155,
+    "4": 7345
+  },
+  "samples": 30000
+}

@@ -1,0 +1,74 @@
+{
+  "no_contact_free_flight": {
+    "mean": 0.004021965081088314,
+    "std": 0.05003486879329858,
+    "min": -0.10285883195062306,
+    "max": 0.07327347125554748
+  },
+  "static_1n": {
+    "mean": 0.9344909107129414,
+    "std": 0.06319580601069504,
+    "min": 0.834991476249831,
+    "max": 1.0253141427746637
+  },
+  "pulse_1n_0p1s": {
+    "peak": {
+      "mean": 0.3472191573408537,
+      "std": 0.11623241402361954,
+      "min": 0.12188868605065793,
+      "max": 0.5048680586865962
+    },
+    "decay_0p3_0p5": {
+      "mean": 0.2623413613513678,
+      "std": 0.1475922171054564,
+      "min": 0.09018298721392744,
+      "max": 0.5048680586865962
+    },
+    "tail_0p8_1p1": {
+      "mean": 0.006840956881769279,
+      "std": 0.02029197242496307,
+      "min": -0.012646015326736018,
+      "max": 0.051475245348121555
+    }
+  },
+  "arm_joint_motion_no_contact": {
+    "mean": 0.01737714092102042,
+    "std": 0.1516359110674728,
+    "min": -0.09005742825622688,
+    "max": 0.7044282571605496
+  },
+  "pitch_rotor_step_no_contact": {
+    "mean": -0.009536361195913728,
+    "std": 0.7246544649423492,
+    "min": -1.260786030708188,
+    "max": 1.3898798137141488
+  },
+  "legacy_stage3_estimator_on_static_1n": {
+    "mean": -0.9344909107129414,
+    "std": 0.06319580601069504,
+    "min": -1.0253141427746637,
+    "max": -0.834991476249831
+  },
+  "sign_convention": {
+    "wall_at_x_m": 0.3,
+    "free_space": "x < 0.30",
+    "paper_outward_normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "implemented_contact_force_normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "note": "Wall reaction on robot is +x; Stage 3 used the outward normal (-x) in dot products, producing negative fn_hat and zero after max(0,.)."
+  },
+  "pass_criteria": {
+    "static_1n_mean_abs_error_lt_0.15_n": true,
+    "no_contact_mean_abs_lt_0.05_n": true,
+    "sign_positive_on_static_1n": true,
+    "arm_motion_mean_abs_lt_0.15_n": true
+  },
+  "all_pass": true
+}

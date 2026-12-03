@@ -1,0 +1,61 @@
+{
+  "captured_at": "2026-11-28",
+  "captured_by": "R2 PAC stage-1 audit",
+  "project_root_windows": "C:\\Users\\Administrator\\Documents\\ChatGPT\\青苗计划\\FixedRotorArm",
+  "execution_environment": {
+    "host_os": "Windows 10/11 (CHINAMI-5SLNBJH)",
+    "shell": "PowerShell 7.6.4",
+    "virtualization": "WSL2",
+    "wsl_distro": "am-repro-2004",
+    "distro": "Ubuntu 20.04.5 LTS (Focal Fossa)",
+    "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "cpu_logical_cores": 32,
+    "memory_gib": 31,
+    "python_manager": "micromamba 2.10.0",
+    "python_prefix": "/root/r2/env",
+    "python_executable": "/root/r2/env/bin/python",
+    "pixi_used": false,
+    "pixi_reason": "pixi.toml declares only linux-64/osx-64/osx-arm64; pixi is not installed on the Windows host, so the official pixi setup path is not directly available."
+  },
+  "python": {
+    "version": "3.12.16",
+    "implementation": "CPython",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "casadi": "3.7.2",
+      "mujoco": "3.3.7",
+      "acados_template": "0.5.1",
+      "matplotlib": "3.11.2",
+      "scienceplots": "2.2.2",
+      "imageio": "2.38.2",
+      "pyopengl": "3.1.10"
+    }
+  },
+  "build_toolchain": {
+    "gcc": "9.4.0-1ubuntu1~20.04.2",
+    "cmake": "3.16.3",
+    "official_pixi_requirement": "cmake >= 3.20",
+    "deviation": "cmake 3.16.3 is below the version declared in pixi.toml; the acados C library nevertheless compiled and linked successfully. This is recorded as a residual environment risk, not a method change."
+  },
+  "acados": {
+    "commit": "0aff8c2dc26f00136e006408a30b224fb53a0617",
+    "commit_subject": "Riccati-ZORO notes (#1699)",
+    "license": "2-Clause BSD",
+    "install_prefix": "R2/pac_official/source/3rd_party/acados",
+    "build_options": "ACADOS_WITH_QPOASES=OFF, ACADOS_WITH_OSQP=OFF",
+    "solver_stack": "SQP_RTI + PARTIAL_CONDENSING_HPIPM, GAUSS_NEWTON",
+    "submodules": {
+      "blasfeo": "75078e2b6153d1c8bc5329e83a82d4d4d3eefd76",
+      "hpipm": "57c5dba41909787ea5460aebf7fa03f384f871be"
+    },
+    "tera_renderer": "v0.0.34 binary downloaded through gh-proxy.com",
+    "tera_renderer_note": "t_renderer --version panics, but acados template rendering and code generation completed successfully."
+  },
+  "display": {
+    "headless_backend": "MUJOCO_GL=egl",
+    "x_display_tested": ":99 with Xvfb + Mesa",
+    "viewer": "mujoco.viewer.launch_passive replaced by a no-op object only in the run wrappers"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "stage": "P14.4",
+  "certified": false,
+  "px4_native_baseline": false,
+  "status": "NOT_RUN_BUDGET_STOP",
+  "budget": {
+    "simulation_evaluations": 0,
+    "wall_time_s": 0.0,
+    "new_controllers": 0,
+    "reason": "P14.2 already gives a sound necessary condition that cannot exclude the task; the stop rule forbids another small-scale scan under the same assumptions."
+  },
+  "baselines_checked": [
+    {
+      "name": "OCS2 mobile-manipulator MPC",
+      "url": "https://leggedrobotics.github.io/ocs2/robotic_examples.html",
+      "public": true,
+      "model_match": "6-DOF arm + 2-D/3-D base; the published example is kinematic (joint velocities), not a free-flyer with first-order rotor thrust and unilateral wall contact.",
+      "reproducible_here": false,
+      "reason": "ROS/catkin/Ubuntu-oriented C++ stack; the frozen model uses MuJoCo contact, rotor lag, and a 4.2 s hard task.  No drop-in model file or contact-mode schedule is supplied for this task."
+    },
+    {
+      "name": "Crocoddyl multi-contact optimal control",
+      "url": "https://gepettoweb.laas.fr/doc/loco-3d/crocoddyl/master/doxygen-html/",
+      "public": true,
+      "model_match": "floating-base multi-contact DDP/FDDP; strong for contact-sequence optimization, but the contact sequence and friction-cone handling would have to be authored for this wall task.",
+      "reproducible_here": false,
+      "reason": "Crocoddyl requires Pinocchio/URDF and a defined contact schedule; the frozen MuJoCo model is not directly a Crocoddyl action model, and no public example matches a rotor-lag free-flyer plus a single wall."
+    },
+    {
+      "name": "MuJoCo whole-body iLQR MPC",
+      "url": "https://arxiv.org/pdf/2503.04613v2.pdf",
+      "public": true,
+      "model_match": "MuJoCo dynamics + finite-difference derivatives + iLQR; closest engine match, but the published baseline is for legged robots and uses a short horizon, not a 4.2 s hard-constraint contact/retreat task.",
+      "reproducible_here": false,
+      "reason": "Would require a new task-specific cost/constraint implementation and a full contact-aware rollout; that is a new controller, not a reproduction of a published baseline."
+    }
+  ],
+  "D_hybrid": {
+    "is_strong_baseline": false,
+    "reason": "P13.4/P13.6 already classified D_hybrid as an in-house hybrid, not a mature contact-aware NMPC; it must not be relabeled."
+  },
+  "result": {
+    "witness_found": false,
+    "NO_WITNESS_FOUND": true,
+    "scope": "No mature baseline was executed; the P13 finite candidate replay remains the only no-witness evidence.",
+    "not_a_claim": "This does not prove that no mature baseline could find a witness; it records that none was reproduced under the P14 budget."
+  },
+  "conclusion": "NO_BASELINE_REPRODUCED; C_BOUND_INCONCLUSIVE is unchanged."
+}

@@ -1,0 +1,12 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm, box/.style={draw,rounded corners,font=\scriptsize,inner sep=2pt}]
+\node[box] (m) {map labels};
+\node[box,right=of m] (v) {verdict};
+\node[box,right=of v] (a) {action};
+\node[box,right=of a] (y) {outcome};
+\draw[-{Latex}] (m)--(v); \draw[-{Latex}] (v)--(a); \draw[-{Latex}] (a)--(y);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,157 @@
+{
+  "stage": "P9.0",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "p8_files_modified": false,
+  "witness_states": {
+    "ORIGINAL_2HZ_REFERENCE_WITNESS": {
+      "exists": false,
+      "basis": "P8.5 problem1 NO_WITNESS_FOUND; P9.4 re-search pending",
+      "task": "2.0 Hz, 3.0 s, 6 cycles, phase 4.19, unchanged reference"
+    },
+    "TIME_RELAXED_TASK_WITNESS": {
+      "exists": false,
+      "reason": "P8.5 0.5 Hz candidate ran only 3.0 s = 1.5 cycles, not the 6 cycles of the original task; cycle count/path coverage changed",
+      "if_cycle_preserved": "requires 12.0 s at 0.5 Hz and still meeting same tolerances"
+    },
+    "SAME_TASK_DEADLINE_WITNESS": {
+      "exists": false,
+      "reason": "no 2.0 Hz, 3.0 s, 6-cycle candidate passes task error and 15 deg hard attitude"
+    }
+  },
+  "p8_5_semantics_audit": {
+    "candidate": {
+      "freq_scale": 0.25,
+      "phase_shift": 4.613234349665636,
+      "freq_hz": 0.5
+    },
+    "candidate_duration_s": 3.0,
+    "candidate_freq_hz": 0.5,
+    "candidate_cycles": 1.5,
+    "original_freq_hz": 2.0,
+    "original_cycles": 6.0,
+    "cycle_count_changed": true,
+    "phase_shift_rad": 4.613234349665636,
+    "classification": "TASK_ALTERED_DEMO_NOT_A_WITNESS_FOR_TASK_R",
+    "note": "It cannot be used as TIME_RELAXED_TASK_WITNESS until it preserves the task path/cycle count and only extends the deadline."
+  },
+  "threshold_audit": {
+    "flight_stable_advisory_deg": 10.0,
+    "task_hard_attitude_deg": 15.0,
+    "c1_original": {
+      "task_success": true,
+      "max_attitude_deg": 10.812,
+      "flight_stable": false,
+      "interpretation": "task-level success is not a complete 10 deg safety witness"
+    },
+    "c2_hard_attitude_margin_deg": -164.95804851326875,
+    "joint_qvel_hard_rad_s": 8.0,
+    "c2_actual_max_joint_velocity_rad_s": 12.430145869972831,
+    "c2_qvel_hard_margin_rad_s": -4.430145869972831,
+    "c2_first_qvel_exceed_s": 1.1425,
+    "rotor_dynamic_audit": {
+      "first_order_tau_s": 0.035,
+      "full_first_motor_sat_s": 1.6125,
+      "full_cmd_actual_lag_max_N": 9.617749505947609,
+      "full_alloc_residual_from_p8": 1391.754738949319,
+      "p9_alloc_qp_residual": 68.57788068383184,
+      "p9_alloc_qp_first_nonzero_s": 0.02
+    },
+    "hard_safety_audit": {
+      "base_y_max_m": 0.3,
+      "wall_clearance_min_m": 0.005,
+      "contact_force_max_N": 30.0,
+      "p8_6_legacy_counts": {
+        "SAFE_EFFECTIVE_OPERATION": 14,
+        "SAFE_BUT_NO_EFFECTIVE_OPERATION": 12,
+        "UNSAFE_CONTACT": 10
+      },
+      "p8_6_sustained_effective": 0
+    }
+  },
+  "c2_checker": {
+    "valid": true,
+    "checked_rows": 300,
+    "stride": 4,
+    "worst": {
+      "motor_actual_max_N": {
+        "value": 19.999999999999975,
+        "t_s": 2.7600000000000002
+      },
+      "motor_actual_min_N": {
+        "value": 0.008632590850367213,
+        "t_s": 1.1500000000000001
+      },
+      "motor_command_max_N": {
+        "value": 20.0,
+        "t_s": 1.62
+      },
+      "motor_command_lag_N": {
+        "value": 9.617749505947609,
+        "t_s": 1.83
+      },
+      "joint_torque_abs_max_Nm": {
+        "value": 5.0,
+        "t_s": 0.0
+      },
+      "joint_velocity_abs_max_rad_s": {
+        "value": 12.34726460036395,
+        "t_s": 2.77
+      },
+      "base_attitude_deg": {
+        "value": 176.56722182343168,
+        "t_s": 2.54
+      },
+      "base_pos_error_m": {
+        "value": 18.814254644576675,
+        "t_s": 2.99
+      },
+      "base_y_abs_m": {
+        "value": 14.494374539525223,
+        "t_s": 2.99
+      },
+      "wall_clearance_min_m": {
+        "value": 0.05233251705980759,
+        "t_s": 1.47
+      },
+      "contact_normal_max_N": {
+        "value": 0.0,
+        "t_s": 0.0
+      },
+      "alloc_qp_residual": {
+        "value": 68.57788068383184,
+        "t_s": 2.99
+      }
+    },
+    "margins": {
+      "motor_min_margin_N": 2.4868995751603507e-14,
+      "joint_torque_margin_Nm": 0.0,
+      "joint_velocity_hard_margin_rad_s": -4.34726460036395,
+      "attitude_hard_margin_deg": -161.56722182343168,
+      "base_y_margin_m": -14.194374539525223,
+      "wall_clearance_margin_m": 0.047332517059807594,
+      "contact_force_margin_N": 30.0,
+      "alloc_qp_margin": -68.57688068383183
+    },
+    "violation_step_counts": {
+      "motor_bounds": 0,
+      "joint_torque": 0,
+      "joint_velocity_hard": 28,
+      "attitude_hard": 197,
+      "base_y": 111,
+      "wall_clearance": 0,
+      "base_contact": 0,
+      "l1_contact": 0,
+      "contact_force": 0,
+      "allocation": 217
+    },
+    "first_violations_s": {
+      "first_alloc_nonzero": 0.02,
+      "first_attitude_hard": 0.37,
+      "first_joint_velocity_hard": 2.42
+    },
+    "max_alloc_qp_residual": 68.57788068383184,
+    "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+  },
+  "interpretation": "P9.0 does not upgrade P8.5. The 0.5 Hz candidate is a task-altered demo; the original 2 Hz task has no witness and no infeasibility proof."
+}

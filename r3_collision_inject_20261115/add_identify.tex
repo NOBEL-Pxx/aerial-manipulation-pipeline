@@ -1,0 +1,80 @@
+\subsection{What the interventions identify}
+\label{sec:identify}
+
+The interventions are read against the graph of Fig.~\ref{fig:dag}, which is an assumption written down rather than a model fitted to data. Sensing writes labels into the map $M$; $M$ and the gate's own configuration $G$---scope, re-certification, fallback---determine the verdict $V$; $V$ fixes the action $A$; $A$ fixes the outcome $Y$. Scene, route and seed are held constant across cells, so they act on $M$ and on $A$ without confounding the contrasts. One edge was found rather than assumed: $A\to M$, dashed. Drawn at one instant that edge closes a loop, so the graph is read unrolled in time: at step $t$ the solid path is $M_t\to V_t\to A_t\to Y_t$, and $A_t$ writes the labels that $V_{t+1}$ reads---the dashed edge, drawn once for legibility. A hold re-observes and rewrites those labels, which is why the same rule refuses at sample 3834 and passes at 3858 with no change to the world (Sec.~\ref{sec:validity}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.05cm,every node/.style={font=\scriptsize},bx/.style={draw,rounded corners=1.2pt,inner sep=1.6pt,fill=black!4}]
+\node (s) at (0,0.95) {sensing};
+\node[bx] (m) at (0,0) {map $M_t$};
+\node[bx] (g) at (1.9,0.95) {gate $G$};
+\node[bx] (v) at (1.9,0) {verdict $V_t$};
+\node[bx] (a) at (3.8,0) {action $A_t$};
+\node[bx] (y) at (5.7,0) {outcome $Y_t$};
+\node (c) at (2.85,-1.05) {scene, route, seed (fixed)};
+\draw[-{Latex[length=1.4mm]}] (s)--(m);
+\draw[-{Latex[length=1.4mm]}] (g)--(v);
+\draw[-{Latex[length=1.4mm]}] (m)--(v);
+\draw[-{Latex[length=1.4mm]}] (v)--(a);
+\draw[-{Latex[length=1.4mm]}] (a)--(y);
+\draw[-{Latex[length=1.4mm]},dashed] (a) to[out=100,in=80,looseness=1.5] (m.north east);
+\draw[-{Latex[length=1.4mm]},dotted] (c) to[out=160,in=280] (m.south);
+\draw[-{Latex[length=1.4mm]},dotted] (c) to[out=20,in=290] (a.south);
+\end{tikzpicture}
+\caption{The assumed structure, not a fitted model, unrolled one step. Solid: the mechanism read in Sec.~\ref{sec:silence}. Dashed: $A_t$ rewriting the map the next step reads ($M_{t+1}$, drawn at $M_t$'s position), the feedback a hold creates, discovered rather than assumed; on a single slice it would close a cycle, so time is made explicit. Dotted: held fixed, so not a confounder in these contrasts.}
+\label{fig:dag}
+\end{figure}
+
+Five treatment variables are flown: $X_1$ gate on or off; $X_2$ fallback (stop or disable); $X_3$ obstacle timing (present before certification, or armed 11.99\,m from the face); $X_4$ scope (3\,m tube or whole leg); $X_5$ re-certification (per $0.4$\,s tick or per leg). The outcome is a vector $Y=(Y_c,Y_d,Y_k)$: contact indicator ($1$ if the cell registers any contact, $0$ otherwise), minimum centre clearance, and mission completion ($1$ completed, $0$ halted). For a binary contrast the estimand is
+\begin{equation*}
+\mathrm{ACE}(x,x')=\mathbb{E}[Y_c\,|\,do(X=x)]-\mathbb{E}[Y_c\,|\,do(X=x')],
+\end{equation*}
+and every entry of Table~\ref{tab:effects} is the finite-sample counterpart of it, written $\Delta Y=Y(\text{second level})-Y(\text{first level})$ with $x$ the second level, so the tabulated sign and the estimand agree by construction: a positive $\Delta Y_k$ is the second level completing where the first does not. Identification here is by construction, not by adjustment: each cell is a separate launch with one flag changed, so assignment cannot depend on the potential outcomes; consistency and positivity hold because both levels of every factor were flown; the cells are independent processes, so there is no interference; and the simulator is deterministic, so each estimate is exact for the instances flown---an exactness that also removes any statistical test, and confines every $\Delta$ here to that instance.
+
+Table~\ref{tab:effects} reads the eight cells of Table~\ref{tab:grid} and four cells of the timing variant as contrasts. The fallback moves both outcomes completely and in the same direction: stop contacts nowhere and completes nothing, disable contacts in all four cells and completes all four, so $\Delta Y_c=+1$ and $\Delta Y_k=+1$---the two signs a table can most easily lose. Scope and re-certification return zero on both, and every interaction of the $2^3$ is zero---but two of those zeros are masking, not exoneration: with the stopping fallback the mission ends before either factor can act, and with the deployed fallback both of its levels contact, so neither factor has two levels at which the outcome could differ. The timing pair does: at 3\,m scope with the deployed fallback, early arming contacts under both re-certification rules, while late arming contacts per tick and clears by 3.42\,m when the certificate is held to the leg's end. That gives a main effect of $-0.500$ for each factor and an interaction of $-1.000$: arming late buys safety only through a checker that was still looking, which is the mechanism of Sec.~\ref{sec:validity}. Four cells and one seed: the sign reproduces, the magnitude is not a population quantity. Table~\ref{tab:interventions} is the ledger: what each of the five interventions changed, what was observed, and how far the observation reaches.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.66}
+\caption{Contrasts over the flown cells. $\Delta Y=Y(\text{second level})-Y(\text{first level})$, the levels being those listed; $Y_c=1$ for contact, $Y_k=1$ for completion, so $+1$ on $Y_k$ means the second level finishes where the first does not. Each entry is an intervention difference on one fixed instance at one seed, not a population average. Masked $=0$ means the design cannot vary the outcome with that factor, not that the factor is innocent.}
+\label{tab:effects}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Contrast & Levels & $\Delta Y_c$ & $\Delta Y_k$ & Note \\
+\midrule
+$X_2$ fallback & stop / disable & $+1.000$ & $+1.000$ & 8 cells, complete \\
+$X_4$ scope & 3\,m / leg & $0.000$ & $0.000$ & masked \\
+$X_5$ re-cert & tick / leg & $0.000$ & $0.000$ & masked \\
+$X_4\!\times\!X_5$ & --- & $0.000$ & $0.000$ & cells saturated \\
+$X_3$ timing & early / late & $-0.500$ & $0.000$ & 4 cells, 3\,m, disable \\
+$X_5$ re-cert (late) & tick / leg & $-0.500$ & $0.000$ & same 4 cells \\
+$X_3\!\times\!X_5$ & --- & $-1.000$ & $0.000$ & interaction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What this does not identify: no path-specific effect through $V$ is estimated---there is no instrument and no mediator intervention---the 233-cell restoration is an exclusion, since the verdict does not change, and not a positive cause, and the graph is not tested against alternative structures. Nor does the oracle restore identify a system-level safety effect: its replay is open loop, so a verdict it changes cannot change the flight, and the re-executed stop still halts at 0.225\,m/s and still contacts (Table~\ref{tab:windows}). It identifies a cause of the \emph{decision}; the arrow from decision to outcome is exactly what this experiment cannot exercise. The paper accordingly says \emph{association} and \emph{necessary-cause exclusion} wherever the evidence is an exclusion, and reserves \emph{cause} for the fallback contrast and the timing interaction, which are interventions with a measured outcome.
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{0.72}
+\caption{Every intervention flown, what it changed, what was observed, and what the observation is allowed to support.}
+\label{tab:interventions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.4cm}p{2.3cm}p{6.0cm}p{5.6cm}@{}}
+\toprule
+Intervention & changed & observed & licenses \\
+\midrule
+233 false-free cells restored to unknown & map only & verdict still \textsc{clear}; run unchanged & exclusion: the false label is not this release's cause \\
+scope endpoints 0.40 / 1.00 & gate threshold & both endpoints contact & endpoint statement; no interpolation \\
+fallback stop / disable & gate action & 4 halts at 24.915\,m; 4 passes at 0.250\,m, 200 contacts each & the one factor that moves the outcome \\
+arming early / late & scene & tick gate removes itself 22\,m out; leg gate detours, clears by 3.42\,m & a gate cannot veto what it never observed \\
+oracle: 233 false-free cells withdrawn across the log & map and verdict & all 64 \textsc{clear} $\to$ \textsc{undecidable} on replay; 0 contact frames in the task window, 272 in the full one & a cause of the decision, not a repair and not collision avoidance \\
+wait 2.7 / 3.0 / 3.3\,s, barrier present & hold duration & 0/0/2 task contact frames, 83/272/287 full-run; halt 0.383\,m nearer the box & a hold buys evidence, not distance \\
+\bottomrule
+\end{tabular}
+\end{table*}

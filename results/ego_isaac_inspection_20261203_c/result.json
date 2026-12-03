@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "fault": null,
+  "contact_frames": 0,
+  "steps": 7548,
+  "native_impulse_contact_frames": 0,
+  "tracking_rms_m": 0.02060016327070206,
+  "tracking_max_m": 0.23807507862059715,
+  "final_error_m": 0.029946062713861465,
+  "plans": 162,
+  "cloud_frames": 629,
+  "photo_saved": true,
+  "handoffs": 1,
+  "scripted_handoff": true,
+  "physical_keyboard_acceptance": false,
+  "controller_ast_identical": true,
+  "stage": "inspection"
+}

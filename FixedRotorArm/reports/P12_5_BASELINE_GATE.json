@@ -1,0 +1,52 @@
+{
+  "stage": "P12.5",
+  "certified": false,
+  "px4_native_baseline": false,
+  "gate": "only if a reasonable full-multibody dynamic space is established",
+  "triggered": false,
+  "trigger_status": "NOT_TRIGGERED_NO_FULL_DYNAMIC_WITNESS",
+  "static_status_by_force": {
+    "5.0": "STATIC_EQUILIBRIUM_FOUND",
+    "8.0": "ANALYTICAL_CONSTRAINT_VIOLATION",
+    "10.0": "ANALYTICAL_CONSTRAINT_VIOLATION",
+    "12.0": "ANALYTICAL_CONSTRAINT_VIOLATION"
+  },
+  "dynamic_status": "NO_DYNAMIC_WITNESS_FOUND",
+  "point_mass_only_witness": {
+    "force_N": 8.0,
+    "witness": {
+      "fn_N": 8.0,
+      "status": "DYNAMIC_WITNESS_FOUND_SIMPLIFIED_POINT_MASS",
+      "scope": "point-mass vertical channel only; no arm, no attitude moment, no retreat",
+      "e0_m": 0.05,
+      "v0_m_s": -0.4432471126093973,
+      "eT_m": 0.05000000000000002,
+      "vT_m_s": 0.4432471126093973,
+      "min_e_m": 0.005675288739060279,
+      "max_e_m": 0.05000000000000002,
+      "within_0p05_m": true,
+      "note": "This is not a full Task G-v2 witness; it only checks the vertical double integrator."
+    }
+  },
+  "candidate_baselines": [
+    {
+      "name": "contact-aware NMPC + whole-body INDI",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "name": "whole-body QP with explicit underactuation and actuator constraints",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "name": "existing hybrid position-force baseline D_hybrid",
+      "status": "NOT_AN_ADVANCED_BASELINE"
+    }
+  ],
+  "reason": "P12.1 gives a static 5 N equilibrium and analytic static incompatibility at 8/10/12 N under 15 deg. P12.4 finds only an 8 N point-mass vertical-channel construction; it has no arm/attitude moment, contact geometry, retreat or 4.2 s evidence. P12.2/P12.3 show the existing C/D trajectories still breach 15 deg. Therefore there is no full Task G-v2 dynamic witness to justify implementing a new strong controller and comparing it as if it solved a demonstrated task.",
+  "D_contact_aware_MPC": "NOT_REPRODUCED",
+  "D_hybrid_disclaimer": "D_hybrid is a force-distribution variant of the shared admittance/position core; it is not a contact-aware MPC, INDI or whole-body QP.",
+  "next_only_if": [
+    "a full MuJoCo 4.2 s witness satisfies 15 deg, 8-12 N, 0.05 m base, retreat and no-contact constraints",
+    "or an explicit independent task version supplies the otherwise unspecified velocity bounds"
+  ]
+}

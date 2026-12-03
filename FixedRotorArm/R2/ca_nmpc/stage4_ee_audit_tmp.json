@@ -1,0 +1,141 @@
+{
+  "fail_summary": {
+    "case": "G1-C",
+    "duration_s": 4.0,
+    "pass": false,
+    "max_pos_err_m": 0.11334051886299992,
+    "final_pos_err_m": 0.08972594930209418,
+    "tail_pos_rmse_m": 0.10110423859333496,
+    "max_att_deg": 40.29069457120642,
+    "final_joint_err_rad": 0.00041069699442930485,
+    "max_rotor_force_n": 3.5389535114941943,
+    "motor_saturation_samples": 1213,
+    "nmpc_fail_samples": 0,
+    "allocation_residual_max": 2.3455136366199554,
+    "base_drift_max_m": 0.128220195075159,
+    "diverged": false,
+    "all_finite": true,
+    "wall_time_s": 364.1863942279997,
+    "thresholds": {
+      "max_pos_err_m": 0.12,
+      "final_pos_err_m": 0.08,
+      "max_att_deg": 12.0,
+      "final_joint_err_rad": 0.12,
+      "alloc_res_max": 1.0,
+      "no_nan_inf": true,
+      "no_hard_saturation_violation": true
+    },
+    "final_state": {
+      "p": [
+        0.058729559258083666,
+        0.05630711614457361,
+        0.942699230679007
+      ],
+      "v": [
+        0.01672986031604174,
+        -0.3247461693848575,
+        0.08748882932565606
+      ],
+      "q": [
+        0.9541687912085632,
+        0.01335531158992445,
+        -0.25199361374087637,
+        0.16088123622641617
+      ],
+      "omega": [
+        -0.817212982052071,
+        -3.6984335225387257,
+        -1.248332691416658
+      ],
+      "eta": -1.0467868542021683,
+      "eta_dot": -0.47959571950760294
+    },
+    "model_sha256": "f3b5576d73e6da780250ae6c262d5a6980c607733d432824da2c0ab4ccad87fd",
+    "source_sha256": {
+      "stage3_g2.py": "2183cdc65dd72da761cd4548ac198ba3c1322a116372d6c265ce7e9103c9030d",
+      "stage3_nmpc.py": "06f72ad2fb901715bdf402800d552795ee63a2d266c9d0d1d6f9c62ba0cca1cc",
+      "stage3_common.py": "1841868d9d14bb450ddc98d07869372c8058f7d2ae505abfb6b32b5b6805238c",
+      "stage3_closed_loop.py": "2106b40562e71ed0559ec338f49f256c4119de557724b00d505560f64b33e107"
+    },
+    "initial_state": {
+      "p": [
+        -3.123006508052975e-23,
+        9.186725916006608e-23,
+        1.0
+      ],
+      "v": [
+        -3.123006508052975e-20,
+        9.186725916006608e-20,
+        1.7586838910945774e-19
+      ],
+      "q": [
+        1.0,
+        7.474651753003351e-20,
+        0.0,
+        0.0
+      ],
+      "omega": [
+        3.241813669557335e-17,
+        1.4561902618263097e-16,
+        -9.608910358609326e-18
+      ],
+      "eta": -1.5707963267948966,
+      "eta_dot": -1.330051267257146e-16
+    },
+    "parameters": {
+      "control_rate_hz": 500.0,
+      "nmpc_rate_hz": 100.0,
+      "prediction_steps": 20,
+      "prediction_dt_s": 0.05,
+      "rotor_thrust_limit_n": [
+        0.0,
+        4.0
+      ],
+      "mass_total_kg": 0.828,
+      "kappa_m": 0.02,
+      "nmpc_variant": "NMPC_USE_EE_TRUE_EE_FAILURE",
+      "state_feedback": "IDEAL_STATE_FEEDBACK_ENGINEERING_TEST"
+    }
+  },
+  "first_saturation_s": 2.035,
+  "first_att_12deg_s": 2.151,
+  "first_ee_2cm_s": 0.001,
+  "first_normal_0p1_s": 1.6809999999999998,
+  "first_alpha_cmd_50_s": 1.341,
+  "at_first_sat": {
+    "t": 2.035,
+    "att_deg": 5.297573204884768,
+    "sat": 1,
+    "f_max": 2.4312727975120745,
+    "f_raw_max": 4.005558248608871,
+    "e_ee_norm": 0.01604636576778496,
+    "e_n_norm": 0.08260228265675688,
+    "ee_cost": 0.051497170870708195,
+    "normal_cost": 1.364627420021352,
+    "alpha_cmd_norm": 225.74779397316792,
+    "alloc_res_norm": 0.0062028659916662605,
+    "tau_m12_norm": 0.0032414881061591807,
+    "t_m12_norm": 0.41825590989113054,
+    "t_m13_norm": 0.001939938616158309,
+    "tau_m23_norm": 0.0003116005402329856,
+    "eta_err": -0.01195343861550624
+  },
+  "maxima": {
+    "max_att_deg": 40.29069457120642,
+    "max_ee_norm": 0.20696789242542551,
+    "max_normal_norm": 0.5994711045849582,
+    "max_alpha_cmd": 527.9535004702309,
+    "max_alloc_res": 2.4853705231179926,
+    "max_t_m12": 1.4992059784176908,
+    "max_tau_m12": 0.01655595009475034
+  },
+  "reference_use_ee_false_at_same_t": {
+    "t": 2.035,
+    "att_deg": 0.011990788349304948,
+    "sat": 0,
+    "f_max": 2.0458297117117703,
+    "ee_norm": 0.026802084499463766,
+    "alpha_cmd_norm": 0.3768205655945658,
+    "alloc_res_norm": 2.1969192292956908e-16
+  }
+}

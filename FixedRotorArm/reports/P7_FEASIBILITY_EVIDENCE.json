@@ -1,0 +1,321 @@
+{
+  "stage": "P7.4_feasibility_evidence",
+  "contract": [
+    "Not a full-scale oracle; no online performance claim.",
+    "REFERENCE_CONSTRAINT_VIOLATION means only this reference violates a necessary limit; it does not prove other trajectories are infeasible.",
+    "NO_WITNESS_FOUND is an evidence state, not PROVEN_INFEASIBLE_UNDER_ASSUMPTIONS.",
+    "FEASIBLE_WITNESS_FOUND for C1 is an empirical controller witness, not a mathematical proof.",
+    "MuJoCo prototype only; not PX4 native; certified=false."
+  ],
+  "conditions": [
+    {
+      "condition_id": "C1_030kg_2p0Hz",
+      "state": "FEASIBLE_WITNESS_FOUND",
+      "basis": {
+        "reference_necessary_violation": false,
+        "reference_violation_reasons": [],
+        "actual_task_success_any_mode": true,
+        "all_actual_task_success": [
+          "A",
+          "B",
+          "C"
+        ],
+        "inverse": {
+          "samples": 240,
+          "max_force_norm_N": 23.28879344644602,
+          "max_moment_norm_Nm": 2.3091876511281537,
+          "max_horizontal_force_norm_N": 3.2033436835393196,
+          "max_joint_tau_abs_Nm": 2.2364363305641604,
+          "tau_limit_Nm": 5.0,
+          "tau_limit_violation": false,
+          "max_alloc_residual_N_or_Nm": 2.5283623167750525e-14,
+          "alloc_thrust_sum_max_N": 23.16623965528104,
+          "force_capacity_N": 80.0,
+          "force_capacity_ratio": 0.2911099180805753
+        },
+        "alloc_residual_max": 2.5283623167750525e-14,
+        "horizontal_force_max_N": 3.2033436835393196
+      }
+    },
+    {
+      "condition_id": "C2_055kg_2p0Hz",
+      "state": "NO_WITNESS_FOUND",
+      "basis": {
+        "reference_necessary_violation": false,
+        "reference_violation_reasons": [],
+        "actual_task_success_any_mode": false,
+        "all_actual_task_success": [],
+        "inverse": {
+          "samples": 240,
+          "max_force_norm_N": 29.753434180612402,
+          "max_moment_norm_Nm": 4.233482215976006,
+          "max_horizontal_force_norm_N": 5.872801336093121,
+          "max_joint_tau_abs_Nm": 3.9560316190606297,
+          "tau_limit_Nm": 5.0,
+          "tau_limit_violation": false,
+          "max_alloc_residual_N_or_Nm": 2.890340429978729e-14,
+          "alloc_thrust_sum_max_N": 29.39150706819688,
+          "force_capacity_N": 80.0,
+          "force_capacity_ratio": 0.37191792725765505
+        },
+        "alloc_residual_max": 2.890340429978729e-14,
+        "horizontal_force_max_N": 5.872801336093121
+      }
+    },
+    {
+      "condition_id": "C3_080kg_2p0Hz",
+      "state": "REFERENCE_CONSTRAINT_VIOLATION",
+      "basis": {
+        "reference_necessary_violation": true,
+        "reference_violation_reasons": [
+          "inverse joint torque exceeds 5 Nm at some reference state"
+        ],
+        "actual_task_success_any_mode": false,
+        "all_actual_task_success": [],
+        "inverse": {
+          "samples": 240,
+          "max_force_norm_N": 36.28161503675602,
+          "max_moment_norm_Nm": 6.157833736341745,
+          "max_horizontal_force_norm_N": 8.54224982277152,
+          "max_joint_tau_abs_Nm": 5.678777781854969,
+          "tau_limit_Nm": 5.0,
+          "tau_limit_violation": true,
+          "max_alloc_residual_N_or_Nm": 4.3053899219405393e-14,
+          "alloc_thrust_sum_max_N": 35.61663908074947,
+          "force_capacity_N": 80.0,
+          "force_capacity_ratio": 0.45352018795945026
+        },
+        "alloc_residual_max": 4.3053899219405393e-14,
+        "horizontal_force_max_N": 8.54224982277152
+      }
+    },
+    {
+      "condition_id": "C4_065kg_2p5Hz_holdout",
+      "state": "REFERENCE_CONSTRAINT_VIOLATION",
+      "basis": {
+        "reference_necessary_violation": true,
+        "reference_violation_reasons": [
+          "inverse joint torque exceeds 5 Nm at some reference state",
+          "fixed-level rotor allocation leaves nonzero wrench residual"
+        ],
+        "actual_task_success_any_mode": false,
+        "all_actual_task_success": [],
+        "inverse": {
+          "samples": 240,
+          "max_force_norm_N": 38.465978451487544,
+          "max_moment_norm_Nm": 7.2162530390226305,
+          "max_horizontal_force_norm_N": 10.843282804794976,
+          "max_joint_tau_abs_Nm": 6.653407390666984,
+          "tau_limit_Nm": 5.0,
+          "tau_limit_violation": true,
+          "max_alloc_residual_N_or_Nm": 1.8719363836408178,
+          "alloc_thrust_sum_max_N": 37.399420337885275,
+          "force_capacity_N": 80.0,
+          "force_capacity_ratio": 0.4808247306435943
+        },
+        "alloc_residual_max": 1.8719363836408178,
+        "horizontal_force_max_N": 10.843282804794976
+      }
+    },
+    {
+      "condition_id": "C5_055kg_3p0Hz",
+      "state": "REFERENCE_CONSTRAINT_VIOLATION",
+      "basis": {
+        "reference_necessary_violation": true,
+        "reference_violation_reasons": [
+          "reference peak joint speed exceeds 8 rad/s",
+          "inverse joint torque exceeds 5 Nm at some reference state",
+          "fixed-level rotor allocation leaves nonzero wrench residual"
+        ],
+        "actual_task_success_any_mode": false,
+        "all_actual_task_success": [],
+        "inverse": {
+          "samples": 240,
+          "max_force_norm_N": 41.29572170015393,
+          "max_moment_norm_Nm": 8.394652521376612,
+          "max_horizontal_force_norm_N": 13.213037961194708,
+          "max_joint_tau_abs_Nm": 7.763159465763319,
+          "tau_limit_Nm": 5.0,
+          "tau_limit_violation": true,
+          "max_alloc_residual_N_or_Nm": 3.9175412652531705,
+          "alloc_thrust_sum_max_N": 39.76648998355707,
+          "force_capacity_N": 80.0,
+          "force_capacity_ratio": 0.5161965212519242
+        },
+        "alloc_residual_max": 3.9175412652531705,
+        "horizontal_force_max_N": 13.213037961194708
+      }
+    }
+  ],
+  "witness_search": {
+    "condition_id": "C2_055kg_2p0Hz",
+    "phase_offsets_rad": [
+      0.0,
+      0.7853981633974483,
+      1.5707963267948966,
+      2.356194490192345,
+      3.141592653589793,
+      3.9269908169872414,
+      4.71238898038469,
+      5.497787143782138
+    ],
+    "runs": [
+      {
+        "phase_rad": 0.0,
+        "task_success": false,
+        "task_error": 0.07198776767396801,
+        "max_base_error_m": 0.09239057520028329,
+        "max_attitude_deg": 21.21689514822538
+      },
+      {
+        "phase_rad": 0.7853981633974483,
+        "task_success": false,
+        "task_error": 0.08672972839004309,
+        "max_base_error_m": 0.09049824696777001,
+        "max_attitude_deg": 21.03786743249361
+      },
+      {
+        "phase_rad": 1.5707963267948966,
+        "task_success": false,
+        "task_error": 0.08785411168256317,
+        "max_base_error_m": 0.10489889606995166,
+        "max_attitude_deg": 25.86483508657504
+      },
+      {
+        "phase_rad": 2.356194490192345,
+        "task_success": false,
+        "task_error": 0.10694871082558656,
+        "max_base_error_m": 0.1800915654429417,
+        "max_attitude_deg": 48.10506466473716
+      },
+      {
+        "phase_rad": 3.141592653589793,
+        "task_success": false,
+        "task_error": 0.2739435185281759,
+        "max_base_error_m": 0.45888486551118735,
+        "max_attitude_deg": 99.43522157458686
+      },
+      {
+        "phase_rad": 3.9269908169872414,
+        "task_success": false,
+        "task_error": 0.21560661007798243,
+        "max_base_error_m": 0.4952477926266763,
+        "max_attitude_deg": 116.6559565071688
+      },
+      {
+        "phase_rad": 4.71238898038469,
+        "task_success": false,
+        "task_error": 0.6060423930773357,
+        "max_base_error_m": 29.748281409896165,
+        "max_attitude_deg": 179.89806737832046
+      },
+      {
+        "phase_rad": 5.497787143782138,
+        "task_success": false,
+        "task_error": 0.07646430373109075,
+        "max_base_error_m": 0.10620557897679858,
+        "max_attitude_deg": 23.61643831606951
+      }
+    ],
+    "success": false,
+    "scope": "8 phase offsets, same amplitude/frequency, same controller; not an optimizer."
+  },
+  "replay": {
+    "condition_id": "C2_055kg_2p0Hz",
+    "mode": "A",
+    "max_replay_position_difference_m": 0.0,
+    "final_replay_position_m": [
+      -1.2204576515405953e-12,
+      -0.1414648453787198,
+      1.6506636263928525
+    ],
+    "final_logged_position_m": [
+      -1.2066374387464327e-12,
+      -0.14124174582089885,
+      1.65180578637203
+    ],
+    "replay_consistent": true
+  },
+  "event_chain_C2_A": {
+    "source": "P7.2 nominal dt 0.0025 s",
+    "first_events": {
+      "first_sat": 0.0,
+      "first_qvel_exceed": 1.1425,
+      "first_att_loss": 1.365,
+      "first_any_loss": 1.365,
+      "first_pos_loss": 1.8675
+    },
+    "chain": [
+      {
+        "time_s": 0.0,
+        "event": "first_joint_torque_saturation",
+        "value": [
+          0.0,
+          -5.0,
+          -5.0
+        ]
+      },
+      {
+        "time_s": 0.1475,
+        "event": "first_attitude_over_10deg",
+        "value": 10.093354702107101
+      },
+      {
+        "time_s": 1.0675000000000001,
+        "event": "first_base_error_over_0p1m",
+        "value": 0.10069179901333945
+      },
+      {
+        "time_s": 1.1425,
+        "event": "first_joint_speed_over_8rad_s",
+        "value": 0.16494272482410288
+      },
+      {
+        "time_s": 1.365,
+        "event": "first_attitude_over_45deg",
+        "value": 45.491951398179296
+      },
+      {
+        "time_s": 1.6125,
+        "event": "first_motor_saturation",
+        "value": [
+          20.0,
+          20.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 1.8675,
+        "event": "first_base_error_over_0p5m",
+        "value": 0.5050212867780038
+      },
+      {
+        "time_s": 1.9025,
+        "event": "first_vertical_error_over_0p5m",
+        "value": [
+          1.2100880208731468e-05,
+          0.3938814299132831,
+          1.0979733905423115
+        ]
+      },
+      {
+        "time_s": 1.9375,
+        "event": "first_base_error_over_1p0m",
+        "value": 1.017817489651351
+      }
+    ],
+    "interpretation": "Joint torque saturation starts at t=0 from the initial reference mismatch; attitude/tilt and speed events precede the metre-level drift. This is an event chain, not merely a final displacement."
+  },
+  "motor_dynamic_check": {
+    "rotor_state_update_period_s": 0.0025,
+    "integrator": "implicitfast",
+    "note": "Rotor state is updated once per 2.5 ms control period; physics substeps do not change the motor state rate. This was held fixed in P7.2."
+  },
+  "forbidden_states": [
+    "PROVEN_INFEASIBLE_UNDER_ASSUMPTIONS",
+    "ORACLE_ERROR"
+  ],
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "P8.0_evidence_semantics_revision",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "preserved_p7_results": [
+    "P7_REPORT.md",
+    "P7_STAGE_ACCEPTANCE.md",
+    "P7_STAGE_ACCEPTANCE.json",
+    "P7_REFERENCE_REALIZABILITY.json",
+    "P7_NUMERICAL_ATTRIBUTION.json",
+    "P7_COMPENSATION_ABLATION.json",
+    "P7_FEASIBILITY_EVIDENCE.json",
+    "P7_CONTACT_SEPARATION.json",
+    "P7_SCIENTIFIC_DECISION.json"
+  ],
+  "revisions": [
+    {
+      "id": "C3_C4_fixed_base_only",
+      "statement": "C3/C4 inverse-dynamics torque exceedance holds only under the fixed-base assumption; it is not evidence of free-flight infeasibility."
+    },
+    {
+      "id": "C5_speed_limit_semantics",
+      "statement": "The 8 rad/s threshold is a strict reference-tracking speed constraint used in this experiment, not a universal physical motor limit; hard experiment limit and controller soft derating must be distinguished."
+    },
+    {
+      "id": "timestep_first_order_trend",
+      "statement": "Timestep results are consistent with a first-order trend; no clean second-order proof is claimed."
+    },
+    {
+      "id": "C1_task_vs_safety_witness",
+      "statement": "C1 original A/B/C are empirical task-success witnesses but not complete safe-flight witnesses: their attitude exceeds 10 deg."
+    },
+    {
+      "id": "C2_eight_phase_not_independent_optimization",
+      "statement": "The C2 eight-phase scan is repeated evaluation of the same controller/reference family, not independent trajectory optimization; it supports only NO_WITNESS_FOUND."
+    },
+    {
+      "id": "smooth_reference_is_new_protocol",
+      "statement": "P8.1 smooth reference is a new task protocol and must not be pooled with the original-reference success rate."
+    }
+  ],
+  "no_overwrite_of_P7": true
+}

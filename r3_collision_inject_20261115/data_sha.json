@@ -1,0 +1,200 @@
+{
+ "prereg": {
+  "PREREG.md": {
+   "bytes": 5952,
+   "sha256": "0c6dbbb64731adc6bf0ccf57d52b7c56bdb23aa60d1df4452d520fd57279055b"
+  }
+ },
+ "split_spec": {
+  "SPLIT_SPEC.md": {
+   "bytes": 2260,
+   "sha256": "bb02415264b1e76184fb9a4ed7ffa0c65bde7ac7f1b883d8b4e2720709434211"
+  }
+ },
+ "acceptance": {
+  "acceptance.md": {
+   "bytes": 2619,
+   "sha256": "fd257a15114e2af4a3e7628c7ff5d2359e7b91049f9078d789141b3cdf17b3d4"
+  }
+ },
+ "scripts": {
+  "analyze_s2.py": {
+   "bytes": 2434,
+   "sha256": "36e58cf4d466fae6eb99222b5bf70c1c60b5503a28536ab851648fb0e9489534"
+  },
+  "collision_matrix.py": {
+   "bytes": 4233,
+   "sha256": "92e60b217c067421834c6cd7f773fc072d77ed9516e635baf4326c7af8283dce"
+  },
+  "data_sha.py": {
+   "bytes": 1842,
+   "sha256": "4e51cbe060f036bffa979dd53b568829fe9ff826f9e9e77a7bd68f083300c151"
+  }
+ },
+ "s2_primary": {
+  "campus_clearance.json": {
+   "bytes": 26129,
+   "sha256": "eb679f26891cac0c074aa98f8def72d55d55959cccb498ece1becc0a46ae7baa"
+  },
+  "campus_mesh_clearance.json": {
+   "bytes": 2201,
+   "sha256": "ad741814b18ef2c7f0bb52726c5c1f45a69c807347ea2c9cddcbe3ded0cf4962"
+  },
+  "collision_matrix.json": {
+   "bytes": 1743,
+   "sha256": "54f2c9df8592accc2b936a3b675e4dcd83b047613e65881c07e03f100c2cdfb8"
+  },
+  "contact_probe.json": {
+   "bytes": 34979,
+   "sha256": "80f06a02f6c4f9d81faae36a8f86bc294c667d30c25b310ff72b46ff79226f92"
+  },
+  "facade_rgb.png": {
+   "bytes": 38954,
+   "sha256": "48870eef1f295ae092c4fdbc4358a3f8f5f649f7f5abeeab9d8189750ae58f55"
+  },
+  "flight.npy": {
+   "bytes": 247028,
+   "sha256": "2bea05d5569cf6a3944b48cae99d792fae0c717c36ecf27099f15433d2433f33"
+  },
+  "known_free_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "occupied_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "physics_accept.json": {
+   "bytes": 2272,
+   "sha256": "eb36ddce6ca68902569f58d6a81c64538a2322b1bbe575aa9565fbd273a16fba"
+  },
+  "summary.json": {
+   "bytes": 1150,
+   "sha256": "463552a5dedbc87da85c5355d4dd004d1a2d2f3b6d756b33a8546544b77ab00e"
+  }
+ },
+ "s2_replica": {
+  "contact_probe.json": {
+   "bytes": 34979,
+   "sha256": "80f06a02f6c4f9d81faae36a8f86bc294c667d30c25b310ff72b46ff79226f92"
+  },
+  "facade_rgb.png": {
+   "bytes": 38719,
+   "sha256": "02a8a31e43feda03af10abc9b7a68c44353197ed17bb85f98d6a5d215854b0e5"
+  },
+  "flight.npy": {
+   "bytes": 247028,
+   "sha256": "2bea05d5569cf6a3944b48cae99d792fae0c717c36ecf27099f15433d2433f33"
+  },
+  "known_free_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "occupied_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "summary.json": {
+   "bytes": 1150,
+   "sha256": "463552a5dedbc87da85c5355d4dd004d1a2d2f3b6d756b33a8546544b77ab00e"
+  }
+ },
+ "s2_final": {
+  "contact_probe.json": {
+   "bytes": 34979,
+   "sha256": "80f06a02f6c4f9d81faae36a8f86bc294c667d30c25b310ff72b46ff79226f92"
+  },
+  "facade_rgb.png": {
+   "bytes": 39320,
+   "sha256": "64f27629daf9a738e483741f62dd06b5cbdab3f145c62aa938b2edf4d5f9d2cc"
+  },
+  "flight.npy": {
+   "bytes": 247028,
+   "sha256": "2bea05d5569cf6a3944b48cae99d792fae0c717c36ecf27099f15433d2433f33"
+  },
+  "known_free_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "occupied_voxels.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "summary.json": {
+   "bytes": 1150,
+   "sha256": "463552a5dedbc87da85c5355d4dd004d1a2d2f3b6d756b33a8546544b77ab00e"
+  }
+ },
+ "positive_run10": {
+  "campus_clearance.json": {
+   "bytes": 26134,
+   "sha256": "799194197647546ce6f1d85e015ae87883dfb6924247beab77df8130e04c7569"
+  },
+  "campus_mesh_clearance.json": {
+   "bytes": 2216,
+   "sha256": "a45df4d380da56010fd76e2d7b1abd723dfd7ec9949acf7591f692db40789d28"
+  },
+  "facade_rgb.png": {
+   "bytes": 40628,
+   "sha256": "03e632f8653c3f228a858988f6c1ee497730f6e8c348bad153905198dc8530b8"
+  },
+  "flight.npy": {
+   "bytes": 246032,
+   "sha256": "8c3e25d43d294e4cee58ca35d91e040d0fe5d76e380042739bf9edcbe3319db3"
+  },
+  "known_free_voxels.json": {
+   "bytes": 27405,
+   "sha256": "887cd5539b839bb0ef9875bafaa5a930b57c2e306835bb1c0d6c94576228b643"
+  },
+  "occupied_voxels.json": {
+   "bytes": 3487,
+   "sha256": "08b97bd8acb4c3c4af04e8e7a822bdfbddf91468f4605c2a9b07a90033015c26"
+  },
+  "physics_accept.json": {
+   "bytes": 2398,
+   "sha256": "9ee996a7a8326b190f36a02b5c4aba9472a73db44aa4fa6fd53b2b4ccecd175d"
+  },
+  "summary.json": {
+   "bytes": 11772,
+   "sha256": "103e5fa2951c4e230370ee4b53bafa752cd3819da7ff356844148f6ef5023aa9"
+  }
+ },
+ "positive_run11": {
+  "campus_clearance.json": {
+   "bytes": 26134,
+   "sha256": "799194197647546ce6f1d85e015ae87883dfb6924247beab77df8130e04c7569"
+  },
+  "campus_mesh_clearance.json": {
+   "bytes": 2216,
+   "sha256": "a45df4d380da56010fd76e2d7b1abd723dfd7ec9949acf7591f692db40789d28"
+  },
+  "contact_probe.json": {
+   "bytes": 223,
+   "sha256": "b676355e93386d6b7d4689d24ccac237e69cc26c7ff31f84ca3ed6bdbf277108"
+  },
+  "facade_rgb.png": {
+   "bytes": 40581,
+   "sha256": "8044e3a200a092a1b8f0538bc8bcce70ef32ab96d0488b0a44219856ecef49e3"
+  },
+  "flight.npy": {
+   "bytes": 246032,
+   "sha256": "8c3e25d43d294e4cee58ca35d91e040d0fe5d76e380042739bf9edcbe3319db3"
+  },
+  "known_free_voxels.json": {
+   "bytes": 27405,
+   "sha256": "887cd5539b839bb0ef9875bafaa5a930b57c2e306835bb1c0d6c94576228b643"
+  },
+  "occupied_voxels.json": {
+   "bytes": 3487,
+   "sha256": "08b97bd8acb4c3c4af04e8e7a822bdfbddf91468f4605c2a9b07a90033015c26"
+  },
+  "physics_accept.json": {
+   "bytes": 2398,
+   "sha256": "904a7b51aaadf417bfd8627f74e73661ec9fe9dc124c9e8a79589ffba82f097c"
+  },
+  "summary.json": {
+   "bytes": 11772,
+   "sha256": "103e5fa2951c4e230370ee4b53bafa752cd3819da7ff356844148f6ef5023aa9"
+  }
+ }
+}

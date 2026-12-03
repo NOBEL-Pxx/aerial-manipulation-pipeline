@@ -1,0 +1,23 @@
+{
+  "stage": "P11.6",
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false,
+  "platform": "MuJoCo 3.12.0 prototype only; no PX4 native SITL, no Gazebo flight loop, no hardware",
+  "p11_px4_attempted": false,
+  "p11_blocking": false,
+  "PX4_status_source": "reports/P9_6_PX4_STATUS.json",
+  "why_not_run": [
+    "The documented amd64 px4 and px4-gazebo .deb assets were not available in the checked stable releases.",
+    "WSL Ubuntu x86_64 had no Docker daemon and no PX4 source tree.",
+    "A fresh source build was not performed in P9.6.",
+    "P11 explicitly does not block MuJoCo dynamics/contact experiments on PX4 download success."
+  ],
+  "not_run": [
+    "native PX4 X500 takeoff/hover",
+    "PX4 attitude/position tracking",
+    "PX4 actuator saturation diagnostics",
+    "arm-equipped free-base reaction under PX4"
+  ],
+  "interpretation": "All P11 MuJoCo dynamics and contact results are platform-local. They must not be called PX4 native validation or hardware validation.",
+  "completion_gate": "PX4_NATIVE_BASELINE remains false; this is an environment limitation, not evidence of a PX4 flight failure."
+}

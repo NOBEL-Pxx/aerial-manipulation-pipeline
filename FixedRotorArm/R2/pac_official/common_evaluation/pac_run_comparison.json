@@ -1,0 +1,19 @@
+{
+  "same_configuration": true,
+  "max_abs_state_difference": {
+    "position": 0.0,
+    "quaternion": 0.0,
+    "velocity": 0.0,
+    "angular_velocity": 0.0,
+    "rotor_forces": 0.0,
+    "impedance_position": 0.0,
+    "impedance_velocity": 0.0,
+    "contact_forces": 0.0
+  },
+  "max_abs_control_difference_n_s": 0.0,
+  "max_abs_time_difference_s": 0.0,
+  "trajectories_bit_identical": true,
+  "solve_time_mean_run_a_ms": 0.3224853333333334,
+  "solve_time_mean_run_b_ms": 0.31988000000000005,
+  "note": "Solve timings are wall-clock and differ; all dynamic states are identical."
+}

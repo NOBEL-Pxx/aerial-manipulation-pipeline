@@ -1,0 +1,111 @@
+{
+  "task": "G2_1N_CONTACT_HOLD_RELEASE",
+  "scenario": "frozen engineering scenario; vertical wall x=0.30, arm eta=0",
+  "duration_s": 20.0,
+  "pass": false,
+  "CONTACT_ESTIMATION_PASS": false,
+  "FORCE_TRACKING_PASS": false,
+  "CONTACT_RELEASE_PASS": false,
+  "FULL_G2_TASK_PASS": false,
+  "force_rmse_n": 3.345021501570029,
+  "mean_force_n": 2.2901323096916015,
+  "estimate_rmse_n": 3.420540270212949,
+  "ee_pos_rmse_m": 0.2677922587451116,
+  "max_ee_pos_err_m": 0.506106867654614,
+  "max_att_deg": 34.51465326543895,
+  "max_rotor_force_n": 3.363538352815142,
+  "nmpc_fail_samples": 0,
+  "nmpc_fail_pct": 0.0,
+  "contact_duration_s": 13.456000000000001,
+  "first_contact_s": 5.4990000000000006,
+  "last_contact_s": 18.955000000000002,
+  "recontact_after_release": 6,
+  "release_force_max_n": 7.6609325131265775,
+  "release_contact_samples": 73,
+  "all_finite": true,
+  "diverged": true,
+  "wall_time_s": 722.7401583380015,
+  "thresholds": {
+    "estimate_rmse_n": 0.3,
+    "force_rmse_n": 0.3,
+    "force_mean_n": [
+      0.65,
+      1.35
+    ],
+    "max_att_deg": 12.0,
+    "max_rotor_force_n": 4.0,
+    "release_force_max_n": 0.05,
+    "nmpc_fail_pct": 5.0
+  },
+  "model_sha256": "f3b5576d73e6da780250ae6c262d5a6980c607733d432824da2c0ab4ccad87fd",
+  "source_sha256": {
+    "stage3_g2.py": "2183cdc65dd72da761cd4548ac198ba3c1322a116372d6c265ce7e9103c9030d",
+    "stage3_nmpc.py": "06f72ad2fb901715bdf402800d552795ee63a2d266c9d0d1d6f9c62ba0cca1cc",
+    "stage3_common.py": "1841868d9d14bb450ddc98d07869372c8058f7d2ae505abfb6b32b5b6805238c"
+  },
+  "contact_duration_definition": "last true contact minus first true contact",
+  "true_contact_samples": 1674,
+  "max_true_normal_force_n": 35.55490763707478,
+  "max_true_normal_force_time_s": 17.789,
+  "min_base_z_m": 0.6019731869040347,
+  "min_base_z_time_s": 10.951,
+  "first_attitude_limit_breach_s": 4.351000000000001,
+  "max_att_deg_time_s": 17.757,
+  "first_saturation_s": 4.703,
+  "first_unintended_contact_ref_x_m": 0.2586,
+  "initial_state": {
+    "p": [
+      0.0,
+      8.644034588559541e-24,
+      1.000000178332778
+    ],
+    "v": [
+      0.0,
+      8.64403458855954e-21,
+      0.00017833277813594754
+    ],
+    "q": [
+      0.9999999999904191,
+      7.114989904009298e-20,
+      -4.377426960994382e-06,
+      -1.1733214162794167e-21
+    ],
+    "omega": [
+      1.4229979808064043e-16,
+      -0.008754853922016725,
+      -2.346642832566328e-18
+    ],
+    "eta": 8.505455841888565e-05,
+    "eta_dot": 0.08505455841888565
+  },
+  "parameters": {
+    "control_rate_hz": 500.0,
+    "nmpc_rate_hz": 100.0,
+    "prediction_steps": 20,
+    "prediction_dt_s": 0.05,
+    "rotor_thrust_limit_n": [
+      0.0,
+      4.0
+    ],
+    "mass_total_kg": 0.828,
+    "kappa_m": 0.02,
+    "f_ref_n": 1.0,
+    "Q_f": 2.0,
+    "kp_c": 2.0,
+    "state_feedback": "IDEAL_STATE_FEEDBACK_ENGINEERING_TEST",
+    "nmpc_variant": "EE_COST_DISABLED_NO_EE_REFERENCE",
+    "arm_cmd_limit_deg": 5.0,
+    "scenario": "FROZEN_ENGINEERING_CONTACT_SCENARIO"
+  },
+  "min_ee_z_m": 0.49583779141434153,
+  "min_ee_z_time_s": 10.805,
+  "base_z_at_first_contact_m": 0.8455801045924296,
+  "force_rmse_true_contact_n": 3.345021501570029,
+  "mean_force_true_contact_n": 2.2901323096916015,
+  "estimate_rmse_true_contact_n": 3.420540270212949,
+  "force_rmse_hold_window_n": 1.4516093461869921,
+  "estimate_rmse_hold_window_n": 1.3427167626392147,
+  "metric_definition": "RMSE/mean over all true-contact samples; hold_window values kept separately",
+  "motor_saturation_samples": 865,
+  "motor_saturation_fraction": 0.0865
+}

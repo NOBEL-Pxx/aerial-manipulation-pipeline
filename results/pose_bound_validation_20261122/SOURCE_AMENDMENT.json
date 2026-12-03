@@ -1,0 +1,5 @@
+{
+  "reason": "NumPy boolean serialization cast before any prospective data",
+  "sha256": "742acf76ca43012934cb0c3262de34ba46106bad262bde3179cfee65311f4816",
+  "available_predictions": 0
+}

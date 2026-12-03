@@ -1,0 +1,141 @@
+{
+  "stage": "P7.0_convergence_and_gate_split",
+  "gate1_original_passed": true,
+  "gate1_record_kept": true,
+  "signed_terminal": [
+    {
+      "dt": 0.005,
+      "steps": 100,
+      "z_m": 0.7614507044139825,
+      "z_reference_m": 0.7729474200275608,
+      "signed_terminal_error_m": -0.011496715613578234,
+      "abs_error_m": 0.011496715613578234,
+      "orientation_error_rad": 2.0294002977767653e-05
+    },
+    {
+      "dt": 0.0025,
+      "steps": 200,
+      "z_m": 0.7675822865169565,
+      "z_reference_m": 0.7729474200275608,
+      "signed_terminal_error_m": -0.005365133510604303,
+      "abs_error_m": 0.005365133510604303,
+      "orientation_error_rad": 9.471888857610014e-06
+    },
+    {
+      "dt": 0.00125,
+      "steps": 400,
+      "z_m": 0.7706480771893736,
+      "z_reference_m": 0.7729474200275608,
+      "signed_terminal_error_m": -0.002299342838187224,
+      "abs_error_m": 0.002299342838187224,
+      "orientation_error_rad": 4.058809348639521e-06
+    },
+    {
+      "dt": 0.000625,
+      "steps": 800,
+      "z_m": 0.7721809724306712,
+      "z_reference_m": 0.7729474200275608,
+      "signed_terminal_error_m": -0.0007664475968895967,
+      "abs_error_m": 0.0007664475968895967,
+      "orientation_error_rad": 1.3536292253942467e-06
+    },
+    {
+      "dt": 0.0003125,
+      "steps": 1600,
+      "z_m": 0.7729474200275608,
+      "z_reference_m": 0.7729474200275608,
+      "signed_terminal_error_m": 0.0,
+      "abs_error_m": 0.0,
+      "orientation_error_rad": 0.0
+    }
+  ],
+  "observed_order_sequence": [
+    1.099535792512844,
+    1.2223924808984485,
+    1.5849625305360269,
+    null
+  ],
+  "observed_order_min": 1.099535792512844,
+  "observed_order_max": 1.5849625305360269,
+  "asymptotic_order_last_nonzero": 1.5849625305360269,
+  "interpretation": [
+    "All terminal z errors have the same sign; using signed terminal error does not change the ratio direction.",
+    "The observed order is not a clean second order: it rises from about 1.10 to about 1.58 before the last error reaches numerical zero.",
+    "This re-audit does not change the frozen Gate 1 record and does not constitute a new certification."
+  ],
+  "gate3_split": {
+    "phenomenon_reproducibility": {
+      "status": "PARTIAL",
+      "evidence": "P6 Gate3 108 stability runs show repeated 3 Hz failures; but phases are deterministic, not random seeds.",
+      "counts": {
+        "n": 108,
+        "task_fail": 72,
+        "safe_fail": 38,
+        "numeric_drift": 38,
+        "saturation": 72
+      }
+    },
+    "failure_mechanism_explainability": {
+      "status": "PARTIAL",
+      "evidence": "P7.2 event chain: joint torque saturation at t=0, attitude/tilt growth before metre-level drift; P7.3 shows feedforward path changes C-case outcome.",
+      "not_claimed": "not a hardware failure mechanism and not an online controller proof"
+    },
+    "task_feasibility_vs_algorithm_capability": {
+      "status": "PARTIAL",
+      "evidence": "P7.4: C1 FEASIBLE_WITNESS_FOUND; C2 NO_WITNESS_FOUND; C3/C4/C5 REFERENCE_CONSTRAINT_VIOLATION.",
+      "not_claimed": "NO_WITNESS_FOUND is not proof of infeasibility; no mature PX4 baseline and no full oracle."
+    }
+  },
+  "protocol_separation": {
+    "P4_original_preregistration": {
+      "arm_mass_kg": [
+        0.3,
+        0.55,
+        0.8
+      ],
+      "com_offset_m": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "phases_per_condition": "at least 5 initial phases",
+      "fast_frequency_hz": [
+        2.0,
+        3.0
+      ],
+      "contact_penetration_mm": [
+        0,
+        1,
+        2
+      ],
+      "note": "Original pre-registration; not retroactively changed by P6 Gate2."
+    },
+    "P6_gate3_exploratory_protocol": {
+      "phases_per_condition": 3,
+      "deterministic_phases_rad": [
+        0.0,
+        2.094,
+        4.189
+      ],
+      "com_offset_scan": false,
+      "stability_frequency_hz": [
+        0.5,
+        2.0,
+        3.0
+      ],
+      "holdout": "0.65 kg / 2.5 Hz / phase 0.7",
+      "contact_penetration_scan": false,
+      "contact_speeds_m_s": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "note": "Exploratory after Gate 2 retuning; cannot be presented as the P4 pre-registered confirmation."
+    }
+  },
+  "scientific_gap_confirmed": false,
+  "new_controller_added": false,
+  "innovation_claimed": false,
+  "certified": false,
+  "PX4_NATIVE_BASELINE": false
+}

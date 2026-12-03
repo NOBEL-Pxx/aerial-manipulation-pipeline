@@ -1,0 +1,149 @@
+{
+  "artifact": "P43C_CORRECTED_50MS.json",
+  "date": "2026-11-30",
+  "condition": "frozen u0; eta=-90 deg; no wall/contact; 50 ms",
+  "triggered": false,
+  "c4_status": "NOT_TRIGGERED",
+  "reference_mismatch_verdict": "REJECTED",
+  "state_reference": "BASE_ORIGIN_CONFIRMED",
+  "source_level_finding": "M6/b6/m13 and acc6 are the free-joint block and match MuJoCo qacc[0:6] at the same state. qpos[0:3] == xpos[base] exactly after mj_forward; qpos is the base body-frame origin, not subtree_com and not the joint anchor.",
+  "reference_audit": {
+    "body_pos": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "body_ipos": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "jnt_type": 0,
+    "jnt_pos": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "qpos_initial": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "xpos_initial": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "qpos_final": [
+      4.933879724601762E-06,
+      -3.0943441715411524E-06,
+      1.0004809579283949
+    ],
+    "xpos_final": [
+      4.933879724601762E-06,
+      -3.0943441715411524E-06,
+      1.0004809579283949
+    ],
+    "qpos_minus_xpos_final": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "subtree_com_final": [
+      0.0012080725666118379,
+      3.891905892251838E-06,
+      1.002956607464872
+    ],
+    "xanchor_initial": [
+      0.05,
+      0.0,
+      1.0
+    ],
+    "xanchor_final": [
+      0.050004932818580566,
+      3.919601864640453E-06,
+      1.0004734134625552
+    ],
+    "qpos_minus_xanchor_final": [
+      -0.04999999893885596,
+      -7.013946036181605E-06,
+      7.5444658396151E-06
+    ],
+    "jac_body_translation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "jac_com_to_qvel_final": [
+      2.6420550761063825E-05,
+      0.00036684991833681505,
+      0.026304948879916582
+    ],
+    "subtree_linvel_final": [
+      2.6420550761063754E-05,
+      0.00036684991833681494,
+      0.026304948879916586
+    ],
+    "qvel_base_final": [
+      0.0002071305499623101,
+      -1.5376388717273745E-05,
+      0.02631321887569764
+    ]
+  },
+  "observation": {
+    "nmpc_avg_a_y": 0.00541468802370188,
+    "base_qacc_mean_a_y": -0.0003075277743453005,
+    "base_velocity_mean_a_y": -0.0003075277743454611,
+    "com_mean_a_y": 0.006917431031019985,
+    "nmpc_x1_v_y": 0.00027073440119,
+    "base_v_y_final": -1.5376388717E-05,
+    "com_v_y_final": 0.000366849918337,
+    "nmpc_x1_p_y": -1.4432049573E-06,
+    "base_p_y_final": -3.0943441715E-06,
+    "com_p_y_final": 3.8919058923E-06
+  },
+  "interpretation": "NMPC integrates the base body-frame state. The lateral mismatch is caused by the constant first-interval f_eff plus the PD eta_dd, not by a base/COM reference mismatch. With measured per-rotor forces and measured qacc[6], the 1 ms replay closes (max pointwise residual 4.21e-5, final v_y error 2.71e-5). NMPC itself is still unfixed.",
+  "modifications_applied": [],
+  "not_modified": [
+    "stage41_nmpc.py state_mats()",
+    "stage41_nmpc.py f_deriv4()",
+    "stage3_nmpc.py qpos_to_state()",
+    "stage3_nmpc.py state_to_qpos()",
+    "NMPC weights",
+    "actuator model",
+    "joint commands"
+  ],
+  "next_gate": "P43_C_ARM_TAU_INTERFACE: determine whether inverse_arm_tau(..., ETA, ...) erroneously uses ETA as eta_dd. No NMPC weight or actuator model changes before that.",
+  "closure_test": {
+    "status": "INSTANT_PASS_REPLAY_PARTIAL",
+    "pointwise_max_abs_a_y_res": 4.212093422471634E-05,
+    "pointwise_mean_a_y_res": -1.1076142441173377E-05,
+    "replay_final_v_y_model": -4.2492804607399776E-05,
+    "replay_final_v_y_actual": -1.537638871726499E-05,
+    "replay_final_v_y_error": -2.7116415890134786E-05,
+    "c1_state_max_diff": 4.35849273339173E-17,
+    "artifact": "P43M_CLEAN_FORCE_ETA_REPLAY.json",
+    "instant_dynamics": "PASS",
+    "actual_trace_integral_closure": "PASS_ACTUAL_TRACE",
+    "replay_certificate": "PARTIAL_TRAJECTORY_DIVERGENCE"
+  },
+  "p43nr": {
+    "artifact": "P43NR_ARM_INTERFACE_AND_INTEGRAL_AUDIT.md",
+    "arm_tau_fix": "RERUN_TWO_CASES",
+    "joint_fixed_v_y_final": -1.544552600204627E-05,
+    "full_u0_v_y_final": -1.5448997133246413E-05,
+    "joint_accel_lateral_contribution": "NEGLIGIBLE"
+  }
+}

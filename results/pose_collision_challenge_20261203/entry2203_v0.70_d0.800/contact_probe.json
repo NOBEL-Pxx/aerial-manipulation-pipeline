@@ -1,0 +1,24 @@
+{
+  "schema": "contact_probe_v2",
+  "sensors": [
+    "body_contact",
+    "arm_contact"
+  ],
+  "sensor_ok": 2,
+  "sensor_declared": 2,
+  "polled_frames": 3321,
+  "contact_events": 0,
+  "total_sensor_contact_records": 0,
+  "unique_contact_poll_frames": 0,
+  "contact_active_duration_s": 0.0,
+  "first_contact_frame": null,
+  "last_contact_frame": null,
+  "stored_records": 0,
+  "records_truncated": false,
+  "force_metric": "maximum per-body net force L1 norm",
+  "position_semantics": "vehicle root world position, not contact point",
+  "max_net_force_L2_N": 0.0,
+  "max_net_force_N": 0.0,
+  "errors": [],
+  "events": []
+}

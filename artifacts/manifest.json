@@ -1,0 +1,53 @@
+{
+  "schema": "collaboration_evidence_v1",
+  "files": [
+    {
+      "source": "results/ego_isaac_campus_20261203_b/trace.jsonl",
+      "archive": "artifacts/results__ego_isaac_campus_20261203_b__trace.jsonl.gz",
+      "raw_bytes": 6795878,
+      "raw_sha256": "331c4ee5dfe7f08fda9c739e30df0c27cbe873e3f816ae29c9e22750b0829b80",
+      "archive_bytes": 1670840,
+      "archive_sha256": "3700f226269c70ab1389195fa6b0e76fb281877dee9302d7a9da30c4df0445f1"
+    },
+    {
+      "source": "results/ego_isaac_campus_20261203_b/body_pose_frames.jsonl",
+      "archive": "artifacts/results__ego_isaac_campus_20261203_b__body_pose_frames.jsonl.gz",
+      "raw_bytes": 25496585,
+      "raw_sha256": "a6ec39a042e6dfca50e3d3aa85b4bd56243b78d17e9bb6d4dc45e94ab019097f",
+      "archive_bytes": 6762292,
+      "archive_sha256": "dd555f197bccdef7cfa43471a9cb6bcba441de2ca5086941cf3260bc0f73cb79"
+    },
+    {
+      "source": "results/ego_isaac_campus_20261203_b/contact_pairs.jsonl",
+      "archive": "artifacts/results__ego_isaac_campus_20261203_b__contact_pairs.jsonl.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 20,
+      "archive_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "results/ego_isaac_campus_20261203_b/sensor_frames.jsonl",
+      "archive": "artifacts/results__ego_isaac_campus_20261203_b__sensor_frames.jsonl.gz",
+      "raw_bytes": 147452,
+      "raw_sha256": "4e4cc663fca350354549577d059c6532d77ec224ab5601c4152872e10e668d06",
+      "archive_bytes": 34645,
+      "archive_sha256": "6615234ad818d4cc0b26eaaaf2759a120cfaabc19824e286683e4ee140a22677"
+    },
+    {
+      "source": "results/ego_isaac_campus_20261203_b/initial_rgbd.npz",
+      "archive": "artifacts/results__ego_isaac_campus_20261203_b__initial_rgbd.npz.gz",
+      "raw_bytes": 744580,
+      "raw_sha256": "52f15bb30d7f84541d7b6bc895c8dd9183d24db4a85c3b8e28756e89c79789f7",
+      "archive_bytes": 232584,
+      "archive_sha256": "d680d3e9aeed9c4c3018cc190a85d250d6ebfa836d55638a236d9802aa65b9b9"
+    },
+    {
+      "source": "results/ego_isaac_roundtrip_20261203_c/trace.jsonl",
+      "archive": "artifacts/results__ego_isaac_roundtrip_20261203_c__trace.jsonl.gz",
+      "raw_bytes": 5354665,
+      "raw_sha256": "d8325396c1efd655856fbb281e9d259e44d4dd0f205d29b2e713a231c2b92cf0",
+      "archive_bytes": 1280873,
+      "archive_sha256": "ad38eb16136210b8cfcd942ce02173bb22858908be52338e026d61a8cfbf7187"
+    }
+  ]
+}

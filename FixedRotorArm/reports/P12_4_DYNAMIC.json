@@ -1,0 +1,128 @@
+{
+  "stage": "P12.4",
+  "certified": false,
+  "px4_native_baseline": false,
+  "model": "2.15 kg point-mass vertical channel; full MuJoCo not searched here",
+  "hold_window_s": 0.4,
+  "base_half_window_m": 0.05,
+  "assumptions": [
+    "normal force is constant in the reduced model",
+    "rotor thrust axis is 15 deg from vertical",
+    "wall friction is fully available downward (the direction that minimizes upward acceleration)",
+    "base vertical position is constrained to +/- 0.05 m; no velocity bound is specified in Task G-v2"
+  ],
+  "bounds": [
+    {
+      "fn_N": 5.0,
+      "vertical_thrust_min_N": 18.66025403784439,
+      "horizontal_thrust_min_N": 5.0,
+      "total_thrust_min_N": 19.31851652578137,
+      "tilt_deg": 14.999999999999998,
+      "friction_down_max_N": 2.5,
+      "vertical_net_up_N": -4.931245962155611,
+      "vertical_acceleration_m_s2": -2.293602773095633,
+      "static_feasible": true,
+      "minimal_required_half_window_for_constant_Fn_m": 0.0,
+      "fits_0p05m_half_window": true,
+      "normal_impulse_Ns": 2.0
+    },
+    {
+      "fn_N": 8.0,
+      "vertical_thrust_min_N": 29.85640646055102,
+      "horizontal_thrust_min_N": 8.0,
+      "total_thrust_min_N": 30.90962644125019,
+      "tilt_deg": 14.999999999999998,
+      "friction_down_max_N": 4.0,
+      "vertical_net_up_N": 4.764906460551021,
+      "vertical_acceleration_m_s2": 2.2162355630469865,
+      "static_feasible": false,
+      "minimal_required_half_window_for_constant_Fn_m": 0.02216235563046987,
+      "fits_0p05m_half_window": true,
+      "normal_impulse_Ns": 3.2
+    },
+    {
+      "fn_N": 10.0,
+      "vertical_thrust_min_N": 37.32050807568878,
+      "horizontal_thrust_min_N": 10.0,
+      "total_thrust_min_N": 38.63703305156274,
+      "tilt_deg": 14.999999999999998,
+      "friction_down_max_N": 5.0,
+      "vertical_net_up_N": 11.229008075688778,
+      "vertical_acceleration_m_s2": 5.222794453808734,
+      "static_feasible": false,
+      "minimal_required_half_window_for_constant_Fn_m": 0.05222794453808735,
+      "fits_0p05m_half_window": false,
+      "normal_impulse_Ns": 4.0
+    },
+    {
+      "fn_N": 12.0,
+      "vertical_thrust_min_N": 44.78460969082653,
+      "horizontal_thrust_min_N": 12.0,
+      "total_thrust_min_N": 46.36443966187528,
+      "tilt_deg": 14.999999999999998,
+      "friction_down_max_N": 6.0,
+      "vertical_net_up_N": 17.693109690826528,
+      "vertical_acceleration_m_s2": 8.229353344570479,
+      "static_feasible": false,
+      "minimal_required_half_window_for_constant_Fn_m": 0.0822935334457048,
+      "fits_0p05m_half_window": false,
+      "normal_impulse_Ns": 4.800000000000001
+    }
+  ],
+  "point_mass_search": [
+    {
+      "fn_N": 5.0,
+      "status": "STATIC_FEASIBLE_NO_DYNAMIC_WITNESS_NEEDED",
+      "reason": "Fn is below the 15 deg static bound; the 5 N equilibrium covers this force."
+    },
+    {
+      "fn_N": 8.0,
+      "status": "DYNAMIC_WITNESS_FOUND_SIMPLIFIED_POINT_MASS",
+      "scope": "point-mass vertical channel only; no arm, no attitude moment, no retreat",
+      "e0_m": 0.05,
+      "v0_m_s": -0.4432471126093973,
+      "eT_m": 0.05000000000000002,
+      "vT_m_s": 0.4432471126093973,
+      "min_e_m": 0.005675288739060279,
+      "max_e_m": 0.05000000000000002,
+      "within_0p05_m": true,
+      "note": "This is not a full Task G-v2 witness; it only checks the vertical double integrator."
+    },
+    {
+      "fn_N": 10.0,
+      "status": "CONSTANT_FORCE_POINT_MASS_NO_WITNESS",
+      "reason": "constant vertical acceleration excursion exceeds the 0.05 m half-window"
+    },
+    {
+      "fn_N": 12.0,
+      "status": "CONSTANT_FORCE_POINT_MASS_NO_WITNESS",
+      "reason": "constant vertical acceleration excursion exceeds the 0.05 m half-window"
+    }
+  ],
+  "minimum_allowed_band_witness": {
+    "force_N": 8.0,
+    "witness": {
+      "fn_N": 8.0,
+      "status": "DYNAMIC_WITNESS_FOUND_SIMPLIFIED_POINT_MASS",
+      "scope": "point-mass vertical channel only; no arm, no attitude moment, no retreat",
+      "e0_m": 0.05,
+      "v0_m_s": -0.4432471126093973,
+      "eT_m": 0.05000000000000002,
+      "vT_m_s": 0.4432471126093973,
+      "min_e_m": 0.005675288739060279,
+      "max_e_m": 0.05000000000000002,
+      "within_0p05_m": true,
+      "note": "This is not a full Task G-v2 witness; it only checks the vertical double integrator."
+    }
+  },
+  "full_task_g_v2_dynamic_status": "NO_DYNAMIC_WITNESS_FOUND",
+  "full_multibody_search_performed": false,
+  "full_task_status_note": "No full 4.2 s multibody witness was found in the existing C trajectories or in the reduced point-mass search. This is not an exhaustive multibody search and not a proof of infeasibility.",
+  "proven_infeasible_under_assumptions": {
+    "constant_10N_point_mass": true,
+    "constant_12N_point_mass": true,
+    "full_task_g_v2": false,
+    "reason": "The constant-10/12 N vertical acceleration needs a half-window larger than 0.05 m for 0.4 s; this is a point-mass bound, not a full multibody proof. At 8 N the point-mass channel fits, so the full task remains unresolved."
+  },
+  "interpretation": "Static 10 N is impossible, but the 8 N end of the allowed band has a point-mass vertical-momentum witness.  No full MuJoCo witness was found and no full Task G-v2 infeasibility proof is claimed.  Velocity bounds are not in Task G-v2; a future independent task would need to specify them."
+}

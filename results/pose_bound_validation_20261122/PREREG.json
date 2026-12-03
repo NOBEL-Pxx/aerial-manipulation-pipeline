@@ -1,0 +1,63 @@
+{
+  "schema": "conditional_pose_bound_shadow_v1",
+  "cases": [
+    [
+      809,
+      22.0,
+      0.35,
+      0.475
+    ],
+    [
+      809,
+      22.0,
+      0.35,
+      0.6
+    ],
+    [
+      809,
+      22.0,
+      0.7,
+      0.7
+    ],
+    [
+      809,
+      22.0,
+      0.7,
+      0.8
+    ],
+    [
+      947,
+      34.0,
+      0.35,
+      0.475
+    ],
+    [
+      947,
+      34.0,
+      0.35,
+      0.6
+    ],
+    [
+      947,
+      34.0,
+      0.7,
+      0.7
+    ],
+    [
+      947,
+      34.0,
+      0.7,
+      0.8
+    ]
+  ],
+  "horizon_s": 8,
+  "command_tilt_cap_rad": 0.2,
+  "tracking_allowance_rad": 0.035,
+  "yaw_allowance_rad": 0.05,
+  "angular_rate_term": "abs(body omega0) times horizon",
+  "collision_allowance_m": 0.01,
+  "caution": "allowances are hypotheses, not guarantees or resolved PhysX offsets; count pose-box violations separately",
+  "source_sha256": "6fb3c2e475de7b389a272308d7945468ab771448fc1f1482dddea5f28b6b9842",
+  "diagnostics_sha256": "e77b2e44d7ad1604909e785c232a3c0f764d5cc49bf008d890ec46200f93881b",
+  "decisions": "shadow only; no controller changes"
+}

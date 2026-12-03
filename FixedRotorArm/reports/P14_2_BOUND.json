@@ -1,0 +1,51 @@
+{
+  "stage": "P14.2",
+  "certified": false,
+  "px4_native_baseline": false,
+  "assumptions": [
+    "whole-body mass m = 2.15 kg (base 1.60 + arm 0.30 + l2 0.25); the 7.92 kg wall is excluded",
+    "contact is continuous on a 0.40 s window and the wall normal reaction on the robot is -F_n e_y with e_y into the wall",
+    "F_n in [8,12] N; the lower bound uses 8 N",
+    "sliding friction obeys |f_z| <= mu F_n with mu=0.5; the worst case for psi is f_z=-mu F_n",
+    "body-z thrust tilt theta <= 15 deg from world z; no bound on horizontal acceleration is required",
+    "the COM z/y used in psi are the exact whole-body COM, not the base origin"
+  ],
+  "derivation": {
+    "psi": "z_COM - cot(15 deg) y_COM",
+    "psi_ddot": "[T(cos(theta)-cot15 sin(theta)) + f_z + cot15 F_n - m g]/m",
+    "nonnegative_term": "T(cos(theta)-cot15 sin(theta)) = T sin(15 deg-theta)/sin(15 deg) >= 0 for theta<=15 deg",
+    "lower_bound": "[F_n(cot15-mu)-m g]/m",
+    "T_window": 0.4,
+    "a0_at_8N_m_s2": 2.2162355630469865,
+    "a0_at_12N_m_s2": 8.229353344570479,
+    "delta_psi_dot_lower_m_s": 0.8864942252187946,
+    "range_psi_lower_m": 0.04432471126093974,
+    "closed_form_min_range_m": 0.04432471126093975,
+    "numerical_min_range_m": 0.04432471126093975,
+    "v0_at_numeric_min_m_s": -0.4432471126093973,
+    "requested_delta_psi_dot_m_s": 0.88649,
+    "requested_range_m": 0.04432,
+    "delta_psi_dot_diff_m_s": 4.225218794617902e-06,
+    "range_diff_m": 4.711260939739559e-06,
+    "delta_psi_dot_matches_requested": true,
+    "range_matches_requested": true,
+    "independent_checks": {
+      "constant_acceleration_grid_min_matches": true,
+      "closed_form_matches": true,
+      "range_identity": "min over v0 of range(v0*t + a0*t^2/2) = a0*T^2/8, attained at v0=-a0*T/2"
+    }
+  },
+  "outer_interval": {
+    "source": "P14_1_COM.json",
+    "rho_bound_m": 0.07174418604651162,
+    "base_half_width_m": 0.23660254037844392,
+    "arm_half_width_m": 0.2771982487536535,
+    "total_width_m": 1.027601578264195,
+    "threshold_m": 0.04432,
+    "exceeds_threshold": true,
+    "proof": "For any admissible state in the stated box, |rho(q)| <= rho_bound by the triangle inequality; for any base rotation R with angle <=15 deg, |(e_z-cot15 e_y)^T R rho| <= |e_z-cot15 e_y| |rho| = rho_bound/sin15. Adding the base z/y box half-width gives an interval of width 2*(0.05+cot15*0.05+rho_bound/sin15), which contains every admissible psi value. It is a superset, not an assertion that every point is reachable.",
+    "conclusion": "OUTER_RANGE_EXCEEDS_0P04432; the necessary condition alone cannot exclude Task G-v2."
+  },
+  "verdict": "C_BOUND_INCONCLUSIVE",
+  "stop_rule": "No further small-scan optimization stage under the same assumptions; P14.4 is optional and budget-limited."
+}

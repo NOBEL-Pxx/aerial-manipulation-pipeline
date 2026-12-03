@@ -1,0 +1,88 @@
+{
+  "task_success": true,
+  "task_error": 0.027407207879833726,
+  "att": 12.7016106197744,
+  "qvel": 6.737313704912145,
+  "checker": {
+    "valid": true,
+    "checked_rows": 4800,
+    "stride": 1,
+    "worst": {
+      "motor_actual_max_N": {
+        "value": 10.162847886233092,
+        "t_s": 0.16
+      },
+      "motor_actual_min_N": {
+        "value": 0.36349734546815077,
+        "t_s": 0.0
+      },
+      "motor_command_max_N": {
+        "value": 11.641750051936627,
+        "t_s": 0.0275
+      },
+      "motor_command_lag_N": {
+        "value": 6.763582620930009,
+        "t_s": 0.02
+      },
+      "joint_torque_abs_max_Nm": {
+        "value": 5.0,
+        "t_s": 0.0
+      },
+      "joint_velocity_abs_max_rad_s": {
+        "value": 6.737313704912145,
+        "t_s": 0.035
+      },
+      "base_attitude_deg": {
+        "value": 12.7016106197744,
+        "t_s": 10.9225
+      },
+      "base_pos_error_m": {
+        "value": 0.05802213278550659,
+        "t_s": 0.765
+      },
+      "base_y_abs_m": {
+        "value": 0.19942698630100417,
+        "t_s": 9.39
+      },
+      "wall_clearance_min_m": {
+        "value": 0.09789529508483286,
+        "t_s": 0.6575
+      },
+      "contact_normal_max_N": {
+        "value": 0.0,
+        "t_s": 0.0
+      },
+      "alloc_qp_residual": {
+        "value": 0.10660701043032057,
+        "t_s": 0.0275
+      }
+    },
+    "margins": {
+      "motor_min_margin_N": 0.36349734546815077,
+      "joint_torque_margin_Nm": 0.0,
+      "joint_velocity_hard_margin_rad_s": 1.262686295087855,
+      "attitude_hard_margin_deg": 2.2983893802256006,
+      "base_y_margin_m": 0.10057301369899582,
+      "wall_clearance_margin_m": 0.09289529508483285,
+      "contact_force_margin_N": 30.0,
+      "alloc_qp_margin": -0.10560701043032057
+    },
+    "violation_step_counts": {
+      "motor_bounds": 0,
+      "joint_torque": 0,
+      "joint_velocity_hard": 0,
+      "attitude_hard": 0,
+      "base_y": 0,
+      "wall_clearance": 0,
+      "base_contact": 0,
+      "l1_contact": 0,
+      "contact_force": 0,
+      "allocation": 11
+    },
+    "first_violations_s": {
+      "first_alloc_nonzero": 0.0175
+    },
+    "max_alloc_qp_residual": 0.10660701043032057,
+    "interpretation": "finite sample of the logged run; no finite-search infeasibility claim"
+  }
+}

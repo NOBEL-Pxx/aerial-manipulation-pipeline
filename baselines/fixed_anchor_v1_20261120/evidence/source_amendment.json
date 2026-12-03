@@ -1,0 +1,19 @@
+{
+  "reason": "Removed duplicate sample keyword from fixed_stop_anchor evidence call before either fixed-anchor case executed; no dynamics change",
+  "cases_using_source": [
+    "delay02_original",
+    "moving_anchor"
+  ],
+  "cases_using_source_fixed": [
+    "fixed_anchor",
+    "fixed_anchor_delay02"
+  ],
+  "hashes_source_fixed": {
+    "campus_inspection.py": "2981c799df35d4cf13a3186baa67f4a0e4d5067cee23738bd6b5cefd66df63dc",
+    "collision_probe.py": "748357cd71b2e6eafcb2b7d2761a492eaa4ef86d1aca872ee0c525f459ad3e61",
+    "guarded_inspection.py": "1e6c3a10fc13a3febe85b63bc3a39052320694e07af59347c31681818df26a10",
+    "guarded_inspection_select.py": "1121fa4af323b1cdf5d48c98665106cc36d0a055bf9340682e9bd14e9a3ccbf2",
+    "guarded_inspection_v2.py": "ada7f21a6eee58e347f6d30391cdf7f4a3186ff2b20cefe59d92aaceae933aca",
+    "teleop_m1.py": "dd480185e7c9669d7484ac31d856f65abac92cc0db8b9fdcde744dfaf1741832"
+  }
+}

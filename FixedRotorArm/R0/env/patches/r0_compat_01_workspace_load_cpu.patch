@@ -1,0 +1,13 @@
+﻿diff --git a/src/plan/traj_opt/include/neural_network/workspace_model.h b/src/plan/traj_opt/include/neural_network/workspace_model.h
+index 08bec48..e15ee2e 100644
+--- a/src/plan/traj_opt/include/neural_network/workspace_model.h
++++ b/src/plan/traj_opt/include/neural_network/workspace_model.h
+@@ -83,7 +83,7 @@ class WorkspaceMLP(nn.Module):
+       model = model.attr("to")(device);
+       py::object checkpoint = torch.attr("load")(
+           ros::package::getPath("traj_opt") + "/weights/workspace_probability_weight.pth",
+-          py::dict(py::arg("map_location") = device));
++          device);
+       model.attr("load_state_dict")(checkpoint);
+       model.attr("eval")();
+ 

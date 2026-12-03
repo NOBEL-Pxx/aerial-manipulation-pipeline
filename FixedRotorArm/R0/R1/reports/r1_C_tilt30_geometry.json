@@ -1,0 +1,196 @@
+{
+  "scene": "r1_C_tilt30",
+  "method_label": "C_ACTIVE_GENERATION",
+  "geometry": {
+    "polys": [
+      {
+        "poly": 0,
+        "chebyshev_margin_m": 0.8931661322423452,
+        "interior_point": [
+          -3.590968570764459,
+          -0.6011249081003345,
+          1.393166132242345
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 1,
+        "chebyshev_margin_m": 0.6731421378124739,
+        "interior_point": [
+          -1.8844522223782734,
+          -0.6953970133686478,
+          1.1731421378124738
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 2,
+        "chebyshev_margin_m": 0.6266073273659017,
+        "interior_point": [
+          0.9476514650881387,
+          -0.9064793126283821,
+          1.1266073273659014
+        ],
+        "nonempty": true
+      },
+      {
+        "poly": 3,
+        "chebyshev_margin_m": 0.8349887292396754,
+        "interior_point": [
+          2.748179581130297,
+          -0.6870236287551708,
+          1.3349887292396752
+        ],
+        "nonempty": true
+      }
+    ],
+    "adjacent_intersections": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "intersection_chebyshev_margin_m": 0.6731421378124739,
+        "nonempty_intersection": true
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "intersection_chebyshev_margin_m": 0.6172858641207044,
+        "nonempty_intersection": true
+      },
+      {
+        "pair": [
+          2,
+          3
+        ],
+        "intersection_chebyshev_margin_m": 0.6266073273659017,
+        "nonempty_intersection": true
+      }
+    ],
+    "target_margins_m": [
+      -1.0345536524901535,
+      -0.015230524730365236,
+      0.052099020682589925,
+      -0.25865584209122106
+    ],
+    "target_inside_polys": [
+      2
+    ],
+    "target_inside_any": true,
+    "waypoint_poly": 1,
+    "waypoint_target_margin_m": -0.015230524730365236,
+    "waypoint_chebyshev_margin_m": 0.6731421378124739,
+    "ellipsoid_checks": [
+      {
+        "poly": 0,
+        "center_inside": true,
+        "center_margin_m": 0.6625000000000001,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.260228,
+          0.260228,
+          0.260228
+        ],
+        "ellipsoid_surface_inside_poly": true,
+        "min_surface_margin_m": 0.4022720000000001
+      },
+      {
+        "poly": 1,
+        "center_inside": true,
+        "center_margin_m": 0.2394552972478261,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.22115759944213514,
+          0.48884561213992395,
+          0.48884678841794105
+        ],
+        "ellipsoid_surface_inside_poly": false,
+        "min_surface_margin_m": -0.02788099999999999
+      },
+      {
+        "poly": 2,
+        "center_inside": true,
+        "center_margin_m": 0.20007262920699803,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.039029,
+          0.039029,
+          0.039029
+        ],
+        "ellipsoid_surface_inside_poly": true,
+        "min_surface_margin_m": 0.16226578814491338
+      },
+      {
+        "poly": 3,
+        "center_inside": true,
+        "center_margin_m": 0.44499999999999995,
+        "C_symmetric": true,
+        "C_positive_definite": true,
+        "C_eigenvalues": [
+          0.744883,
+          0.744883,
+          0.744883
+        ],
+        "ellipsoid_surface_inside_poly": false,
+        "min_surface_margin_m": -0.299883
+      }
+    ],
+    "ellipsoid_data_consistent": true,
+    "trajectory_body_samples": 80000,
+    "trajectory_inside_sfc_union": true,
+    "trajectory_inside_fraction_pct": 100.0,
+    "trajectory_max_halfspace_violation_m": 0.0,
+    "manual_clip": {
+      "enabled": false,
+      "offset_below_target_m": null,
+      "outside_target": false,
+      "note": "B only: handcrafted tilted-plane clip; independent approximation, not authors' ablation."
+    }
+  },
+  "coverage": {
+    "target": [
+      0.0,
+      0.0,
+      0.6
+    ],
+    "radius_m": 0.5,
+    "grid": [
+      80,
+      80,
+      80
+    ],
+    "samples": 257776,
+    "free_space_definition": "0.5 m sphere; above fitted tilted desk surface; inside 0.6 x 0.6 m footprint; below-surface desk prism blocked",
+    "free_samples": 72366,
+    "free_fraction_of_sphere_pct": 28.073210849729996,
+    "all_free_samples": 198382,
+    "all_free_fraction_of_sphere_pct": 76.95906523493265,
+    "full_sfc_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "active_ids": [
+      1,
+      2
+    ],
+    "full_sfc_coverage_pct": 93.78161014841224,
+    "active_pair_coverage_pct": 93.73739048724539,
+    "full_sfc_coverage_all_free_pct": 68.17503604157635,
+    "active_pair_coverage_all_free_pct": 65.7791533506064,
+    "full_sfc_covered_free_samples": 67866,
+    "active_pair_covered_free_samples": 67834,
+    "surface_fit": {
+      "a": 0.5418498270070166,
+      "b": -4.316436097440146e-12,
+      "c": 0.5772761030850975
+    }
+  }
+}

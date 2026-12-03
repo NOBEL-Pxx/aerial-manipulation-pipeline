@@ -1,0 +1,43 @@
+{
+  "model": "/root/r2/ca/model/underactuated_arm.xml",
+  "nbody": 3,
+  "njnt": 2,
+  "nq": 8,
+  "nv": 7,
+  "total_mass_kg": 0.8280000000000001,
+  "base_body_mass_kg": 0.808,
+  "arm_body_mass_kg": 0.02,
+  "subtree_com_world": [
+    0.003683574879227053,
+    0.0,
+    0.9999999999999999
+  ],
+  "base_position_world": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "subtree_com_body_frame": [
+    0.003683574879227053,
+    0.0,
+    -1.1102230246251565e-16
+  ],
+  "analytic_com_body_frame": [
+    0.003683574879227053,
+    0.0,
+    0.0
+  ],
+  "com_error_m": 1.1102230246251565e-16,
+  "ee_site_id": 4,
+  "arm_joint_range_deg": [
+    -2.0943951023931953,
+    2.0943951023931953
+  ],
+  "free_fall_z_after_0p1s": 0.9504595000000001,
+  "free_fall_vz_after_0p1s": -0.9809999999999991,
+  "analytic_z_after_0p1s": 0.95095,
+  "analytic_vz_after_0p1s": -0.9810000000000001,
+  "free_fall_z_error_m": -0.0004904999999998383,
+  "free_fall_vz_error_m_per_s": 9.992007221626409e-16,
+  "all_finite": true
+}

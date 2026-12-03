@@ -1,0 +1,60 @@
+{
+ "pages": 24,
+ "bytes": 863822,
+ "words": 26901,
+ "abstract_words": 553,
+ "key_pages": {
+  "cube_not_centre": [
+   13
+  ],
+  "frame_counts": [
+   1,
+   14
+  ],
+  "cube_208": [
+   1,
+   13,
+   14,
+   18,
+   22
+  ],
+  "fallback_volume": [
+   22
+  ],
+  "fixture_volume": [
+   16
+  ],
+  "hold_match": [
+   1,
+   16
+  ],
+  "handover_73_7": [
+   1,
+   22
+  ],
+  "audit_principle": [
+   16
+  ],
+  "stop_withdrawn": [
+   15
+  ],
+  "strict_bootstrap": [
+   15
+  ]
+ },
+ "checks": {
+  "pages_24_or_less": true,
+  "abstract_under_600_words": true,
+  "abstract_has_volume_counts": true,
+  "cube_rule_defined": true,
+  "frame_volume_counts": true,
+  "fallback_volume_counts": true,
+  "hold_matched_baseline": true,
+  "handover_volume": true,
+  "audit_principle": true,
+  "stop_count_withdrawn": true,
+  "strict_bootstrap": true,
+  "stale_phrases_absent": true
+ },
+ "all_checks_pass": true
+}

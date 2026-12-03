@@ -1,0 +1,33 @@
+{
+  "stage": "P13_VALIDATION",
+  "PASS": true,
+  "checks": {
+    "required_files_present": true,
+    "json_parse_ok": true,
+    "model_sha_matches_task": true,
+    "p12_and_p11_hashes_unchanged": true,
+    "p131_c_revision_has_negative_integral": true,
+    "p132_status_relaxed": true,
+    "p133_constant_10_violation": true,
+    "p134_no_witness": true,
+    "p134_rows_14": true,
+    "p135_no_safe_recovery": true,
+    "acceptance_no_witness": true,
+    "acceptance_unresolved": true,
+    "acceptance_primary_unresolved": true,
+    "p134_gate_not_formal": true,
+    "validation_flag_consistent": true,
+    "certified_false": true,
+    "px4_native_false": true,
+    "report_mentions_limits": true
+  },
+  "missing": [],
+  "json_errors": {},
+  "frozen_hash_mismatch": [],
+  "model_sha256": "9ffc6e80b887cb579868b026e2b83414e2f9405ae7a171b3e5d6a8c0e5c24c1a",
+  "required_count": 15,
+  "present_count": 15,
+  "p13_rows": 14,
+  "p13_report_bytes": 9396,
+  "note": "Read-back validation only; it does not assert global physical infeasibility."
+}

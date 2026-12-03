@@ -1,0 +1,19 @@
+{
+  "completed": false,
+  "passed": false,
+  "fault": "task_timeout",
+  "contact_frames": 0,
+  "steps": 46800,
+  "native_impulse_contact_frames": 0,
+  "tracking_rms_m": 0.018789778588430592,
+  "tracking_max_m": 0.10145891893641758,
+  "final_error_m": 7.885072708129883,
+  "plans": 151,
+  "cloud_frames": 3900,
+  "photo_saved": true,
+  "handoffs": 1,
+  "scripted_handoff": false,
+  "physical_keyboard_acceptance": false,
+  "controller_ast_identical": true,
+  "stage": "inspection"
+}

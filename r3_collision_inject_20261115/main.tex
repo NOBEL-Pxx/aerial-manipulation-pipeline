@@ -1,0 +1,827 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{../results/r3_campus_switch/}}
+
+\linespread{0.94}
+\setlength{\textfloatsep}{2pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\begin{document}
+
+\title{\fontsize{17.2}{21}\selectfont
+Certifying the Motion, Not the Query:\\[2pt]
+Interval-Indexed Runtime Gating for Aerial Robots}
+% Submission note. The assigned Paper ID is appended to the last line of the title
+% after the OpenReview submission is created, per the RSS instructions; it does not
+% belong in the author block, and no submission-type line is added here.
+
+\author{\IEEEauthorblockN{Author Names Omitted for Anonymous Review}}
+
+\maketitle
+
+\begin{abstract}
+Runtime safety gates decide whether a robot may execute a leg, but they usually certify a proxy: a corridor, a stop sweep, or a geometric query at the current state. The motion actually authorized is a different object, on a map that ages. We introduce Motion-Certified Gating (MCG), which makes the action interval the unit of certification. A permit is a motion certificate $\langle \mathcal{M}_\tau, A_t, \mathcal{S}(A_t), [t,t+H], \tau_{\mathrm{obs}}, T_{\mathrm{eff}}, \pi_{\mathrm{fb}}\rangle$: the map prefix, the action actually to be executed, its swept body, the supporting observation time, the validity bound, and the fallback policy. A certificate is valid only when the swept action is contained in known-free space on that map prefix, the evidence remains valid through the horizon, and a refusal is discharged by a certified stop or transition. We show that stop-query clearance and exact geometric clearance are not motion certificates: each certifies a different object over a different interval.
+
+We instantiate MCG on a quadrotor with a manipulator and hold scene, seed, map, and controller fixed while changing only the checked object. Across 1{,}049 replayed queries, 532 lie outside authorization-horizon containment and 164 outside the stop query; 369 are stop-clear but horizon-refused. In the first object-level intervention, the block rule stops at 0.720\,m while the exact rule continues 24.525\,m; a permit at sample 450 whose stop query returns \textsc{clear} authorizes 13 subsequent frames in which the swept body intersects three unknown cubes, because its certificate interval starts 0.4\,s after the decision. A 119-permit ledger binds 2{,}737 executed frames; 12 are uncovered, all in the first interval. A dense swept-volume comparison gives 3.551\,mm and 24.439\,mm directed error, so seven shared cubes are not continuous containment. Eleven frozen map states spanning five cases reproduce both predicates in 11 of 11.
+
+The exact query costs 0.339\,ms and fits a 16.67\,ms step; the full decision block costs 168.6\,ms, so the certificate layer is realizable while end-to-end runtime assurance is not. MCG changes the question from ``is this query clear?'' to ``which motion does this permit authorize, on which map, for how long, and what discharges a refusal?''
+\end{abstract}
+
+\section{Introduction}
+
+A runtime safety gate is the last executable decision before a robot moves. The field has invested heavily in the pieces around it---planners that certify clearance against a static model, maps fused fast enough for onboard use, geometric checkers fast enough for the control loop---but not in the object the gate certifies. A gate is usually asked a narrower question than the one its answer implies: is a corridor clear, is a stop sweep free, is a geometric query at the current state empty? Each answer certifies a proxy. The vehicle executes a different object: a finite action interval, a swept body, on a map version that ages.
+
+Aerial inspection makes this gap concrete because obstacles appear after the map is built. An empty map can return \textsc{clear}; a three-metre probe can release a hundred-metre leg; a stop sweep computed from a look-ahead state can miss the motion that reaches it. These are not arithmetic errors. They are certificate errors: the checked object and the authorized object are different, and the interval, map prefix, or evidence age that would bind them is not written down. A gate can be numerically correct, fast, and still issue a permit for space it never checked.
+
+We introduce Motion-Certified Gating (MCG). The unit of certification is a \emph{motion certificate}, not a verdict. A permit is a tuple
+\[
+\Pi=\langle \mathcal{M}_\tau,\ A_t,\ \mathcal{S}(A_t),\ [t,t+H],\ \tau_{\mathrm{obs}},\ T_{\mathrm{eff}},\ \pi_{\mathrm{fb}}\rangle
+\]
+that names the map prefix in force at issue, the action actually to be executed, its swept body volume, the interval the permit authorizes, the observation time supporting it, the validity bound, and the fallback policy. A certificate is valid only when (C1) the swept action lies in known-free space on that map prefix, (C2) the evidence remains valid through the horizon, and (C3) a refusal or expiry is discharged by a certified stop or a certified transition. A stop sweep is a fallback object inside C3; it is never the permit test.
+
+MCG turns three common assumptions into design obligations. First, a query verdict is not a certificate: it has no interval, map prefix, or discharge condition until those fields are attached. Second, geometric exactness is not object correctness: an exact predicate applied to a stop sweep still certifies the sweep, not the action. Third, a certificate must be consumable: before each subtrajectory executes, the gate checks that the action is inside the certified interval, the map version has not changed, and the evidence has not expired. The method is deliberately conservative; the question is whether it can be evaluated fast enough and what it costs in task progress.
+
+Our contributions are:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{A formal motion certificate and contract.} Definition~1 makes the certificate a first-class object with a map prefix, action interval, swept body, evidence age, and fallback obligation. We state the three validity conditions (C1)--(C3), prove a no-self-falsification result for map-reading criteria, and show that three verdict values are necessary but not sufficient to express absence (Prop.~1, Thm.~1). The contract is the method; the mission is its instrument.
+\item \textbf{An interval-indexed certificate ledger.} Every issued permit is logged with its query state, checked cells and labels, map delta frame, authorized interval, executed frames, and coverage outcome. The ledger makes a permit auditable after execution and exposes permits whose checked object differs from the object executed. On the instantiated mission it records 119 permits, 2{,}737 executed frames, 12 uncovered frames, and 31 unknown cell-frames; only 1 of 119 issue states has body-unknown.
+\item \textbf{A six-field audit protocol.} Table~\ref{tab:audit} binds each safety check to the input state, the object actually checked, the claimed interval and map prefix, the returned verdict, and an independent execution test. The protocol is reusable across gates and is the paper's transferable verification contribution, not a checklist specific to this airframe.
+\item \textbf{A controlled instantiation with object-level interventions.} Holding scene, seed, map, and controller fixed, we replay 1{,}049 clear queries, separate 532 authorization-horizon refusals from 164 stop-query refusals, and find 369 queries that are stop-clear but horizon-refused. In the first object-level intervention, the block rule stops at 0.720\,m while the exact rule continues 24.525\,m; a permit at sample 450 whose stop query returns \textsc{clear} authorizes 13 subsequent frames in which the swept body intersects three unknown cubes. A geometry-only branch, a real future-state fallback, eleven frozen map states, and a dense swept-volume comparison test the certificate at the level of executed motion rather than at the level of a query.
+\item \textbf{A measured system boundary.} The exact query costs 0.339\,ms and fits a 16.67\,ms step; the complete decision block costs 168.6\,ms, of which sensing is 166.0\,ms. MCG is therefore realizable at the certificate layer but not yet end-to-end. We report this boundary as part of the method's requirement on perception, not as a claim of deployed runtime assurance.
+\end{itemize}
+
+\textbf{How the paper is organized.} Sec.~\ref{sec:criteria} fixes the three acceptance criteria and the objects they read. Sec.~\ref{sec:instantiate} introduces the controlled mission. Sec.~\ref{sec:results} reports the measured trajectory. Sec.~\ref{sec:motion} states the motion certificate and the interval ledger, and evaluates them on the recorded mission, including the sample-450 counterexample, the geometry-only branch, the future-state fallback, and the continuous-volume and timing audits. Sec.~\ref{sec:contract} gives the computable contract; Sec.~\ref{sec:limits} states what the instantiation does not establish. The method is general; the evidence is one simulator, one airframe, and one box.
+
+\textbf{Scope.} We do not propose a planner, detector, or controller. Planning, mapping, and control are inputs to the gate; the contribution is the acceptance object that binds them. Nor do we claim a certified autonomous mission: the strict gate still makes zero task progress, and no fallback in the record reaches a certified terminal set. What we claim is narrower and testable: a runtime gate should certify the motion it authorizes, and when it does not, the mismatch is measurable, reproducible, and repairable at the level of the certificate rather than at the level of the verdict.
+
+\subsection*{Related work}
+
+\textbf{Making the representation better.} OctoMap established probabilistic occupancy with an explicit unknown state~\cite{octomap}; Voxblox made incremental distance fields fast enough for onboard use~\cite{voxblox}; receding-horizon planners consume such maps to guarantee clearance along a path~\cite{bircher}; RialTo rebuilds the scene as a digital twin from a handful of scans~\cite{rialto}. All raise the quality of $P$'s input, none changes what it returns when that input is empty, and refresh helps only objects that were there to be scanned.
+
+\textbf{Making the check faster and tighter.} Collision-affording point trees answer exact nearest-neighbour queries against raw point clouds in nanoseconds~\cite{capt}; MPCC++ folds a track constraint into the cost and flies at over 80\,km/h with no gate crashes~\cite{mpcc}. Both inherit the assumption CAPT states openly---all obstacle geometry and positions known~\cite{capt}. Our instantiation tests this assumption.
+
+\textbf{Making the map honest about its own error.} Closest to this is certifiably-correct mapping~\cite{certifiable}, which partitions the world into free, occupied and unknown and deflates the free set under odometry error so the claimed-safe region stays provably inside the truly free one. That repairs error \emph{within} a map; we address objects \emph{absent from} it, and the instantiation shows the free set itself asserting what is not there.
+
+\textbf{Learning around the map.} RAPID folds perception, mapping and planning into one inverse-RL policy flown at 8.8\,m/s~\cite{rapid}, and a learned forward-dynamics model replaces the explicit map~\cite{pfd}; neither answers what its implicit model never contained.
+
+\textbf{Independence and perimeter defence.} Runtime assurance interposes a checker between controller and actuators, on the premise that a checker sharing the controller's assumptions detects nothing~\cite{shielding}. ViSafe shows the strong alternative---vision-only detect-and-avoid with runtime guarantees at 144\,km/h closing~\cite{visafe}---but requires perception \emph{present}, which is what our sample lacks; the safety filters of~\cite{poisson,latent} draw their set from a map and inherit its silence. Kunapuli \emph{et al.}~\cite{leveling} show the perceived gap between learned and classical controllers shrinks once the comparison is symmetric; ours is run under that discipline---one trajectory set, one engine, one metric, one variable.
+
+\section{Three Criteria and the Objects They Certify}
+\label{sec:criteria}
+
+We consider three criteria, $P$ (perception), $G$ (geometry), $C$ (contact). Each takes a trajectory $\mathbf{x}(t)$ and returns a verdict in $\{\textsc{clear},\textsc{blocked},\textsc{undecidable}\}$.
+
+\subsection{Perception voxels ($P$)}
+
+The vehicle fuses depth into a voxel map partitioned into occupied $\mathcal{O}$, known-free $\mathcal{F}$, and unobserved $\mathcal{U}$. For a planned segment, $P$ samples points along it and asks whether any falls within a tube of radius $r$ around an occupied voxel. The rule this paper specifies is \textsc{blocked} if an occupied voxel lies inside the tube, \textsc{clear} only if the tube is entirely covered by $\mathcal{F}$, \textsc{undecidable} otherwise. The gate flown relaxes it: \textsc{undecidable} below $C_{\min}=0.40$ of tube cells known, \textsc{blocked} below $M_{\min}=1.0$\,m of clearance, \textsc{clear} otherwise---so a tube three-fifths unobserved can be cleared, which the rule forbids. Sec.~\ref{sec:silence} reports what that relaxation costs.
+
+Two scopes of ``clearance'' must be kept apart. \emph{Local} clearance attaches to one queried segment---its tube covered and empty; \emph{path} clearance to the whole leg a gate releases. The gate flown does not conjoin local verdicts: it probes coverage over 3\,m and takes clearance over the whole leg, both from one map, so its two terms audit different distances (Sec.~\ref{sec:silence}).
+
+The critical property is that $P$'s answer is a function of $\mathcal{O}$, and $\mathcal{O}$ is empty when nothing has been observed: zero occupied voxels yields \textsc{clear} or \textsc{undecidable}, never \textsc{blocked}. \emph{An empty map is not evidence of an empty world.}
+
+\subsection{Static-asset geometry ($G$)}
+
+$G$ loads the site asset, takes an axis-aligned box per prim, and computes the minimum distance $d$ from the trajectory to each box, with a KD-tree over mesh vertices for shapes whose boxes are uninformative---thin shells, foliage, poles. Three quantities must be kept apart: conflating them is how a numerically correct computation returns a wrong verdict. The \emph{distance} $d$ is a property of the trajectory and the map alone. The \emph{criterion} turns $d$ into a verdict through a contact radius, \textsc{blocked} iff $d<r$, with $r$ the body's reach towards the surface struck---direction-dependent, measured by contact rather than derived (Sec.~\ref{sec:results}). The \emph{threshold} $\theta$ is a separate safety margin, so the gate flown is $d<\theta$ for $\theta\ge r$. Writing it as ``does the centre enter the box'' is $r=0$, silent on every contact of this kind.
+
+$G$'s input domain is the asset file, and any object created after that file was authored is, from $G$'s perspective, not merely distant but \emph{nonexistent}---reported as clearance, not as uncertainty.
+
+\subsection{Contact ($C$)}
+
+$C$ reads physics-engine contact sensors and integrates net normal force over the vehicle body and its manipulator: \textsc{blocked} if any contact exceeds a noise floor, \textsc{clear} otherwise. Its input domain is the physical world, the only one of the three that is not a representation. Its cost is latency---it can only report a collision already begun---and that makes it something other than a gate: $C$ labels a trajectory already flown where $G$ and $P$ predict one not yet flown.
+
+Comparing the three therefore compares a ground-truth label with two predictions, a difference in task and not only in accuracy; what $C$ uniquely provides is the reference the other two are scored against.
+
+\subsection{When can a criterion be falsified?}
+\label{sec:formal}
+
+A criterion reads a map, not the world, so it can be \emph{incomplete}---space no sensor has labelled---or \emph{wrong}, space it calls free that is occupied, and the two are disjoint: coverage addresses only the first, so a map may be total and still assert freedom over what is there. Two results follow, stated and proved in App.~\ref{app:formal}: a criterion reading a map cannot falsify that map, whatever verdict set it uses (Prop.~1 in the appendix), and three values make absence reportable without making a wrong map safe (Thm.~1 there). Both are statements about what a verdict set can express, not about what a vehicle does; the operational statement is the contract of Sec.~\ref{sec:contract}.
+
+The three criteria do not degrade independently. A verdict can be exact on its input and still certify the wrong object, because $\mathcal{U}\cup E_{FO}$ is non-empty, because two criteria were never given the world, and because the one that was given it cannot report a gap before contact.
+
+\section{Controlled Instantiation: One Mission, One Variable}
+\label{sec:instantiate}
+
+\subsection{Platform and scene}
+
+Simulation runs in Isaac Sim 6.2 with Isaac Lab 3.0~\cite{isaacsim,isaaclab}. The site is a 9.17\,MB USD campus asset of 256 prims---buildings, trees, lamps, a running track---and the vehicle is a quadrotor with a six-axis manipulator, flying a pre-planned 318\,m route at 8.0\,m altitude.
+
+\subsection{Localization and sensing assumptions}
+\label{sec:sensing}
+
+Pose in these runs is simulator ground truth, not an estimate: no state estimator sits in the loop, so no drift, no scale ambiguity and no localization error can enter the numbers reported here. This is an assumption and it is load-bearing---the contact geometry is computed from a pose that was handed over rather than inferred. A real vehicle would use visual-inertial odometry of the ORB-SLAM3 or VINS-Mono kind~\cite{orbslam3,vinsmono}---cheap, light and low-power, which is what small platforms fly; LiDAR's mass and power are the wrong shape for this airframe, GNSS is excluded indoors between buildings, and motion capture is a reference, never an onboard sensor. An estimator would put the gate's inputs and the contact geometry on the same noisy source, and the millimetre-scale radius interval of Sec.~\ref{sec:validity} would then have to be read against drift over a 100\,m leg.
+
+Sensing, separately, played no part in any verdict reported here. Perception is disabled in the no-sensor run ($\mathrm{S2}$), so no depth frame and no detector output ever reached the gate; the evidence layer analysed in this paper is the asset geometry plus the occupancy map the stage writes, and the obstacle is discovered by being carved into that map rather than by being seen. Visual detection of an unmodelled obstacle is therefore out of scope, and the 233 incorrectly free cells are a property of the mapping interface, not of a detector. A camera-based detector would change the first term of the contract in Sec.~\ref{sec:contract} and not the other two.
+
+\subsection{The injected obstacle}
+
+The barrier is created \emph{after} route planning, at runtime, as a unit cube scaled to $5\times5\times8$\,m, centred 28.0\,m along the route at $[7.529,-26.969,8.000]$. Its vertical extent $z\in[4.0,12.0]$ brackets the cruise altitude exactly: it sits in the path, in the physics scene---and in no USD asset, box $G$ can see, or KD-tree vertex.
+
+Not adversarial: the ordinary case of a site that changed after the map was made---new construction, a parked vehicle, a scaffold.
+
+\subsection{Two conditions, one variable, one instrumentation}
+
+Two missions start from identical state, gains, seed and jitter. \textbf{Perception off} ($\mathrm{S2}$) fuses no depth and flies the planned route exactly; \textbf{perception on} ($\mathrm{run10}$, $\mathrm{S2b}$) runs the full pipeline including the gate, which may halt or replan. Asset, route, controller, barrier and timestep are bit-identical: the missions differ in one boolean.
+
+$G$ is evaluated twice on the same trajectory: against the asset alone (condition $A$) and with the barrier's box supplied ($A^+$); the difference isolates the input domain. Contact is recorded by two sensors at 60\,Hz.
+
+\section{Controlled Evaluation of the Three Criteria}\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.345\textwidth]{fig2_three_verdicts.pdf}
+\caption{One operating point, three readings. (a) Where the route does approach an asset: B0036, $24\times15.5\times16$\,m, turned back from at 9.010\,m---$G$'s gap (blue: perception off; dashed: on). (b) The box mouth at contact: 0.2505\,m, no asset within 131\,m. (c) At frame 2205 $P$ returns \textsc{undecidable}, $G$ \textsc{clear}, and only $C$ reads the world---after contact.}
+\label{fig:verdicts}
+\end{figure*}
+
+\subsection{The recorded trajectory reaches the barrier}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{One criterion, two input domains, one trajectory. $d$ is the minimum centre-to-face distance over the whole flight; the gap subtracts the measured contact reach $r$ (0.2505\,m head-on, 0.3094\,m diagonal); the verdict follows from the sign.}
+\label{tab:attrib}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Input & $d$ & $d-r$ & Verdict \\
+\midrule
+$A$      & asset prims       & 9.010\,m  & $+8.70$\,m & \textsc{clear} \\
+$A^+$    & $A$ + barrier     & 0.2505\,m & $-0.058$\,m & \textsc{blocked} \\
+Internal & physics engine    & 0.2502\,m & ---        & contact \\
+\midrule
+\multicolumn{2}{@{}l}{$|A^+ - \text{internal}|$} & \multicolumn{3}{l}{0.0003\,m} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With perception disabled the vehicle reaches the barrier and does not stop: contact at frame 2205, body at $[8.763,-24.218,8.031]$, 0.2505\,m outside the $y^+$ face; peak 133.7\,N, persisting 202 frames (3.37\,s) as it slides along the face, decaying to 3.7\,N---200 logged events.
+
+This is a glancing contact, not a head-on stop: the centre never enters the box, so a criterion that tests only the centre stays silent while the collision happens at the body surface---and the mission still completes, reports \texttt{reached} with 0.048\,m error, and fails acceptance.
+
+One detail matters later: clearance bottoms out at 0.2502\,m measured and 0.2505\,m commanded at first contact---closest approach and collision are the same instant, the surface gap zero because the centre stops exactly one body-reach outside. That reach is not one number: the diagonal approach (Table~\ref{tab:placement}, $+4.0$\,m) first contacts at 0.3094\,m, again at zero gap, so a single radius of 0.25\,m is a lower bound---conservative by 59\,mm head-on, exact only on the diagonal it was measured on.
+
+One number was measured rather than derived: $r$. The asset carries one collision primitive, a cube of half-extent $a=0.25$\,m at the body centre---the arm's collision subtree never fires, all 200 events being body contacts. Level, it reaches $a\sqrt2=0.3536$\,m; under a single tilt $\alpha$ the horizontal reach is $a\sqrt{1+(\cos\alpha+\sin\alpha)^2}$, giving 0.4158\,m at $25^\circ$ and the saturating diagonal $a\sqrt3=0.4330$\,m at $45^\circ$. The measured 0.2505--0.3094\,m therefore samples a body extending to 0.4330\,m, and $r$ is the reach on the headings flown, 124\,mm inside that bound; the worst case would make each head-on reading conservative by 183\,mm instead of 59\,mm.
+
+Angle changes the cost, not the verdict: $0^\circ$, $30^\circ$, $45^\circ$ and $60^\circ$ stay within 0.250--0.257\,m while peak force spans 51.9--133.7\,N; a fifth ($15^\circ$) timed out.
+
+Where the box sits does not matter (Table~\ref{tab:placement}). A barrier at 16, 20, 24, 28 and 34\,m along the route, and shifted $-2.0$, $+2.0$, $+4.0$\,m sideways, reproduces 0.250\,m and 200 contacts in seven of eight cases; at $+4.0$\,m contact moves out to 0.309\,m---the diagonal reach, at the same zero surface gap---and the vehicle still contacts. Across the eight runs peak force spans 35.7--147.7\,N, a fourfold range, while the centre distance moves by 0.06\,m: the outcome turns on whether the box covers the corridor, not where in it it sits.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Placement sweep, condition $A^+$, offsets relative to the nominal 28\,m. Every run contacts at zero surface gap. The centre distance moves only when the approach turns diagonal. Force is what varies.}
+\label{tab:placement}
+\setlength{\tabcolsep}{3.2pt}
+\footnotesize
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+\multicolumn{2}{c}{Barrier offset} & \multicolumn{3}{c}{Outcome} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-5}
+$\Delta s$ (m) & $\Delta y$ (m) & $d$ (m) & peak (N) & events \\
+\midrule
+$-12$   & $0$    & 0.2499 & 143.8 & 200 \\
+$-8$    & $0$    & 0.2500 & 145.7 & 200 \\
+$-4$    & $0$    & 0.2500 & 141.6 & 200 \\
+$0$     & $0$    & 0.2502 & 133.7 & 200 \\
+$+6$    & $0$    & 0.2500 & 134.3 & 200 \\
+$0$     & $-2.0$ & 0.2500 & 116.8 & 200 \\
+$0$     & $+2.0$ & 0.2500 & 147.7 & 200 \\
+$0$     & $+4.0$ & 0.3094 & 35.7  & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corridor does not matter either. The same box on four facades---routes of 150 to 164\,m, altitudes 8, 11, 8 and 10\,m---gives 0.2499, 0.2499, 0.2500 and 0.2502\,m, with 200 contacts in all four: a 0.3\,mm spread across scenarios sharing no trajectory; one of the four then hit its time limit.
+
+\subsection{Two criteria return \textsc{clear} at that instant}
+
+Fig.~\ref{fig:verdicts} gives the three readings at once---the asset gap, the box mouth, and each criterion at frame 2205; Fig.~\ref{fig:vehicle} the platform and scene, Fig.~\ref{fig:airframe} the airframe with the injected box in view.
+
+$G$'s answer is not careless: at the contact frame its nearest asset is 131\,m away, true of the world it was handed---no building stands that near. Where the route does pass close to one it measures accurately, 9.010\,m at the closest approach and 3.10\,m to the nearest of 71{,}988 mesh vertices; every quantity is correct, and describes a world in which the barrier does not exist.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\columnwidth]{fig5_vehicle.pdf}
+\caption{The vehicle and the scene. (a) The quadrotor and its
+contact-measured reach: $r=0.2505$\,m towards the face struck head-on (solid),
+rising to 0.3094\,m on a diagonal approach (dashed), the band between them the
+reach that approach angle buys; the two dotted circles are the geometric
+envelope of the $0.25$\,m proxy cube, $0.4158$\,m at a single-axis tilt of
+$25^\circ$ and $0.4330$\,m at $45^\circ$, where it saturates. $r$ is a property of the airframe, fixed once
+and applied identically to $A$ and $A^+$; neither $G$ nor $P$ observes it, only
+$C$ reports it. (b) The campus in Isaac Sim,
+B0036 among 256 building boxes. (c) The arm mounted below the airframe, seen
+from the belly camera in the grasp trials; it never enters the collision
+experiment.}
+\label{fig:vehicle}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.33\columnwidth]{fig7_airframe.jpg}
+\caption{The airframe in flight. A quadrotor carrying the SO-101 arm on a
+downward yaw mount, on the injected mission; the injected box enters the
+frame at the right edge. The arm rides the airframe but takes no part in
+the collision measurement.}
+\label{fig:airframe}
+\end{figure}
+
+$P$'s answer is of a different kind. With perception disabled $\mathcal{O}$ and $\mathcal{F}$ are both empty, so the only verdict available is \textsc{undecidable}---an empty map, treated as unconstraining.
+
+The converse holds too: perception on with nothing to see leaves the map empty---four barrier-free runs on four facades, no positive verdict, coverage zero on every segment, four forced decisions each while the mission ran on. Zero unfounded alarms, and a statement about silence rather than discrimination.
+
+\subsection{Substitution isolates the checked object}
+
+The natural reading of the last two subsections is ``the criteria are unreliable''; we tested it by adding the box to $G$'s input alone. Table~\ref{tab:attrib} gives the result. The distance is 0.2505\,m against the simulator's own 0.2502\,m, both consuming the same box definition---consistency between two implementations, not independent proof of the geometry---and the same criterion, at one threshold, reads \textsc{clear} on $A$ and \textsc{blocked} on $A^+$ for the same trajectory. Both rows use one radius, $r=0.3094$\,m, so they differ only in which obstacles are in the map; the 0.25\,m the gate was configured with is the lower bound of Fig.~\ref{fig:vehicle}(a), where the diagonal case is unprotected. With $r$ measured the distance is sub-millimetre accurate, but 0.3094\,m is measured after the fact against 0.25\,m deployed, so part of the miss is geometry: held to one radius, the whole difference between $A$ and $A^+$ is which objects were listed.
+
+\subsection{Perception avoids the barrier by consuming the same map}
+
+With perception enabled the vehicle does not collide: the gate evaluates the takeoff point as \textsc{blocked} before it moves (coverage 0.449, predicted clearance 0.680\,m, under the 1.0\,m threshold), the planner re-routes, and the barrier is passed with 3.42\,m and zero contacts. That \textsc{blocked} sits 28\,m short of the barrier and is computed from the same occupancy memory $P$ reads, so the run shows a gate acting on its own input, not this object detected---$P$ is not an independent judge that agrees but the controller's input reported twice, as Prop.~1 predicts. The bypass is then the gate's own output, honoured, not an override; overridden, the geometry is $S2$'s by construction. Speech and silence are one failure: both read downstream as permission unless the disposition of \textsc{blocked} is audited.
+
+\subsection{Thresholds do not add evidence}
+\label{sec:threshold}
+
+Sweeping the threshold over the same trajectory in $A^+$ (geometry complete) locates the two boundaries bracketing the interval in which the threshold could have helped: no alarm at 0.25\,m, four frames of lead at 0.31\,m, fifty at 1.00\,m, and a false alarm on $A$ only at 9.02\,m, 10{,}729 frames in.
+
+Frames are read from the trajectory, not its storage index---a 231-frame offset that shifts every alarm row when the index is taken from storage.
+Both boundaries are physical. The lower is the reach itself: below $\theta=0.2505$\,m the criterion never fires, on this trajectory or any other; between 0.2505 and 0.3094\,m it fires on this approach and stays blind to the diagonal; above 0.3094\,m it is sound for every approach measured. The upper is where a flight that touched nothing is forbidden---3.42\,m with the barrier listed, 9.01\,m without it, the row at which $A$ alarms at frame 10{,}729. Within the window the sweep moves \emph{when} the criterion fires, never \emph{what} it can see (50 frames at the setting flown)---had the barrier been in the set at all. Tuning buys warning only by forbidding the safe mission first, leaves $E_{FO}$ untouched, and this barrier lies outside $\mathcal{M}_G$ at every $\theta$ in the window.
+
+\subsection{Reproducibility}\label{sec:repro}
+
+Six independent launches produced byte-identical trajectory, contact log and mission summary (SHA-256 prefixes \texttt{2bea05d5}, \texttt{80f06a02}, \texttt{463552a5}): a negative sample that cannot be recomputed is not evidence, and fresh-process repeats reproduce a cell field for field. The apparatus is two Python files (686 and 2{,}198 lines) driving the simulator at a fixed playback rate, with placement, the non-returning collider, band and gate as switches on one runner; every query appends its tube counts, coverage, clearance, verdict and position, so numbers are read from the log. Recomputation by a third party needs more than a hash: the asset, the barrier parameters and the per-query log travel with the manuscript. A second engine receives the same state over UDP at 20\,Hz and renders the same GLB asset: at frame 2356, inside the contact interval, it reported 0 mapped cells for a body at $[9.302,-24.187,8.032]$ with 1\,ms state age---the same proposition in another codebase.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.335\textwidth]{fig4_clearance_timeline.pdf}
+\caption{(a) Centre clearance over the mission, logarithmic, $M_{\min}$ shaded. (b) Impact window: clearance and force, 133.7\,N at contact, decaying to 3.7\,N. (c) Gate decisions over six runs, coverage against verdict: below 0.40 all 19 are \textsc{undecidable}, above it 16 \textsc{clear} and 3 \textsc{blocked}; the ring marks the query that released the fatal leg.}
+\label{fig:timeline}
+\end{figure*}
+
+\section{Motion Certificates: Contract, Ledger, and Discharge}
+\label{sec:motion}
+
+\textbf{Definition 1 (motion certificate).}\label{def:contract} A motion certificate for an action interval $[t,t+H]$ is a tuple
+\[
+\Pi=\langle \mathcal{M}_\tau,\ A_t,\ \mathcal{S}(A_t),\ [t,t+H],\ \tau_{\mathrm{obs}},\ T_{\mathrm{eff}},\ \pi_{\mathrm{fb}}\rangle
+\]
+naming the map prefix in force at issue, the action actually to be executed, its swept body volume, the interval the permit authorizes, the observation time supporting it, the validity bound, and the fallback policy. It is \emph{valid} on $\mathcal{M}_\tau$ if three obligations hold: \emph{containment}, $\mathcal{S}(A_t)\subseteq F_{\mathrm{cert}}(\mathcal{M}_\tau)$; \emph{validity}, the evidence is still valid on $[t,t+H]$---observed there, not contradicted since, and re-established at least as often as the scene can change under it; and \emph{fallback}, where evidence is missing or contradicted, the motion entered is itself certified and the recursion terminates---a set $T$ of states certified a priori, held for a bounded time with an independent guarantee, is reached in finitely many steps. A stop sweep is a fallback object inside the third obligation, never the permit test. The tuple is the method's unit: every experiment below changes exactly one field---the checked object, its interval, its map prefix, or its discharge---while the others are held fixed. These are obligations on evidence, and they carry no safety content without the premise they cannot supply: $F_{\mathrm{cert}}(\mathcal{M}_s)\subseteq\mathcal{F}_{\mathcal{W}}(s)$ for every $s\in[t,t+H]$, that what the map calls free is free at the time it is flown. The obligation is on the world, not the map: a static capture meets it only if nothing enters $F_{\mathrm{cert}}$ inside the horizon, which no evidence here supplies, and a scene can be sound at $t$ and stale at $t+H$ without a contradicting observation. Given that premise the three imply soundness on the covered region; without it a fully covered tube in a falsely free region satisfies all three and collides (Sec.~\ref{sec:silence}). Conversely a permit can be physically safe and fail containment on a genuinely empty but unobserved leg, so the obligations are sufficient jointly with map soundness and necessary for nothing. The gate flown fails containment outright: a $3$\,m tube certified a $100$\,m leg for $27$\,s. It is not shown to fail validity---no bound was written down, so on an unchanged scene the evidence stayed usable, and a missing bound is an unverified risk rather than a demonstrated expiry. Its fallback is uncertified and removes the checker instead of reaching a certified state. The grid asks whether the three are interchangeable or ordered.
+
+A motion certificate is built before a verdict is consumed. The gate constructs the action $A_t$ for the next control interval, computes its swept body $\mathcal{S}(A_t)$, queries the map prefix $\mathcal{M}_\tau$ for that object, and binds the tuple of Definition~\ref{def:contract}; only then may it consume the certificate. A stop sweep enters at the discharge step, not at the query step. The subsections below instantiate this order on the recorded mission: first a certificate whose map is wrong, then the contract evaluated on a grid, then the ledger that binds permits to executed frames, and finally the continuous-volume and timing audits. Two experiments differ in one variable each---whether perception runs, and whether its map is correct---and the second refuses part of the blame, since the release survives the map being corrected; it shows the blind spot as a certificate rather than absence, so we take it first. What remains is not a reading of the map but a policy on top of it, which Sec.~\ref{sec:grid} flies as a grid.
+
+\subsection{A certificate whose map is wrong}
+\label{sec:silence}
+
+
+The blind spot appeared above as absence---an empty map, no verdict, a forced decision; it can also appear as an unsound certificate, which a three-valued rule does not cover, because the map is not silent but wrong. An obstacle that returns no depth does not occlude---the beam passes through it and returns from the building behind---so the writer, marking every cell along a ray up to the returned range free, carves the box free in one pass. Of 539 voxel centres inside it, 233 are known-free, none occupied: the map does not stay silent about the box, it asserts the box is empty. A box-level count cannot say whether the released leg was entitled to \textsc{clear}, so every query was logged with its tube: the leg ending at 0.25\,m was queried 144 times and never refused, 143 after the airframe reached the box, the one before it---frame 588, 26.9\,s early---releasing it. No query asked about a tube containing the box: the probe is 3\,m and the box was never in it. Its tube holds 78 cell centres---six cross-sections of thirteen lattice offsets inside $r=1.5$\,m---32 known-free, none occupied, 46 unobserved; coverage 0.4103, the lowest of the 144 (Fig.~\ref{fig:falsefree}). The probe is local and the certificate is not: at that query the airframe stood $[0.20,-0.36,7.97]$---99\,mm off the un-jittered family at the same sample---24.6\,m from the box face, and what certified the leg was the clearance term over its whole length on the same map: 7.971\,m forecast against 0.251\,m flown. Which error released it was then tested by ablation: restoring those 233 cells to $\bot$ and changing nothing else leaves the verdict \textsc{clear}, and cannot do otherwise: every tube cell lies within 4.2\,m of the query point and the nearest is 20.4\,m from the box, so the tube still reads 32/0/46, coverage 0.4103, the leg term 7.971\,m, and at $\theta=1.00$ the same tube is still \textsc{undecidable}. The wrong label did not release this leg; the absence of an occupied cell in everything queried did, and so did a 3\,m window certifying a 100\,m leg. The label matters one step later, making a tube lying over the box read \textsc{clear} rather than \textsc{undecidable}---and that tube is the one this pipeline cannot produce (Sec.~\ref{sec:limits}).
+
+Three mechanisms are at work, and the ablation removes one from the causal path: \emph{a map that asserts} (233 known-free cells inside the box, exonerated for this release), \emph{a certificate narrower than its action} (coverage over 3\,m releasing a leg of 100\,m and 27\,s, re-certified nowhere), and \emph{a fallback that trades the checker for the mission} (the fourth consecutive no-verdict disables the gate for the remainder). Which of the last two decides is not something more logging can settle, so the next section intervenes on each.
+
+Nothing raised an alarm: $G$ returned 131\,m, the empty map left $P$ unconstraining, and only the physics engine rejected the mission. A wrong \textsc{blocked} is investigated that afternoon; a wrong \textsc{clear} surfaces when the airframe does.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.35\columnwidth]{fig8_falsefree.pdf}
+\caption{All 144 queries of the unsound-certificate run. (a) Tube coverage: median 0.68, 50 fully covered, 94 with unobserved cells, none below the 0.40 flown; the release query sits at 0.41. (b) Composition, sorted by coverage: no occupied cell anywhere. (c) The release tube cell by cell: 32 known-free, 46 never returned on, none occupied.}
+\label{fig:falsefree}
+\end{figure}
+
+Four runs complete a $2\times2$ over depth return and map band. With depth present the mission passes at 3.42\,m whichever band: the band alone neither hurts nor helps. Without depth at $\pm3$\,m the map stays empty, no verdict issued, four decisions forced, and it collides on absence; at $\pm20$\,m it is certified and crossed at 0.25\,m---only where both hold. Fail-closed was then flown at both thresholds, and halts at the first decision it cannot judge---frame 537, $[0.06,-0.06,7.97]$, 24.9\,m short, no contact, no inspection---at $\theta=0.40$ and 1.00 alike. Flying the threshold is no better an operative variable: at 1.00 no leg is ever \textsc{clear} and the gate disables itself, the rest flown unguarded into the box at 0.2499\,m; 0.42--1.00 were not flown, and replay alone turns 1 to 94 of the 144 queries \textsc{undecidable}. The number changes what the gate says, the policy whether the mission exists; neither repairs the map.
+
+Four schedules are easy to conflate, and only the first is a rate: the 0.4\,s check cadence; the once-per-leg certification, aimed at the next waypoint with more than 2\,m to run; a verdict's validity, to the end of that leg; and the distance it authorises, that leg. The failure counter rides on the second: if coverage stays under $C_{\min}$ after turning $\pm60^\circ$/$\pm120^\circ$ in place and advancing 1.5\,m, a forced decision is issued and the streak increments, resetting only at a waypoint; the fourth returns \emph{degraded} and the caller switches the checker off. Nothing independent takes over---the only guard left asks the same memory whether four cells lie in a 20\,m cone ahead, and it lives inside the gate, so switching the gate off switches it off too.
+
+
+\subsection{The grid: which criterion answers}
+\label{sec:grid}
+
+
+
+Eight missions resolve that. Holding scene, seed and barrier fixed, three binary factors are flown: the certified space (a 3\,m tube, or the whole leg); re-certification (every 0.4\,s tick, or once per leg); and the response to a no-verdict (stop the mission, or disable the checker as deployed). Table~\ref{tab:grid} is the result.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.62}
+\caption{The $2\times2\times2$ grid: one flown mission per cell, same barrier, seed and route. \emph{Stop} halts on the first no-verdict; \emph{disable} is deployed. Outcome is a halt or a pass with terminal mission error; $d$ is the minimum centre-to-box distance.}
+\label{tab:grid}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Scope & Revoke & Fallback & Outcome & $d$ (m) & Contact \\
+\midrule
+3\,m & tick & stop    & halt        & 24.915 & 0   \\
+3\,m & tick & disable & pass, 0.049 & 0.250  & 200 \\
+3\,m & leg  & stop    & halt        & 24.915 & 0   \\
+3\,m & leg  & disable & pass, 0.048 & 0.250  & 200 \\
+leg  & tick & stop    & halt        & 24.915 & 0   \\
+leg  & tick & disable & pass, 0.048 & 0.250  & 200 \\
+leg  & leg  & stop    & halt        & 24.915 & 0   \\
+leg  & leg  & disable & pass, 0.048 & 0.250  & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fallback masks the other two, and outcome has to be read as three variables. Completion: four stopping cells end identically---halt at 24.915\,m, no inspection, one forced decision each---and four disabling cells finish the inspection. Margin: the disabling cells pass the box at 0.2499 to 0.2501\,m \emph{centre} distance against a body reach of 0.2505\,m, i.e.\ a signed surface gap of $-0.6$ to $-0.4$\,mm, inside the envelope on every run, not one clean pass and three grazes. Physics contact: 200 events in every disabling cell, two at 130.8\,N and two at 142.6\,N, at a closest approach on one face, $0$\,mm in the normal and 23\,mm along it---so the single radius is a measurement on one geometry, not an extrapolation across four. Knowing that, the cell outcomes separate on the fallback alone, but the separation is an artefact of both branches: the stopping cells end before the certified space is exercised past its first leg, and the disabling cells lose the checker those two factors act through. On scope and re-certification the grid is therefore uninformative, and says so.
+
+The trigger events are what remains to be read, and they do not separate either. Widening the certified space to the whole leg is the strict reading of the criterion defined in App.~\ref{app:formal}: those two cells issue no \textsc{clear} at all---one no-verdict, four forced decisions---and the response to a no-verdict is what disables the gate, so the mission reaches the same 0.250\,m pass, inspection complete to 0.048\,m. Holding a booked certificate to the leg's end reproduces 0.250 exactly. On this grid the two factors change which event triggers the fallback, not the outcome: the release is a composition whose last term is decisive, the first two its trigger.
+
+\input{add_identify.tex}
+
+\subsection{Expiry and self-removal are different objects}
+\label{sec:validity}
+
+Validity cannot be varied while the certificate is, so it is tested separately. The box is created \emph{inert}---in the stage, not colliding, not returning depth---and activated only when the aircraft stands 11.99\,m from its face, after the unsensed leg has been certified at coverage 0.4103. Activation is a sensor change we cannot hide: the same tick makes the box depth-visible, so in these runs the obstacle does enter the map, 0.15\,m of travel later at 11.84\,m. The pass is therefore attributable to a live checker reading mapped cells, and that is its limit: it tests a box that becomes observable (Sec.~\ref{sec:silence}). Three configurations were flown.
+
+Per tick with the deployed fallback, the gate had already degraded at segment 405, at $[1.0,-2.66,7.97]$---22\,m from the box face, ten metres of route before the arm---so when the box arms no verdict is ever formed about it and the mission completes at 0.2501\,m. Per tick with \emph{stop}, the mission ends on the first no-verdict 24.9\,m short and never reaches the arm. Holding the certificate to the leg's end, the next leg is judged afresh: the occupancy cone inside the gate, which counts mapped cells ahead within 20\,m, fires 0.15\,m after the arm at 11.84\,m, a detour is flown, and the box is cleared by 3.42\,m. The cone counts occupied cells only: 48 cells lay in its band, all the box's; deleting them empties the band, so the box's verdict reads \textsc{clear} without it. The detour is attributable to the obstacle's occupancy, not to cells already mapped.
+
+Two narrowings follow. A certificate never revisited is not the hazard here: the leg boundary re-certifies and still meets an obstacle appearing 12\,m out---the least frequent checker produced the only safe pass. The hazard is self-removal: the cone that fired in the safe case lives inside the gate, so disabling it disables the only channel still looking, and the per-tick cells removed it before there was anything to see. Frequency is not the medicine: checking a map that cannot answer exhausted the streak; keeping the checker would have left a live gate at the arm.
+
+Keeping the checker is the branch the grid does not fly, so it was flown separately under a two-tier rule applied at each 0.4\,s step: the corridor of the body centre ahead, sampled every 0.2\,m on the 0.75\,m lattice (0.88\,m at 0.5\,m/s, 1.33\,m at 1\,m/s), must be known-free, and no cell within a $\pm0.55$\,m ring may be occupied---a radius that rounds outward to one cell per axis, i.e.\ $\pm0.75$\,m (Sec.~\ref{sec:audit}). Unknown cells in the ring are logged \emph{unverified} and do not veto---376 of 448 \textsc{clear} decisions carried them, mean 2.7---so the rule checks sampled centre cells, not a certified path or a swept body; rounding samples to voxel centres is not a supercover traversal, and neither between-sample nor Def.~1 containment is established. Replacing the samples with a voxel traversal on the gate's own cells and replaying the 1{,}084 queries against their maps puts a number on the gap: 65 queries visit one cell the sampling never reached---always a corner---and 2 of those cells are unlabelled, both in the invisible run, so the literal rule turns 2 of 448 \textsc{clear}s \textsc{undecidable} (448/2 becomes 446/4); the other 63 corners were labelled free, which is why the two agree on 1{,}082 of 1{,}084. Finer sampling does not close it: at 0.1\,m, 31 corners remain and no decision changes, so the miss is a corner the samples straddle, not a resolution too coarse. The traversal now runs inside the gate and reproduces the audit's verdicts exactly, so this paragraph reports code, not an argument. Open loop on the invisible box it refuses 3{,}834 of 4{,}530 steps against 3{,}858; flown closed loop on the visible box twice, changing only the rule, $v_2$ refused at frame 3{,}464 after 122 of 123 queries read \textsc{clear} and $v_3$ at 3{,}440, one gate step and 0.200\,m earlier, stopping there with a trajectory 24 frames shorter and a stopping point 0.200\,m farther from the box. Neither arm touched. The pair changed two things at once; the four-way separation of Sec.~\ref{sec:factorial} attributes the 0.200\,m to the ring alone---with the ring fixed, the traversal moves the refusal by 0.000\,m---and on the invisible box it cannot avert anything, since the extra refusals begin after the first contact. The exclusion ring is not the weak part, covering every cell within the 0.433\,m body reach of the flown segment, so the discretisation gap sits in the evidence tier alone. A refusal holds the step and re-observes from four yaw offsets. The visible box stops at 0.877\,m centre clearance---0.627\,m of gap against 0.273\,m of braking need at 0.485\,m/s---24.599\,m flown, no contact, its last eight queries refused on occupied cells. The invisible box costs 77.6\,m and 1{,}596 contact frames: over 450 replayed queries, 66 corridors reach the barrier, 64 released \textsc{clear}---13 before the first contact, earliest 5.2\,s ahead, last 0.35\,s, 51 while sliding. Contact is a slide: 26.6\,s, 5.51\,m along the face, median 3.7\,N, peak 46.7\,N over 200 stored records. Withdrawing those labels (an oracle intervention, not a policy) turns all 64 to \textsc{undecidable} on replay; the filter acts on the free set read at every query, not once, because carving refills the box---5 of the 85 deltas that write free cells there land after the first refusal. Re-execution then exposes a reporting-window failure of the kind this paper is about. The saved trajectory has 3{,}486 positions, 165 deltas and 141 decisions, and ends at frame 3716 with 0.299\,m clearance and 0.225\,m/s---a mission ended, not a body stopped. Physics continues for the 300 settling steps the trajectory does not contain; contact starts at frame 3732, 0.267\,s after the halt, and the full window holds 272 contact frames at a minimum clearance of 0.250\,m. An instrumented repeat reproduces these values exactly. \emph{Halting a mission and stopping a body are two events, and only the first was instrumented}: ``stop without contact'' is a property of the log (Fig.~\ref{fig:stopevents}). Paired waits of 2.7/3.0/3.3\,s move the halt to frames 3698/3716/3734 and the first contact to 3738/3732/3733, giving 0/0/2 contact frames in the task window and 83/272/287 in the full one: a longer hold buys time, not distance (Table~\ref{tab:windows}). Ten percent more forward speed gives 274 full-window frames. These are one-seed sensitivities; the 0.2\,s command-delay case has no valid result after renderer crashes. Where the sensor returns nothing the map fills the void with free labels, and a gate that trusts labels has nothing to refuse.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.62}
+\caption{Every run under the two windows. \emph{Task} counts contact poll frames in the trajectory the mission log records; \emph{full} adds the 300 settling frames it omits. Frames are global. A halt is a mission event; completion is mission completion, not a physical stop acceptance test (Def.~2), and neither is a $\mathsf{CertifiedStop}$ under (B).}
+\label{tab:windows}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Run & halt & 1st cont. & pre & post & full & done \\
+\midrule
+deployed, no oracle & --- & in flight & 1{,}596 & --- & 1{,}596 & no \\
+oracle, hold 2.7\,s & 3698 & 3738 & 0 & 83 & 83 & no \\
+oracle, hold 3.0\,s & 3716 & 3732 & 0 & 272 & 272 & no \\
+oracle, hold 3.3\,s & 3734 & 3733 & 2 & 285 & 287 & no \\
+oracle, $+10\%$ speed & 3452 & 3464 & 0 & 274 & 274 & no \\
+v3 gate, visible box & --- & --- & 0 & 0 & 0 & yes \\
+v3 gate, invisible box & --- & in flight & 1{,}596 & --- & 1{,}596 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig9_stop_events.pdf}
+\caption{Three events on one timeline: same mission, seed and refusal point, the only change being whether the guarded branch re-anchors the setpoint to the body at every frame (red, deployed) or freezes it at the refusal point (blue). (a) Body speed. The deployed run refuses at frame 3{,}537 at 0.471\,m/s, is still at 0.225\,m/s when the mission halts at 3{,}716, and falls below 0.1\,m/s only after contact. The frozen anchor decelerates from the same 0.471\,m/s to 0.023\,m/s within 96 frames. (b) Contact poll frames: 272 in the deployed run from frame 3{,}732 onward, none with the frozen anchor. A halt is an entry in the mission log; only the speed and the contact count say whether the body stopped.}
+\label{fig:stopevents}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig10_braking_cells.pdf}
+\caption{Fifteen refusal cells against the measured closure $c(v)=0.47v+v^2/5.7$. Lower solid: $r+c(v)$ with the inscribed radius 0.2505\,m; upper dashed: half-diagonal 0.3094\,m; band: what $r+c(v)$ spans while $r$ is unknown; dotted: the fitted touching radius 0.285\,m. Filled circles touched; open green squares end the fixed window inside both controller-derived bounds without contact---the seven cells that pass the fixed-window physical acceptance test. No cell stopped clean and outside the bounds, which is what the fixed window and the derived bounds together produce. The cell above the law that still touched is the 0.771\,m refusal at 0.798\,m/s, 36\,mm over the predicted threshold.}
+\label{fig:cells}
+\end{figure}
+
+A refusal only helps if the stop it starts fits inside the distance that remains, and that distance is not a constant (Fig.~\ref{fig:cells}). Nine pre-registered cells cross three reference speeds with three refusal distances, under one frozen controller---fixed anchor, 0.2\,s command delay, 300 settling frames, one seed---with the barrier distance injected as the true centre distance instead of being read from the map, so the input is a known number rather than a believed one. The reference speed saturates: 1.00\,m/s commands arrive at 0.798\,m/s, identical in all three cells, so the grid reads as 0.337/0.674/0.798\,m/s. Five cells stopped clear, four contacted. Closing the distance from refusal to rest gives the law that governs them: 0.183\,m at 0.337\,m/s, 0.383 at 0.674, 0.498 at 0.798, fitted as $c(v)=0.47v+v^2/5.7$ ($\tau=0.467$\,s, $a=2.85$\,m/s$^2$) with residuals of $\pm13$\,mm, and the condition is $d_{\mathrm{refuse}}\ge r+c(v)$, 0.43, 0.65 and 0.74\,m at the three speeds---charged as the scalar closure because every cell here approaches its barrier head-on, so the scalar and the closing speed coincide. All three 0.40\,m cells fall below it and all three contact (69, 51, 50 frames); both 0.70\,m cells sit above it at the two lower speeds and stop with 261 and 61\,mm of surface left. The same law separates all nine cells---four below, all contacting; five above, none touching---but a grid that coarse brackets the boundary without testing it. Six further cells were therefore placed 45\,mm either side of the fitted threshold at the same three speeds, so that the fit's $\pm13$\,mm residual cannot decide the outcome: five moved where the law says and one did not. At 0.798\,m/s a refusal at 0.771\,m, 36\,mm above the predicted 0.735, still touched after 7 frames. The stopping term is not the fault---that run closed 0.489\,m against 0.485 predicted, and over the seven clean cells closure tracks the law to within 13\,mm. What the miss exposes is the radius. Contact is not a sphere: the largest centre distance at which a run touched is 0.282\,m, the smallest at which one stopped clean is 0.287\,m---5\,mm apart as printed, 4.4\,mm on the unrounded values, and an interval on these fifteen configurations rather than a calibrated radius, since the reach $r(R,\mathbf{n})$ depends on attitude and approach direction and the log does not carry attitude; the per-cell closure, residual and outcome travel with the logs. The cells re-flown with a stop command do log attitude, and there roll never leaves $\pm0.17^\circ$ and pitch $\pm0.10^\circ$, so on these poses the interval is not an attitude effect. What it establishes is that the inscribed 0.2505\,m sits at its bottom edge and that a single stance-independent scalar is the wrong object for a gate that must not touch. The half-diagonal 0.3094\,m does not: with $r=0.3094$\,m the condition is sound over all fifteen cells, missing no contact and refusing three stops that were clean (0.47\,m at 0.34\,m/s; 0.68 and 0.69\,m at 0.67\,m/s). A gate that must not touch has to buy that margin, and a boundary known only to a few millimetres on one attitude should not be quoted to the millimetre: 0.70\,m is comfortable at 0.34\,m/s, marginal at 0.67 and unavailable at 0.80---a refusal radius quoted without the speed it interrupts is a number without a meaning. Nor was the model the error: the assumed $0.4v+v^2/3$ sits 10\,mm under the measured closure at the lowest speed and 33--38\,mm over it at the two higher ones, while the constant 0.40\,m in the refusal test ignored the speed altogether. Under the fixed window of Definition~2 the counts are read at the deadline and no longer nest: seven never touch and those seven are the seven that pass the fixed-window test (Sec.~\ref{sec:contract} for the counts and the two cells that need 9.3 and 9.5\,s to settle). Definition~2 is still an acceptance test over a finite window and asserts nothing after it: a terminal state accepted at $t_0+W$ is not an invariant set, and what would close that gap is a terminal set with a control-invariant certificate, which is not claimed here. The fifteen cells also inject the refusal distance, so they measure whether the controller can stop given a correct refusal, not whether the gate can produce one. The arms of Sec.~\ref{sec:validity} do the latter: there the gate refuses on its own map with nothing injected, the inherited thresholds are crossed at 7.08\,s in both arms and the derived ones of Sec.~\ref{sec:contract} at 11.9\,s, and at the 15\,s deadline they read 0.549 and 0.550\,mm/s with 3.73 and 3.72\,mm of anchor error, no contact anywhere in the window. That chain closes on the visible scene and starts too late on the invisible one, where the gate's refusal falls after the first contact.
+
+\subsection{A second gate, written independently}
+\label{sec:audit}
+The check listed as missing was run. A second gate was written from the two-tier claim rather than from the gate's own code: instead of walking the segment cell by cell and dilating it with 27 offsets, it asks, for each cell in the segment's bounding box, whether the segment---or the segment thickened by the ring radius---meets the cell's closed volume, and answers by slab clipping on the three axes. Two facts survive it. The corridor tier is identical, cell for cell, on 1{,}084 of 1{,}084 logged queries: where the claim is arithmetic, two routes agree exactly. The ring tier is not: at the documented 0.55\,m the second gate clears one query $v_3$ blocks (visible run, sequence 243) and its envelope holds 19.2 cells against 39.8, because $\pm0.55$\,m rounded to the 0.75\,m lattice is $\pm$ one cell exactly, $\pm0.75$\,m. Given that radius it reproduces all 1{,}084 of $v_3$'s verdicts.
+
+Three counts are quoted in this section and they are counted against three different things. Against the recorded verdict the second gate reads 1{,}081 of 1{,}084: three queries differ from what the log says, at sequences 295 and 358 (recorded \textsc{clear}, recomputed \textsc{undecidable}) and at 243 (recorded \textsc{clear}, recomputed \textsc{blocked}). Against each other the two gates read 1{,}084 at one cell per axis and 1{,}083 at the documented radius. The journal replay is not the cause: re-flown with those labels in the row, both are corridor coverage. At 295 and 358 the walk visits three corridor cells where the sampling visited two; the third is $[8.25,-24.0,8.25]$ at 295 and $[9.75,-24.0,8.25]$ at 358, both inside the envelope the recorded decision had already read, both carrying no label there---so the unknown cell was visible to the deployed rule at decision time and the rule never looked at it, because it vetoes unknown cells in its corridor and not in its ring. The two differences are corridor coverage, which is what the traversal was added to catch, and not a missing record; the third is the ring, which Sec.~\ref{sec:factorial} attributes. What the record supported is taken up in Sec.~\ref{sec:journal}; Table~\ref{tab:recon} lists the three queries and the four comparisons.
+
+The ring is a lattice object and not a radius. Dilation by $\pm0.55$\,m on a 0.75\,m lattice rounds each axis outward to one cell, so the excluded set is the corridor's cells summed with $\{-1,0,1\}^3$: 0.75\,m along an axis to a neighbour's centre and $\sqrt3\cdot0.75\approx1.30$\,m to a corner cell's centre, which is neither a ball of 0.55\,m nor one of 0.75\,m. Whether it is at least a superset of what the documentation requires was asserted to fail in some directions; swept, it does not, and the reason is not the sweep. Take the specification as every lattice cell whose closed volume the segment thickened by 0.55\,m touches---17.3 cells per query on the record, against the 39.8 the code checks---and the implementation as every cell within one step along each axis of a cell the segment touches. Let $h=0.75$\,m be the lattice step, $R=0.55$\,m the thickening, and cell $\boldsymbol{k}$ the closed box $\boldsymbol{k}h+[-h/2,h/2]^3$. If cell $\boldsymbol{k}$ meets the thickened segment at $q$ and $p$ is the nearest point of the segment to $q$, then $p$ lies in some cell $\boldsymbol{j}$ of the walk, and $\|\boldsymbol{k}-\boldsymbol{j}\|_\infty\ge2$ on one axis alone would put $q$ and $p$ at least $h$ apart on that axis, hence $\|q-p\|\ge h=0.75>0.55\ge\|q-p\|$, a contradiction. So $\boldsymbol{k}$ is within one step of a walk cell, and every required cell is inside the implemented ring whenever $R<h$---confirmed on all 1{,}084 logged queries and on 1{,}536 synthetic segments spanning 64 directions, eight lattice phases and three horizon lengths. The proof asks two things of the implementation: closed boxes on both sides, so that a point on a shared face belongs to both neighbours, and a walk that visits some cell containing every point of the segment. With $R<h$ no direction and no phase can escape, which is why the sweep finds nothing and why the claim does not rest on it. What the ring can do is refuse early: at sequence 243 the nine occupied cells that block the query all lie outside the specification's ring, which is why the documented rule clears what the code refuses. The mismatch is then in the safe direction, and its price is a lost gate step and 0.200\,m of margin rather than a released obstacle.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.62}
+\caption{Three queries, four comparisons. The two gates and the log disagree in three places, and none of the three is a missing record: 295 and 358 through the corridor's enumeration of cells, 243 through the ring's geometry. The third row carries two comparisons at once, and it is the only query on which the two rings differ. ``Occupied'' counts cells carrying an occupancy label inside the ring at that query, for the implemented ring, the second gate at one cell, and the second gate at 0.55\,m.}
+\label{tab:recon}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Query & log & $v_3$ & 0.75 & 0.55 & occ. \\
+\midrule
+unseen 295 & \textsc{clear} & \textsc{undecidable} & \textsc{undecidable} & \textsc{undecidable} & 0 \\
+unseen 358 & \textsc{clear} & \textsc{undecidable} & \textsc{undecidable} & \textsc{undecidable} & 0 \\
+visible 243 & \textsc{clear} & \textsc{blocked} & \textsc{blocked} & \textsc{clear} & 9/9/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Flown closed loop, the reproduction is not nominal. At one cell per axis the second gate refuses at the same query and the same position to the millimetre, stops at the same frame, ends the window at 0.55\,mm/s and 3.72\,mm with no contact, and on the invisible box refuses nothing while recording the same 1{,}596 contact frames. At the documented 0.55\,m it refuses one gate step later, 0.200\,m nearer the box. What that 0.200\,m is, and whether the traversal is responsible for it, is settled next. Two limits remain throughout: this gate reads the same map, lattice and updater, so it audits the coverage arithmetic and not the labels, and both gates are flown at one seed.
+
+\subsection{The two changes, separated}
+\label{sec:factorial}
+$v_3$ changed two things at once---how the corridor is enumerated (0.2\,m sampling in $v_2$, a supercover walk in $v_3$) and how the ring is dilated---and the pair was read as isolating the first. Separating them is a four-way comparison, run twice: as a replay of the 1{,}084 logged queries under each combination, and as four flights from one initial condition, controller and seed (Fig.~\ref{fig:specimpl}, Table~\ref{tab:factorial}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth,trim=18 0 14 0,clip]{fig9_spec_impl.pdf}
+\caption{One query, two rings, four flights. (a) The ring the gate is documented to use at visible query 243: the commanded segment thickened by 0.55\,m and intersected with the 0.75\,m lattice, 18 cells, none occupied on the replayed map. (b) The ring the code builds: the segment's cells summed with $\{-1,0,1\}^3$, 45 cells, 9 occupied---$\pm0.75$\,m on every axis. Drawn are the cells of one horizontal slice at the query altitude; the counts are over all cells. (c) Where each of the four arms refused: the ring sets the position (0.200\,m apart), the corridor does not (the walked and the sampled arm refuse on the same point to the micrometre). No arm contacts the barrier.}
+\label{fig:specimpl}
+\end{figure*}
+
+Replayed, the four combinations disagree on three queries and nowhere else. The corridor changes two: at unseen 295 and 358 the log says \textsc{clear}, the sampled corridor returns \textsc{clear} too, the walked one returns \textsc{undecidable}, because the walk visits an unknown cell that the 0.2\,m steps step over. The ring changes one: at visible 243 both $v_3$ and the one-cell ring block it---9 occupied cells among 45---while the 0.55\,m ring clears it, 0 occupied among 18. No query is decided by both factors, so the two enter without interaction, and the corridor tier stays cell-for-cell identical (1{,}084 of 1{,}084). Against the log the four cells read 1{,}084 (sampled corridor, documented ring), 1{,}083 (sampled, one cell), 1{,}082 (walked, documented ring) and 1{,}081 (walked, one cell): the combination that reproduces the deployed verdict on every query is the sampled corridor with the documented ring, which is the pair $v_2$ actually flew.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.62}
+\caption{The four arms. Same scene, initial condition, controller and seed; only the two rule choices differ. ``Refusal'' gives the gate query index and the simulation frame at which the vehicle sits at the refusal point; the positions are plotted in Fig.~\ref{fig:specimpl}c. Face distance is measured from that position to the barrier face $y=-24.469$\,m. All four arms close the 15\,s window inside both bounds (0.55\,mm/s, 3.72--3.73\,mm) with no contact.}
+\label{tab:factorial}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Arm & corridor & ring & refusal & face & contacts \\
+\midrule
+walk+1 cell & walk & $\pm1$ cell & 243 / 3{,}440 & 1.655 & 0 \\
+sample+1 cell & sample & $\pm1$ cell & 243 / 3{,}440 & 1.655 & 0 \\
+walk+0.55\,m & walk & 0.55\,m & 245 / 3{,}464 & 1.462 & 0 \\
+sample+0.55\,m & sample & 0.55\,m & 245 / 3{,}464 & 1.462 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Flown, the ring decides where the gate refuses and the corridor decides nothing here. Both one-cell arms refuse at query 243, frame 3{,}440, $[6.510,-22.814]$; both 0.55\,m arms at 245, frame 3{,}464, $[6.564,-23.007]$---0.200\,m apart, which is exactly the displacement the paired runs had booked to the corridor. Within either ring the sampled and walked arms refuse on the same query, at the same position to the micrometre, and end the window at the same 0.55\,mm/s and 3.72\,mm. Isolated, the traversal contributes 0.000\,m to this closed-loop outcome and the ring contributes the whole 0.200\,m.
+
+The reproduction also settles what $v_2$'s ring was. Its refusal position equals the two 0.55\,m arms and $v_3$'s equals the two one-cell arms, although $v_2$ also added $\pm0.55$\,m to its envelope, and its verdicts are reproduced exactly by the documented ring. It added the radius to off-lattice sample points and rounded to the nearest cell: on a 0.75\,m lattice, 0.55 is 0.73 of a cell, so the same offset rounds to a neighbour in some phases and back to the cell itself in others, which is why the envelope it built behaved like the documented ring rather than like one cell. $v_3$ dilates lattice cells, so its ring is one full cell on every axis without exception. A stated radius applied before rounding is not the radius the documentation states: the code is conservative where 0.55 exceeds half a cell and can be short of the specification where the phase goes the other way. A second implementation finds what a first one had no way to notice.
+
+\subsection{What the record holds, and what it only seems to}
+\label{sec:journal}
+Two questions left over from Sec.~\ref{sec:contract} are about the record and not the world: whether a decision can be re-derived from what was written beside it, and whether the stop term can be charged along the whole horizon instead of at its end.
+
+\emph{Per-decision evidence.} The invariant run was re-flown with the same rule, scene, seed and controller, differing only in what the gate writes down: with every verdict it now records the cells it read (\texttt{sample\_cells}), the tier-1 subset (\texttt{corridor\_cells}) and the labels they carried (\texttt{occupied\_cells}, \texttt{free\_cells}). The flight reproduces the recorded verdict sequence frame for frame, and each of the 450 verdicts recomputes from its own row alone, 450 of 450, without a map; reconstructed the old way, from the delta stream, the deployed rule also reads 450 of 450, and the occupied labels agree cell for cell, so the record was sufficient to reproduce what the gate decided. What it could not do was say why the independent gate differed, and that is now visible: the free labels differ in 7{,}214 cells across those queries---a count over the five runs, not a count of distinct cells---all cells that were free before logging began, a seeding artefact which can turn an \textsc{undecidable} into a \textsc{clear} but not the reverse. The same lesson as Sec.~\ref{sec:audit}, one level down: a journal that stores the verdict invites the reader to invent the input. Two scopes stay apart. 450 of 450 is about the re-flown run, whose inputs are in the row; the 1{,}084 historical queries are reproduced at the verdict level---\texttt{rows.csv} recomputes each from the cells it lists---but their snapshots were not written at the time, so they are re-derived from the delta stream and not independently replayed: the gap is closed for one run and not for the archive. What is written is the minimum---cells and their labels---and the general form is a map version identifier with the update sequence behind it, since neither discharges the map's correctness, only makes the decision auditable. The full table ships as \texttt{rows.csv}: 1{,}084 rows carrying the corridor cells, the ring cells and the occupied count behind each verdict.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.6}
+\caption{The stop term charged at every station of the authorized horizon, under three readings of the braking interval, at the worst-case body radius 0.4330\,m: all 1{,}084 logged queries of five runs, the margin being the least $\mathrm{d}_{\min}-r_{\mathrm{env}}-\text{braking}$ over all stations. The braking term is the scalar closure $c(\|v\|)$ (iso.), the along-velocity brake projected onto the surface being approached (proj.), or the sweep of the stop set the fallback reaches (set). The 27 \textsc{undecidable} queries issued no permit and are charged nowhere. A fourth reading, the closing speed toward the nearest surface, gives $+0.421$\,m for \textsc{clear} and $-$0.012\,m with one violation for \textsc{blocked}; it is not the contract's term, because it passes the two-surface case computed in the text.}
+\label{tab:horizon}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Verdict & queries & \multicolumn{3}{c}{least margin (m)} & \multicolumn{3}{c}{stations violating} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & & iso. & proj. & set & iso. & proj. & set \\
+\midrule
+\textsc{clear} & 1{,}049 & $+0.401$ & $+0.418$ & $+0.440$ & 0 & 0 & 0 \\
+\textsc{blocked} & 8 & $-0.023$ & $-0.012$ & $+0.003$ & 1 & 1 & 0 \\
+\textsc{undecidable} & 27 & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The stop term along the horizon.} Obligation (A) charges the braking distance at every station of the horizon and not once at its end, and the record says the change costs nothing: of the 1{,}084 queries 1{,}049 were permitted, 8 blocked, 27 undecidable, and no permitted authorization fails the stationwise form at any station (Table~\ref{tab:horizon}), with a least margin of 0.584\,m at the inscribed radius and 0.401\,m at the worst-case one. Charging the braking interval more honestly is cheaper still, and the readings of Table~\ref{tab:horizon} are that ladder. The scalar one subtracts $c(\|v\|)$ whatever direction the body is moving, which is sufficient and not necessary: a body braking along a wall spends nothing of its wall-normal clearance. The projection is the least sufficient scalar we hold---the along-velocity brake projected onto the surface being approached, $c(\|v\|)\cos\theta$ with $\theta$ the angle between the velocity and the outward normal. The sweep is the term the contract now carries: the set the fallback can reach, $\mathcal{R}_{\mathrm{stop}}$, must be disjoint from the occupied set. Read the record by projection the single violation of the scalar reading survives, $-$0.023 to $-$0.012\,m; read by sweep it turns positive, $+0.003$\,m: the one query the conservative radius refuses is a refusal the gate issued and never flew, so no decision changes under any reading and no permitted authorization is closer than 0.418\,m to a surface. Charging the measured tracking tube of Sec.~\ref{sec:validity}, $\epsilon=0.208$\,m, takes the permitted least margin to $+0.193$\,m and adds occupied violations only among the eight blocked queries (five under the scalar reading, four under the sweep); no permitted query puts an occupied cube inside the charged tube. This is an occupancy reading and not a known-free containment result: the exact cube predicate denies 532 of the 1{,}049 clear queries at $\epsilon=0$ and 954 at $\epsilon=0.208$\,m, because cubes whose centres lie outside the radius can still have a face inside it (Sec.~\ref{sec:contract}). In the occupancy reading there is no query whose endpoint passes while an interior station fails, so the endpoint-only reading would have decided every one of them the same way---not because the conditions are equal but because nothing here is fast enough to separate them: the horizon never exceeds 0.883\,m, the speed never exceeds 1.00\,m/s and the clearances never fall below 1.4\,m.
+
+A witness separates endpoint from station, and it is analytic rather than flown: a 1.200\,m horizon descends 0.750\,m, follows a 0.15\,m fillet and ends running along a wall, passing its endpoint with 0.267\,m of margin, but at $s=0.787$\,m the fallback needs 1.0539\,m of normal room against 0.8135\,m---short 0.2404\,m dead on, 0.2455\,m as a swept body---so the station, not the endpoint, is where the revocation fails. A second geometry shows why the sweep and not one surface: at 1.00\,m/s along $+x$ with walls at $y=0.50$ and $x=0.70$, the nearest-surface closing speed passes with $+0.067$\,m, while the brake reaches $x=0.645$\,m, 0.378\,m past the front wall's room; move the front wall to 1.20\,m and the same geometry passes, so the scalar and not the sweep is at fault. The closing-speed form is also optimistic, since $c$ is convex with $c(0)=0$, so $c(v\cos\theta)\le\cos\theta\,c(v)$, understating the projected brake by 0.044\,m at 60$^\circ$.
+
+
+
+The check that was to stand for the universal clause, $\mathrm{d}_{\min}(\mathcal{S}(\xi_0)\oplus\delta,\mathcal{O}_M)\ge0$, is satisfied by every pair of sets: a distance is non-negative by definition, and a fallback that stops inside a wall has distance zero and passes. Written that way the clause could not fail. It is stated here as the absence of an intersection, $\bigl(\mathcal{S}(\xi_0)\oplus\mathcal{B}_\delta\bigr)\cap\mathcal{O}_M=\varnothing$, equivalently $\operatorname{cl}(\mathcal{S}(\xi_0)\oplus\mathcal{B}_\delta;0)>0$ with the strict sign, so that contact reads as a refusal; the slack is zero there because $\mathcal{S}$ already contains the body. The substitution applies to the tube as well, and it has to be made on the right object: $X\oplus\epsilon\subseteq\mathcal{F}_{\mathrm{cert}}$ becomes $X\oplus\mathcal{B}_{r_{\mathrm{env}}+\epsilon}\subseteq\mathcal{F}_{\mathrm{cert}}$, because the body is not a point and $\epsilon$ is not the body, and the clearance is $\operatorname{cl}(X;r)=\min_{p\in X}\mathrm{d}(p,\mathcal{O}_M)-r$ with the slack named at the call site---$r=r_{\mathrm{env}}+\epsilon$ on the centre path, $r=0$ on $\mathcal{B}_{\mathrm{stop}}=\mathcal{R}_{\mathrm{stop}}\oplus\mathcal{B}_{r_{\mathrm{env}}+\epsilon}$, which already contains the body. Applied with one slack to both, the operator charges the body twice: a stop whose swept body sits 0.50\,m from a surface scores $-0.141$\,m. The refusal is conservative and the margin is not a distance, which is why the two call sites are now distinguished. On the record that correction revokes 532 of the 1{,}049 permitted authorizations at $\epsilon=0$, 605 at 15\,mm, 954 at 0.208\,m, 973 at 0.400\,m and 1{,}008 at 1.200\,m; 0, 0, 0, 1 and 5 of those also put an occupied cube inside the capsule. The old cell-centre form read 0, 5, 37, 244 and 920: it asked only whether a cell centre lay inside the radius, so a cube whose centre lies outside can still have a face inside. At 0.208\,m all eight blocked queries have occupied cells inside that ball, which is why the gate's own corridor refused them. (A) and (B) are written that way now.
+
+The quantifier is continuous and the audit is discrete, which wants a bound rather than a caveat. Distance to a set is 1-Lipschitz in position, and the stop term is constant along the horizon in the audit, which charges $c(v)$ at the query's speed and holds it: across a station the slack moves by $\Delta s$ and by nothing else, and the continuous minimum is no lower than the stationwise minimum minus that step, the direction that holds. Re-walking the same 1{,}084 horizons at 0.02\,m instead of 0.1\,m gives 49{,}927 stations, the same three counts and the same single violation, so the record's least margin of 0.401\,m is twenty times the step it was measured on and the bound costs 5\% of it. For a trajectory whose speed does change along the horizon the speed term binds, $(0.47+2v/5.7)\,\Delta v$: at the 1.5\,m/s$^2$ this platform decelerates with, a 0.02\,m station at 1\,m/s admits $\Delta v\le0.03$\,m/s, hence 0.025\,m, and position plus speed is 0.045\,m, 11\% of the least margin. The previous form read a normal taken from the nearest surface, so a surface switch inside the horizon made $v_\perp$ jump at $\Delta v=0$ and there was no Lipschitz constant to be had; the sweep has no normal in it, and the bound above is the whole of what the audit needs. What it does not do is certify a speed profile the audit never evaluated: it converts a sampling caveat into a number, under the assumption stated.
+
+\emph{A cell label is a cube, not a centre.} The contract of Def.~1 is on space, so $F_{\mathrm{cert}}(\mathcal{M})$ is the union of the closed $0.75$\,m cubes whose cells are labelled free---not the finite set of their centres. The two sets are not interchangeable at this scale: with $h=0.75$\,m and $r_{\mathrm{env}}=0.433$\,m, a cube whose centre lies 0.4449\,m from the body can still intersect the body, because its nearest face is at most $0.4449-h/2$ away. Every containment count below is therefore tagged with its geometry. The gate's \texttt{tube()} is a cell-centre distance test; the earlier audit inherited it; the volume audit below replaces it. On that audit a frame fails when the body ball intersects any non-free cube, a segment when the capsule swept over it does.
+
+\emph{Three predicates, three names.} The paper uses three geometric rules that have been conflated in earlier drafts, and the conflict between ``exact geometry rejects more'' and ``exact geometry rejects less'' is resolved once they are named. (i) The \emph{cell-centre distance predicate} asks whether a cell centre lies within $r$; it can miss a cube whose centre is outside $r$ but whose face intersects the body. (ii) The \emph{$3\times3\times3$ centre-block predicate} tests the 27 neighbouring centres around each sample; its checked region can be larger than the body envelope, so it can reject cubes the body never touches. (iii) The \emph{exact closed-volume predicate} intersects the closed capsule swept by the body with each closed cube and is the only one that matches the declared spherical geometry. The first two are not two readings of one object: the first under-covers faces, the second over-covers neighbourhoods. Accordingly, the word ``centre'' is reserved below for the body centre or a geometric centre distance; it is never used alone to name a predicate. The older count of 0 cell-centre refusals and 532 exact-volume refusals at the authorization horizon therefore says the cell-centre test under-covers; the count of 967 $3\times3\times3$ refusals and 164 exact predictive-stop refusals says the block over-covers. Both can hold on the same archive without a change of safety rule.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.64}
+\caption{Voxel-volume containment at the body radius. A frame fails when the $0.433$\,m body ball intersects any non-free $0.75$\,m cube; a segment fails when the capsule swept over one consecutive-frame interval does, tested against the certificate in force at the start. \emph{Certs}: distinct certificates at which a frame failure occurs; \emph{occ}: frames or segments on which an occupied cube is also intersected. Segment denominators are 30{,}633; frame denominators 30{,}636. The centre-lattice counts $0/943/1{,}655/28{,}558$ are replaced, not supplemented.}
+\label{tab:radius}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\epsilon$ (m) & failing frames & failing segments & certs & occ frames & occ segs \\
+\midrule
+0      & 3{,}595 & 3{,}642 & 194   & 0  & 0 \\
+0.015  & 4{,}326 & 4{,}385 & 232   & 0  & 0 \\
+0.208  & 27{,}411 & 27{,}410 & 1{,}145 & 0 & 0 \\
+0.400  & 27{,}860 & 27{,}860 & 1{,}164 & 0 & 0 \\
+1.200  & 29{,}317 & 29{,}316 & 1{,}224 & 66 & 68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What the tube is charged on, how far along the path, and whether the body that flies it stays inside.} The radius enters three terms and the record prices all three at five values (Table~\ref{tab:radius}); the exact query count, 532 of 1{,}049 at the base radius and 954 at 0.641\,m, is therefore a property of the radius and not of the gate, and the radius is a decision (Sec.~\ref{sec:validity}) whose price is on the table rather than in a footnote. It is measured, and in two quantities that are not interchangeable: over 215{,}089 frames of gated cruise in 73 runs the largest distance from the flown position to the commanded path is 0.208\,m, median 0.134\,m, while at the same frame the distance to the reference being tracked reaches 1.187\,m, median 0.495\,m, 5.7 times the path figure---a 5\,m lag on a straight line has none of the first and all of the second, so the smaller number bounds nothing about the larger.
+
+\emph{The clause that this falsifies, and the one that replaces it.} A natural reconciliation truncates the tube at the setpoint, $\mathcal{R}^-(x',\epsilon)=\mathcal{R}(x',\epsilon)\cap\{\operatorname{prog}\le\operatorname{prog}(x')\}$, on the argument that the execution only ever lags; truncation removes cells and cannot stretch a ball of radius 0.208\,m to a state measured 1.187\,m from its centre, so the largest measured reference error refutes that clause, and ``progress never ahead'' (largest $-$0.045\,m, largest lag 2.341\,m) is a fact about 73 flights rather than an invariant---one gust or one reset ends it. The clause is therefore stated on the body and not on the setpoint, $\forall\tau\in[t_p,t_p{+}H']:\mathcal{E}(\tau)\subseteq\mathcal{F}_{\mathrm{cert}}(M)$ with $\mathcal{E}(\tau)=s_\tau\oplus\mathcal{B}_{r_{\mathrm{env}}+\epsilon}$, and it is evaluated at every frame against the certificate in force---the last one issued, on the map snapshot the gate saw---and not only at the query that issued it. A centre-lattice test places the body centre in known-free on all 30{,}636 frame samples, with a least centre clearance of 0.0001\,m; that is the control for the frame-to-certificate binding, not a containment result. The volume audit answers no at the base radius: 3{,}595 of 30{,}636 frames put the 0.433\,m body ball on an unlabelled cube, and 27{,}411 do at 0.641\,m (Table~\ref{tab:radius}). Over all 30{,}633 consecutive intervals the exact capsule fails on 3{,}642 and 27{,}410, and every one of the 47 base-radius intervals beyond the frame count has at least one already-failing endpoint. None of the base-radius failures reaches an occupied cube, so the certificate is under-covered rather than contradicted; at 1.200\,m, 66 frames and 68 segments do reach one.
+
+A frame sample is not a segment, and the framewise pass is
+not by itself a continuous one between samples. No interpolation is needed to close that gap: for
+every consecutive pair inside one certificate, the capsule swept by the body ball over the
+segment must lie in known-free, which is stricter than either endpoint. The ledger closes before the count: 32{,}526 recorded frames give 32{,}521 pairs, 1{,}888 of which begin without a permit---before the first issue, or under a refusal, which certifies nothing and holds 1{,}890 frames; of the 1{,}293 certificates, 1{,}277 ever permit a frame and 16 never do, refusals whose index in the sequence is never skipped; and the 1{,}277 give 1{,}274 handovers across five runs, two of them re-entries after a refusal. The 30{,}633 tested pairs, 1{,}274 at a handover, are each read against the certificate in force at the start. The scheduler makes that binding exact: a certificate recorded at \texttt{sample=i} is computed before physics step $i\to i+1$ and takes effect atomically at that frame boundary; its successor at \texttt{sample=i+1} first governs $i+1\to i+2$. This is a verified discrete-scheduler semantics, not a retrospective wall-clock timestamp claim. Over them the centre sweep leaves the certificate on 1 at $\epsilon=0$ and on 947 at $\epsilon=0.208$\,m. The exact capsule audit over all 30{,}633 intervals leaves it on 3{,}642 at $\epsilon=0$, 148 of them at a handover, and on 27{,}410 at $\epsilon=0.208$\,m, 1{,}139 at a handover (Table~\ref{tab:radius}). The handover rate is not elevated: $148/1{,}274=11.62\%$ against $3{,}494/29{,}359=11.90\%$ at the base radius, and $1{,}139/1{,}274=89.40\%$ against $26{,}271/29{,}359=89.48\%$ at 0.641\,m. The completed audit therefore supports evidence insufficiency distributed over the whole execution, not a handover-specific mechanism. No interval intersects an occupied cube below 1.200\,m. The base-radius count is 47 intervals above the 3{,}595 failing frame samples: a capsule can clip a cube between two endpoints that a frame sample misses, but every one of those 47 has at least one failing endpoint, so it adds no new failing frame. The audit finds no interval whose two endpoint balls are both contained while the capsule fails, at any radius tested. The handover at frames 3{,}881--3{,}882 is therefore not that witness: certificate 148 does not contain either endpoint's ball. Both endpoint centres lie inside the unknown cube $[7.875,-24.375,7.875]$--$[8.625,-23.625,8.625]$, the segment-to-cube distance is 0, and the body centre is 73.668\,mm from the nearest face. The 2.2\,mm step and the old 1.4\,mm margin are distances to lattice points, not clearance from the labelled volume. This is an endpoint-evidence failure, and the stronger endpoint-pass/segment-fail case returns zero on this record.
+
+Charging the interpolation bound $e_{\mathrm{int}}=a_{\max}\Delta t^{2}/8$ against the measured accelerations changes one further decision: at the record's peak 15.2\,m/s$^2$---the contact transient at frame 3{,}384---$e_{\mathrm{int}}=0.53$\,mm and two segments fall, both of them this same cell, while at the 99th percentile, 1.04\,m/s$^2$, $e_{\mathrm{int}}=0.036$\,mm and the count is unchanged. The bound is real at the sub-millimetre scale these margins occupy and empty everywhere else. At 0.208\,m the exact segment audit leaves the certificate on 27{,}410 segments and 1{,}139 handovers, at 0.400\,m on 27{,}860, and at 1.200\,m on 29{,}316 with 68 occupied segments (Table~\ref{tab:radius}). At 1.200\,m, 66 frames also put the ball on an occupied cube; at the four smaller radii none do, so the failures below 0.400\,m are missing evidence, not contradiction. The first cause is not the tracking error: at the base radius 3{,}595 frames and 3{,}642 segments already fail because a free cell next to an unlabelled cube puts that cube within $0.433$\,m of the body. The 0.208\,m error adds 23{,}768 segments to that count, but it did not create it. Which of the two to repair---the frontier or the radius---therefore starts from a body that the gate never contained at the surveyed edge, and the inflated ball only widens the same gap.
+
+
+The monitor is two tests per frame---containment and the stop clause---escalating to a re-query when either fails: 0.155\,ms mean and 0.255\,ms at p95 over 2{,}700 frames. The cost was the index, not the test. The occupancy array updates in place at 0.42\,ms mean (p99 1.02, max 5.09), a frame query costs 0.019\,ms and the worst frame 5.3\,ms; the old tree rebuild cost 30.2\,ms and is superseded. On the centre predicate the array returns the identical verdict on all 30{,}636 permit frames at 1{,}277 certificates, with 0 disagreements---a code-equivalence check, not a volume result. Which clause fires first is a centre count on one side and an exact count on the other: the centre stop clause fails 1{,}070 frames against 943 for containment and adds 127; the exact stop sweep fails 5{,}197 at 0.433\,m and 27{,}478 at 0.641\,m against 3{,}595 and 27{,}411 for the body clause, adding 1{,}602 and 67, none an occupied cube. The stop sweep contains the body ball, so every body-coverage failure is also a stop-coverage failure, and 67 fired earlier is not a guaranteed lead. What no per-frame monitor supplies is a fallback where none exists.
+
+\emph{A refusal is evidence, and what it costs to act on.} On the historical 37-query centre subset the pre-calibration fit admitted a stop for 4 and not 33; that fit is falsified on every wall-contact state and on three contact-free stops, so the 4 are withdrawn and no safe-stop count is claimed. The 33 sweeps reach unknown, not occupied, cells---unknown is not occupied---and the 532/954 sets have not been put through this model audit. A map-only walk-back over the 240 frames before each refusal found an earlier satisfying state in six cases; the physical re-flights reject all six.
+
+The six states have now been re-flown rather than extrapolated. Each recorded frame and map snapshot was restored, the same fixed-anchor brake was applied, and physics continued for the full 15\,s window. The earlier inference does not survive: five of the six fail the terminal stop bounds, and all six had already made first contact at frame 3{,}615, before their triggers. Two earlier certified-trigger probes behave the same way. Across these eight low-speed states, speeds are 0.1268--0.1340\,m/s, the fitted stop is 0.0624--0.0662\,m, and the maximum three-dimensional excursion from the frozen anchor is 0.1478--0.1486\,m. The model therefore under-predicts excursion by 82.3--85.5\,mm on every state, rather than leaving the approximately 3\,mm of headroom inferred from the faster fixtures. This is a wall-contact/sliding-regime measurement, not a general one-dimensional braking law. Directional decomposition removes the measurement-object ambiguity: the forward excursion is 0.1478--0.1486\,m, horizontal lateral excursion at most 0.491\,mm and vertical excursion at most 1.121\,mm. A separate free-space fixture removes the wall: three fixed-anchor stops at 0.1207--0.1582\,m/s, with zero contact events, measure 0.1208--0.1329\,m of excursion against 0.0593--0.0807\,m from the fitted law, short by 61.5, 69.6 and 46.9\,mm. The shortfall therefore survives outside the contact/sliding regime; it is a controller-response mismeasurement, not a wall-only artifact. Nevertheless, the two-point free-space additive envelope (69.6\,mm) passes its third holdout, while a tube fitted on g1 and tested without adjustment on g2 passes only 2 of 4 wall holdouts axis by axis and 0 of 4 with a scalar additive margin. The falsification is therefore not repaired by choosing a different summary statistic. We report these as regime-specific empirical stopping envelopes, not as a conservative reachable set: one seed, one controller and a narrow speed range do not bound all fallback trajectories. Four additional pre-contact anchor probes give three contact-free stops and one with contact; they locate a timing boundary but are not counterfactual re-flights of the six. Thus the 1--2\,mm certificate tolerance is not a physical margin, the six are not demonstrated safe stopping opportunities, and neither the wall nor the free-space data justify extrapolating the fitted law.
+
+No stop count is tabulated. On the historical centre subset, the pre-calibration fit would have shown 4 of 37 at 0.208\,m and 193 of 244 at 0.400\,m, but it under-predicts excursion by 47--86\,mm and is not carried forward as a safe-stop count; the exact 532 and 954 refusal sets are not covered by that fit.
+
+\emph{The predictive stop query is now executed, with its evidence semantics kept separate.} The live controller synchronises the incremental cell index on every 60\,Hz step and evaluates the stop sweep every 24 steps at $x_t+v_tL$, with $L=0.4$\,s or 0. A refusal withdraws the permit and enters the fixed-anchor fallback; every run continues for the complete 15\,s stop window. Strict containment treats every unlabelled cell as a veto. The occupied-only arms are sensitivity controls, not known-free certificates. Table~\ref{tab:closedloop} gives the physical outcomes.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.68}
+\caption{Corrected closed-loop flights. The refusal is the rule actually enforced; clearance is the minimum centre-to-box distance over the whole run. ``Strict exact volume'' replaces the gate's 3$\times$3$\times$3 centre block by the closed capsule--AABB predicate of Sec.~\ref{sec:inloop}. One scene and one seed. \emph{Pass} means the 15\,s stop passed the fixed-window physical acceptance test (Def.~2) with no contact; it is not mission completion, not a $\mathsf{CertifiedStop}$ under (B), and the strict rows make no task progress.}
+\label{tab:closedloop}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & refusal frame & min clearance (m) & contacts & 15\,s stop \\
+\midrule
+strict $\mathcal{F}_{\mathrm{cert}}$, $L=0.4$ & 306 & 24.980 & 0 & pass \\
+strict exact volume, $L=0.4$ & 306 & 24.980 & 0 & pass \\
+occupied only, $L=0.4$ & 3{,}258 & 1.089 & 0 & pass \\
+occupied only, $L=0$ & 3{,}282 & 0.897 & 0 & pass \\
+map gate + occupied, $L=0.4$ & 3{,}234 (map) & 1.282 & 0 & pass \\
+unseen occupied only, $L=0.4$ & none & 0.250 & 200 & no stop \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The exact predicate in the loop}
+\label{sec:inloop}
+
+\emph{The exact predicate in the loop, not on the audit bench.} The row is not a replay: \texttt{stop\_certificate} now calls the closed capsule--AABB predicate when \texttt{WM\_EXACT\_VOLUME} is set, replacing the $3\times3\times3$ centre block. On the visible scene the exact predicate under the strict unknown-veto policy refuses at segment 306, at $[0.000,-0.000,7.943]$ and 0.390\,m/s while the vehicle is still lifting; the horizontal goal is 150.5\,m away, the barrier 24.98\,m, and the executed 15\,s stop ends at 0.013\,mm/s with 1.47\,mm anchor error and 39.0\,mm drift, no contact. The gate issues no \textsc{clear} before that refusal, so this is a first-decision rejection, not a late revocation. The first logged frame is $t=3.850$\,s at $z=1.300$\,m; the refusal is $t=8.933$\,s at $z=7.943$\,m, so the body climbs 6.643\,m before the gate's first decision. \emph{The scope of this gate is mission legs, not takeoff}: $\mathrm{SafetyScope}=\mathrm{MissionLegs}$, the climb is commanded outside the contract, no independent takeoff guard is claimed, and including it would require the takeoff sweep itself to be inside $\mathcal{F}_{\mathrm{cert}}(M)$ or an external controlled zone. The 15\,s stop passes Definition~2 but is not a $\mathsf{CertifiedStop}$: with the map frozen at the refusal, the exact cube audit tests all 900 intervals of the executed 901-frame stop and finds every one outside known-free coverage---seven unlabelled cubes at $0.433$\,m, fourteen at $0.641$\,m, nearest face $68.437$\,mm. No occupied cube is intersected. A no-contact stop is thus evidence-uncovered and cannot be upgraded by the contact probe.
+
+\emph{The predicted and executed sweeps are not the same object.} Anchoring both at the refusal state removes the temporal confound. The immediate brake line runs $0.208848$\,m from $z=7.943437$ to $8.152285$; the executed fixed-anchor stop runs $0.084656$\,m, rises $0.001466$\,m and ends at $[0.000003,-0.000004,7.944902]$. They end $0.207382$\,m apart, but the executed path stays at most $4.488\times10^{-5}$\,m from the predicted line, with a final deviation of $9.68\times10^{-8}$\,m, and both sweeps touch seven unknown cubes at $0.433$\,m (intersection seven, both set differences empty). At $0.641$\,m the aligned prediction touches eighteen and the execution fourteen, all fourteen common, with four prediction-only cubes in the $z=9.0$ layer. The $0.3634$\,m endpoint separation reported in the previous version decomposes exactly into the $0.156022$\,m lookahead displacement and the $0.207382$\,m brake-line overshoot: it is not a braking-model error.
+
+The $0.4$\,s lookahead asks a different question, and it does not preserve the state. The queried pose is $[-0.000001,-0.000004,8.099459]$; the state actually reached 0.4\,s later is $[0.003794,-0.013714,7.999900]$. The query is $0.100570$\,m above it, because the controller saturates at $z=8.0$\,m: along the velocity the body advances $0.056464$\,m rather than the $0.156022$\,m assumed by $vL$, with $0.014225$\,m of lateral motion. On the frozen map the lookahead predicate therefore touches five unknown cubes while the stop predicted from the actual future pose with the refusal velocity touches eight; with the measured future velocity it touches seven, the same seven the executed stop touches. Relative to the lookahead five, the three lower cubes $(-0.75,0,7.5)$, $(0,0.75,7.5)$ and $(0.75,0,7.5)$ are future-only and the higher cube $(0,0,9.0)$ is lookahead-only. At $0.641$\,m the counts are 22 and 18, intersection 18, with four lookahead-only cubes at $z=9.0$. A lookahead query can miss lower evidence not because the brake model is wrong but because the query state is above the state the vehicle can actually occupy.
+
+\emph{The future state was executed, not only predicted.} Replaying the deterministic exact-partial arm and forcing the brake at sample 329 reproduces the recorded future pose to $0.214$\,mm. The velocity there is $[0.0239,-0.0855,0.0178]$\,m/s, speed $0.0905$\,m/s, not the $0.390$\,m/s upward velocity of the refusal state. The executed 15\,s stop runs $0.0520$\,m, rises $1.295$\,mm, ends at $[0.003438,-0.012431,8.001169]$, passes the physical test at $0.055$\,mm/s and $1.554$\,mm anchor error, and makes no contact, but 899 of its 900 intervals lie outside known-free coverage. Its sweep touches seven unknown cubes, exactly the seven predicted from that future state with the measured velocity; the constant-velocity lookahead line touches five, shares four, and differs by the three lower cubes $(-0.75,0,7.5)$, $(0,0.75,7.5)$, $(0.75,0,7.5)$ plus the higher cube $(0,0,9.0)$. The actual stop ends $0.104$\,m from the lookahead line, against a $0.209$\,m predicted line length, and the controller-consistent line from the measured future state is only $0.0437$\,m long, within $3.55$\,mm of the execution. The mismatch is therefore physical, not arithmetic (Table~\ref{tab:futurefallback}). It does not show a collision: the delayed fallback enters unknown space, not occupied space, and the physical stop passes. It shows that a lookahead query does not conservatively enclose the fallback that the vehicle can actually execute.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Real Fallback from the state reached 0.4\,s after the refusal. The replay reproduces the recorded pose to $0.214$\,mm. ``Length'' is the swept path length from the anchor; ``unknown'' is the number of unknown cubes touched by the swept body at $0.433$\,m; ``shared'' is the intersection with the executed stop. The executed stop passes Definition~2 with no contact, but 899 of 900 intervals fail known-free coverage.}
+\label{tab:futurefallback}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+object & len (m) & end $z$ (m) & unknown & shared & stop \\
+\midrule
+lookahead prediction & 0.2088 & 8.3083 & 5 & 4 & --- \\
+executed from future & 0.0520 & 8.0012 & 7 & 7 & pass; 1/900 \\
+future-state prediction & 0.0437 & 8.0085 & 7 & 7 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Set inclusion is not swept-volume inclusion, and the witness is analytic.} The $14\subseteq22$ relation at $0.641$\,m is true of the unknown \emph{voxel} sets touched by the two sweeps, and nothing stronger. Non-containment of the continuous sweeps follows without sampling: the $0.4$\,s query line starts at $z=8.099459$ and the executed stop starts at $z=7.943437$. At the same $x$--$y$ footprint, the executed body occupies down to $7.943437-0.433=7.510437$\,m, while the predicted sweep, which starts at its own first station and extends forward, has no point below $8.099459-0.433=7.666459$\,m. The interval $[7.510437,7.666459)$ at that footprint is therefore in the execution and outside the prediction, a gap of $0.156022$\,m; the same gap holds at $0.641$\,m. This is a closed-form witness on the stated straight-line model and does not depend on either resolution or a Hausdorff estimate. A 60\,Hz sampling of both sweeps gives one-sided suprema of $0.156022$\,m and $0.321835$\,m, consistent with the witness but not its proof: a positive sampled distance does not imply continuous separation (identical segments sampled at $\{0,1\}$ and $\{0,0.5,1\}$ give $0.5$ and $0$). Only the same-anchor comparison supports alignment, with a supremum of $4.488\times10^{-5}$\,m and seven cubes on both sides. The discrete cube set and the continuous body sweep are different objects; containing one does not contain the other.
+
+\emph{Seven common cubes are not swept-volume containment.} The executed stop and the stop predicted from the same future state touch the same seven unknown cubes, and that is where the agreement ends. Both sweeps use the body radius $0.433$\,m, so containment of one offset body in the other is containment of their centrelines. The directed Hausdorff distance on the two continuous centrelines, at $0.2$\,mm spacing with a $0.1$\,mm error bound, is $3.551$\,mm one way and $24.439$\,mm the other. Both are strictly positive, so neither tube contains the other; the smaller value is how far the executed body protrudes past the predicted body. It does not change the cube count or create contact, but a matching voxel set is not a containment test, and the predicted stop is not conservative on the strength of the seven-cube match alone.
+
+\emph{A $2\times2$ separates geometry from evidence policy.} The earlier pair compared the deployed two-tier centre gate, which admits unknown cells as unverified, with the exact capsule--AABB gate, which vetoes them. Two factors changed together. We therefore evaluate four cells at the same first state, on the same frozen map ($4{,}890$ known-free, $532$ occupied, cell $0.75$\,m), with the same query parameters (radius $0.433$\,m, latency $0.467$\,s, deceleration $2.85$\,m/s$^2$, lookahead $0.4$\,s): centre block or exact volume, crossed with a partial policy that vetoes only occupied cells or a strict policy that vetoes unknown and occupied cells. The partial arm is not the deployed corridor rule: it admits every unknown cell, an $\epsilon$-infinite reading chosen to hold the policy dimension fixed, and it cannot be read as the deployed gate's performance.
+
+At this state both geometries return the same binary verdict under each policy (Table~\ref{tab:policy2x2}). Under partial evidence both certify, with 264 unknown cells in the centre block and 5 in the exact volume; under strict evidence both refuse, with the same 264 and 5. Geometry changes the amount and location of offending evidence, not the verdict; the policy alone changes both predicates from permitted to refused. That is the identification the previous pair lacked, and it points the other way: the exact predicate sees fewer unknown cells because it tests the body volume rather than the $3\times3\times3$ centre block, so at fixed policy it is the \emph{less} conservative geometry.
+
+The same asymmetry holds over the recorded population. Recomputing all 1{,}049 queries that the five runs had permitted gives 82 certified and 967 refused for strict $3\times3\times3$ block geometry, 885 certified and 164 refused for strict exact volume; both partial policies certify all 1{,}049. There are 803 geometry disagreements under strict evidence and none under partial, and all 803 are $3\times3\times3$ refusal with exact clearance; not one is exact refusal with block clearance. The older strict block arm also refuses at segment 306. The \textsc{clear}$\to$\textsc{unknown} change in the paired flight is therefore an evidence-policy effect, not an exact-geometry effect. The 803 is a reconstruction-level count: the archive stored map deltas rather than per-query snapshots, and the same record carries 7{,}214 free-label differences attributable to seeding. We froze eleven representative states spanning all five cases and re-evaluated both predicates in a separate process on hash-verified, self-contained snapshots; all eleven reproduce the recorded verdicts and cell counts. That is a 1.4\% stratified sample, not a capture of all 803. Of the 34 visible-scene disagreements, the first is re-executed below in a fresh branch; the other 792 remain reconstruction-level.
+
+\emph{The 532 and 164 refusals are different predicates, and the ledger says so per query.} Two counts have been quoted against the same 1{,}049-query archive: 532 refusals under the exact closed volume at the authorization horizon and 164 under the strict predictive stop query. They are not interchangeable, and recomputing both on every query shows why (Table~\ref{tab:authstop}). The authorization predicate charges the exact capsule from the query pose to the endpoint of the permit horizon---at most $0.883$\,m ahead on this record, with no lookahead and no braking sweep---against the map in force. The stop predicate charges the predicted $0.4$\,s state and the full braking sweep (latency $0.467$\,s, deceleration $2.85$\,m/s$^2$). Of the 1{,}049, 516 pass both, 369 pass the stop query and fail the authorization horizon, one passes the horizon and fails the stop query, and 163 fail both. Hence $532=369+163$ and $164=163+1$: the difference is not an arithmetic inconsistency but a change of swept object and time range. The 369 are not 369 deployment errors. They are the per-query consequence of two different objects: the stop query covers the predicted $0.4$\,s state and the braking sweep from it, while the horizon check covers the capsule from the current pose to the permit endpoint. Neither set contains the other in general, and the log records verdicts, not the inference the controller drew from them. The ledger therefore establishes $\mathrm{StopQueryClear}\not\Rightarrow\mathrm{AuthorizationHorizonContained}$; it does not establish 369 uses of a stop-clear as a mission permit. Full $\mathrm{PermitValid}$ is stronger still, because it also requires evidence freshness and a feasible fallback, so none of the columns in Table~\ref{tab:authstop} is $\mathrm{PermitValid}$. A full mission authorization of the 24\,m leg is neither predicate; no count for that object is claimed. We therefore drop the unqualified phrase ``certified queries'' and label each number by the predicate that produced it.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.82}
+\caption{Per-query reconciliation of the two exact predicates on the same 1{,}049 originally clear queries. Authorization: exact capsule from the query pose to the permit-horizon endpoint at $0.433$\,m, current reconstructed map, no lookahead. Stop: exact predictive stop query with $0.4$\,s lookahead, $0.467$\,s latency, $2.85$\,m/s$^2$ deceleration, and unknown veto. The two margins are 517/532 and 885/164; the interior is the ledger.}
+\label{tab:authstop}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & stop clear & stop refused & total \\
+\midrule
+authorization passes & 516 & 1 & 517 \\
+authorization refused & 369 & 163 & 532 \\
+total & 885 & 164 & 1{,}049 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 369 cell is a clean non-implication, not a deployment count: $\mathrm{StopQueryClear}=1$ with $\mathrm{AuthorizationHorizonContained}=0$. It does not say that the controller issued a permit, and it does not carry evidence freshness or fallback feasibility. It also shows why the 803 geometry disagreements cannot be read as an exact-geometry benefit. Those disagreements are queries evaluated on states produced by the deployed partial policy; the strict block predicate refuses at the first query of the same mission, so a strict gate never reaches most of them. The exact predicate can be less conservative on a state that a strict gate would already have rejected. That is a statement about a counterfactual query population, not about a closed-loop strict system. The next paragraph reports a physical attempt in which one executed local \textsc{clear} is followed by uncovered motion, which is the stronger object.
+
+The physical arms separate what the verdicts cannot. All four resume frame 536 at $t=8.9333$\,s with the attitude identity to $3\times10^{-5}$\,deg, the requested and applied $z$ reference both at 8.0\,m, zero reference velocity, and \texttt{guard\_wait}$=0$; no earlier gate query exists in the run, so the gate history at the branch is empty. Both partial arms clear, fly and then stop: $3\times3\times3$ 24.125\,m with $1.089$\,m minimum centre clearance, exact 24.525\,m with $0.704$\,m, neither contacting, both passing the 15\,s stop with 900/900 intervals inside known-free coverage. Both strict arms refuse at the first state and stop at once: zero progress, no contact, the same 15\,s stop with $1.3\times10^{-5}$\,m/s terminal speed and $1.466$\,mm anchor error, but 0/900 intervals inside known-free coverage and 6{,}300 unknown cell-frames (seven cubes over 900 frames). Their $24.980$\,m clearance is the initial distance to the barrier, not a distance achieved by motion. The policy determines whether the vehicle flies or stops; the geometry determines how far the moving arm gets and how close it comes (the exact partial arm flies $0.400$\,m farther and stops $0.385$\,m closer). The strict policy does not buy evidence coverage: it ends in a stop that is uncovered for every interval, while the partial stop is covered for every interval. The sentence in the previous version that the exact rule spends progress ``to buy evidence coverage'' is withdrawn.
+
+\emph{The 900/900 stop window does not certify the 24\,m that precedes it.} The stop audit begins at the refusal and covers the fixed 15\,s window; it says nothing about the frames that produced the refusal state. Auditing the whole partial flights frame by frame, with the map delta in force at each frame and the exact capsule at $0.433$\,m, separates the two objects (Table~\ref{tab:flightaudit}). The $3\times3\times3$ arm has 2{,}953 flight frames over 24.178\,m; 158 frames (5.35\%) put the body capsule on at least one unknown cube, in one contiguous interval from global frame 536 to 693, with at most seven unknown and no occupied cube. The exact arm has 3{,}001 frames over 24.578\,m; the same 158 frames (5.26\%) fail, in the same interval, with the same seven-cube maximum and no occupied cube. The failing interval is the first 0.827\,m of horizontal flight, from $[0,0,7.943]$ to $[0.228,-0.793,8.002]$, lasting 2.633\,s; after it, 2{,}795 and 2{,}843 frames respectively are covered. The two arms fail on exactly the same interval because the gap is the evidence state at takeoff, not a difference between geometries: both first queries see the same missing cells. The correct reading is a partial-trajectory certificate: the stop is covered, the first 5.3\% of the flight is not, and the mission as a whole is neither. This does not show that the uncovered frames were unsafe---no occupied cube is involved---but it refutes the inference from a covered stop to a covered mission.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Full-flight known-free audit of the two partial arms, from the first clear query (global 536) to stop entry. Each frame is tested with the exact capsule at $0.433$\,m against the map delta in force. ``Uncovered'' is frames intersecting at least one unknown cube, with the percentage in parentheses. ``Stop'' is the separate 15\,s window. The $0.827$\,m interval is common to both arms.}
+\label{tab:flightaudit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+arm & frames & path (m) & uncovered & stop \\
+\midrule
+$3\times3\times3$ / partial & 2{,}953 & 24.178 & 158 (5.35\%) & 900/900 \\
+exact / partial & 3{,}001 & 24.578 & 158 (5.26\%) & 900/900 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{A geometry-only branch, and the narrow claim it supports.} The 803 disagreements are offline queries on states the deployed partial policy produced; they do not by themselves show what happens when only the geometric predicate changes in a closed loop. The visible mission supplies one such branch. Both runs start from the same seed, scene, map and controller and are identical through sample 449. From sample 450 the unknown veto applies to both; the only remaining difference is \texttt{WM\_EXACT\_VOLUME}. At that sample the block queries 405 cells and finds 267 unknown, while the exact capsule queries 8 and finds none; the block refuses and the exact predicate certifies. The block arm stops after 0.720\,m of progress from the first query, with 24.074\,m centre clearance and a 15\,s stop accepted at 0.359\,mm/s and 3.426\,mm anchor error. The exact arm continues, reaches the barrier, and stops after 24.525\,m from the first query, of which 23.805\,m follows the sample-450 switch, with 0.704\,m clearance, no contact, and a stop accepted at 0.558\,mm/s and 3.702\,mm. Its stop window is 900/900 inside known-free coverage; the block arm's stop window is 200/900, because it stops in the takeoff region that is still unlabelled (Table~\ref{tab:geometrybranch}).
+
+This is the first executed branch in which geometry alone changes a strict verdict and the physical outcome: a 0.720\,m stop against a 24.525\,m flight, with the exact arm subsequently stopped by three occupied cubes at the barrier rather than by unknown evidence. It is not a strict mission. A strict gate refuses at the first query, sample 306, under both geometries, so neither arm reaches sample 450 without the controlled partial prefix; the exact arm's full-flight audit still has 158 uncovered frames (5.26\%) in samples 305--462, the same takeoff interval as the partial audit. The branch therefore establishes reachability and a physical consequence of the geometric choice, not mission-level safety, and not a benefit: the exact arm's 24.525\,m is still not covered end to end. The late switch is a controlled probe at one decision state, and is labelled as such.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.80}
+\caption{Geometry-only branch at the first visible strict disagreement. All inputs and decisions are common before sample 450; from 450 the unknown veto is identical and only the geometric predicate changes. ``Progress'' runs from the first clear query (sample 306) to stop entry, with the increase after the sample-450 switch in parentheses for the exact arm; ``flight'' is frames/uncovered frames in the full-frame exact-capsule audit, and ``stop'' is the separate 15\,s window. Neither arm is a strict mission from takeoff.}
+\label{tab:geometrybranch}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+arm & verdict & unknown/cells & progress (m) & flight & stop & contacts \\
+\midrule
+$3\times3\times3$ & \textsc{unknown} & 267/405 & 0.720 & 145/145 & 200/900 & 0 \\
+exact & \textsc{clear} & 0/8 & 24.525 (23.805) & 3{,}001/158 & 900/900 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig12_evidence_chain.pdf}
+\caption{The evidence chain, with populations kept apart. Stages 1--2 are 1{,}049 historical queries replayed on their reconstructed maps. Stage 3 is one re-flown branch differing only in the geometric predicate from sample 450; stage 4 audits the executed prefix of that same branch; stage 5 is one future state replayed from the partial arm. The chain is a reading order for the failure, not a single closed-loop trace: an authorization refusal is not a stop refusal, a physical branch is not a mission certificate, and a stop that passes the fixed-window test is not a $\mathsf{CertifiedStop}$.}
+\label{fig:mechanism}
+\end{figure*}
+
+\enlargethispage{2\baselineskip}
+\emph{A local \textsc{clear} covers the stop after the lookahead, not the motion that reaches it.} The exact arm supplies the sharper certificate gap. At sample 450 the stop query checks a sweep that begins at $p+0.4\,v$. It inspects eight cells and finds no unknown and no occupied cell, so it returns \textsc{clear}. The certificate starts 24 frames (0.400\,s, 0.195\,m) after the decision state and extends 0.2696\,m forward. The executed frames 450--473 are not part of that sweep. In frames 450--462---13 of those 24 frames, 0.217\,s---the exact body capsule intersects three unknown cubes, at most three in one frame, nearest 0.342\,m; the cubes are $(0,0,7.5)$, $(0.75,0,7.5)$ and $(0.75,0,8.25)$. The certificate inspects the cells at $y=-1.5$ and $y=-0.75$; the three actual cells lie at $y=0$, so the intersection is empty. This is not an arithmetic defect in the capsule--AABB predicate: the predicate is correct for the object it is asked to check. It is a mismatch between a certificate over $[t_0+0.4,\,t_0+0.4+\text{brake}]$ and an action executed over $[t_0,\,t_0+0.4)$. The branch therefore exhibits $\mathrm{ExactStopQueryClear}=1$ and $\mathrm{SubsequentMotionContained}=0$ for 13 frames. The branch now carries a per-interval certificate ledger. Of 120 strict decisions after sample 450, 119 issue a permit and one rejects at sample 3306 on three occupied cubes. The 119 permits control 2{,}737 executed frames; 12 frames fail known-free coverage, all in the first permit's interval (31 unknown cell-frames), and only that permit's issue state has body-unknown (three cubes). The other 118 issue states and controlled intervals are clean. The certificate checks 8--18 forward cells; at the issue state the three unknown cells are in none of them, because the sweep begins at $t_0+0.4$ while the failing motion occupies $[t_0,t_0+0.4)$. It is a geometric-certificate ledger, not a $\mathrm{PermitValid}$ one: it carries cells, labels, map delta and interval, not evidence freshness or fallback feasibility. A prospective stop sweep still cannot certify the motion before its own start.
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{0.72}
+\caption{The $2\times2$ at the first visible decision state, with the same scene, seed, map, pose and controller. The two geometries are the $3\times3\times3$ centre-block predicate and the exact closed capsule--AABB predicate; ``centre'' is not used here for a cell-centre distance test. ``Cert.'' counts certified queries among the 1{,}049 recorded clear queries; those queries come from five earlier runs, not from these four arms. ``Stop audit'' is the 15\,s Definition~2 test followed by the number of stop intervals inside known-free coverage. Partial evidence here admits all unknown cells and vetoes only occupied cells; it is a controlled reading, not the deployed corridor rule. The deployed $3\times3\times3$ flight of 24.599\,m is excluded from this symmetric vector because its barrier halt has no 15\,s acceptance.}
+\label{tab:policy2x2}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Geometry / policy & verdict & cert. & progress (m) & min clear. (m) & contacts & stop audit \\
+\midrule
+$3\times3\times3$ / partial & \textsc{clear} & 1{,}049 & 24.125 & 1.089 & 0 & pass; 900/900 \\
+exact / partial & \textsc{clear} & 1{,}049 & 24.525 & 0.704 & 0 & pass; 900/900 \\
+$3\times3\times3$ / strict & \textsc{unknown} & 82 & 0.000 & 24.980 & 0 & pass; 0/900 \\
+exact / strict & \textsc{unknown} & 885 & 0.000 & 24.980 & 0 & pass; 0/900 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Denial does not imply a certified fallback.} Contract (B) requires a refused state to enter either a $\mathsf{CertifiedStop}$ or a $\mathsf{CertifiedTransition}$. At segment 306 the gate refuses; the executed 15\,s stop passes the fixed-window test but all 900 intervals fail known-free containment; the transition branch is not executed; and the set $\mathcal{K}_{\mathrm{fb}}$ of states with a certified fallback is not computed. The empirical conjunction is therefore
+\[
+\mathrm{Permit}=0,\quad \mathrm{StopTestPassed}=1,\quad \mathsf{CertifiedFallback}=0.
+\]
+This is not a claim that the physical stop was unsafe---it made no contact and satisfied the bounds---but that the contract's recovery obligation is undischarged. The system can correctly detect that it has no evidence to proceed, and still have no evidence-backed action to take instead. A runtime gate that checks only the action it is about to permit cannot establish this; it would have to establish, before issuing any permit, that every state it may enter is in $\mathcal{K}_{\mathrm{fb}}$, or that refusal is followed by a certified transition. That condition is stated here as a design requirement, not implemented as an algorithm.
+
+The older strict centre-block arm refuses at takeoff with 324 unknown cells in its stop sweep while the map rule still permits; it has 0.045\,mm (4.47$\times10^{-5}$\,m) of horizontal mission progress. An active bootstrap test---four rounds of eight optical headings, 32 scans with the body held at its takeoff anchor---still reports 250 known-free and 155 unknown cells every round, and an active test is therefore not a single-frame initialization artifact. Replaying the four snapshots at 0, 0.05, 0.1, 0.25, 0.5, 0.75 and 1.0\,m/s gives 20, 30, 40, 80, 155, 259 and 374 unknown cells: all 28 queries are \textsc{unknown}, including the zero-speed body query, so the failure is not an artifact of one target speed, though this protocol does not enumerate every sensing pose or startup policy. In the occupied-only comparison, prediction refuses 24 frames---0.4\,s---earlier than reaction and increases minimum clearance by 0.1926\,m. Both stop with no contact, ending at 0.56 and 0.55\,mm/s and 3.72\,mm from their anchors. The query never refuses while the map gate still permits, however, and the map gate itself stops at 1.282\,m: prediction is supported against the reactive form of the same rule, not as an improvement over the deployed map gate. On the unseen obstacle the same occupied-only rule certifies all 450 queries, never withdraws the permit, and records 200 contact events over 1{,}596 frames. The unseen case remains a negative control, not a success.
+
+A correction to our own audit has itself been corrected. The first version compared cell-centre coordinates from \texttt{tube()} with integer lattice keys from the map loader; the intersection was empty by construction, and the one unmatched coordinate per interval was reported as an uncovered cell. Recomputing with one coordinate convention, and freezing the map at the sequence visible to the gate, gives a different result. At $\epsilon=0$ a centre-lattice test contains all 3{,}596 executed intervals across the four runs, and none intersects a known-occupied cell; at $\epsilon=0.208$ three runs pass and the strict takeoff refusal fails at a single cell $(0,0,7.5)$, 0.4449\,m from the path. But a centre pass is not a volume pass. The cell $(0,0,7.5)$ has its centre 0.4497\,m from the body and 0.0547\,m from the body to its cube, exactly the object-mismatch mechanism; its neighbour $(0.75,0.75,7.5)$ misses at 0.533144\,m. A positive control (a cube straddling the path) gives 0 and a negative control 7.414\,m. Controls---analytic face, edge, corner, inside, zero-length, parallel-face and endpoint cases, 1{,}000 random segment--box pairs to $3.6\times10^{-15}$\,m, 48 axis permutations, and closed contact at $d=r$---fix the predicate independently. The independent cube audit---each label a closed $0.75$\,m cube, each segment tested against the cube---finds that at $\epsilon=0$ only three of the four runs pass. The strict takeoff refusal fails in all 899 intervals, against seven persistent unknown cubes, the nearest 0.069902\,m at frame 1{,}201; the other three runs pass. At $\epsilon=0.208$ it is still three of four, with up to fourteen unknown cubes per interval. Of the four pre-contact fixtures, two pass at the base radius ($a_{3300}$ fails all 899 intervals at 0.295635\,m, $a_{3340}$ fails 736 at 0.391904\,m, both at cell $(7.5,-23.25,8.25)$), and none passes at 0.208\,m. No run or fixture puts the body volume on an occupied cube at either radius. The coordinate repair removed false failures; the volume audit restores a smaller failure of a different shape. The earlier 4/4 failure was a representation error; the 4/4 pass that replaced it was a centre-lattice result. Neither is a CertifiedStop over the fallback set, because only the flown members are tested.
+
+The timing boundary is now a property of two different jobs. Across the five corrected runs, 21{,}195 in-loop index updates peak at 4.1527\,ms with zero overruns and 823 centre-predicate stop queries at 0.6251\,ms. The exact predicate, compiled and timed at the operating radii, is not the 49.4/55.5\,ms object of the earlier audit. That audit generated one candidate box of 1.633\,m and evaluated five radii per query; at 0.433 and 0.641\,m separately, with a box sized to the radius, it costs 0.05--0.13\,ms median and 0.13--0.30\,ms at p99 over all 30{,}633 intervals and 30{,}636 stop frames (Table~\ref{tab:r33}). Two reported maxima, 282.6 and 67.4\,ms, did not reproduce. Three repeats of each scan---32{,}397 interval and 32{,}400 stop calls---gave maxima 0.59 and 2.25\,ms and no call above 5\,ms; at 0.641\,m the same two frames cost 0.80 and 0.52\,ms. Candidate volume cannot explain that contrast, so the events are consistent with a host-scheduling transient, not with geometric work. No scheduler log or performance trace was collected, so preemption is a plausible hypothesis rather than an identified cause; allocation, cache misses and runtime activity remain untested alternatives. That identifies a timing hazard; it does not bound $T_{\mathrm{WCET}}$, and the 0.339\,ms single in-loop query is not a worst-case measurement. In the loop the kernel is compiled during index construction, outside the control callback; the first safety-critical exact query then costs 0.339\,ms, and the decision block containing it costs 168.6\,ms. \emph{The ordering that would make this safe is not measured}: the run does not timestamp compilation, arming and first motion, so $t_{\mathrm{compiled}}<t_{\mathrm{armed}}\le t_{\mathrm{first\ motion}}$ is unproven, and the body has already climbed 6.643\,m before the first decision. A fresh-cache measurement on this host costs 1{,}415\,ms before the first decision (463\,ms import and 952\,ms first call); that is a start-up cost only under a build that compiles before arming or ships a precompiled kernel, and this run neither proves that order nor covers cache invalidation or map rebuild. The block is not geometry: depth capture is 60.2\,ms, map update 100.4\,ms, point-cloud conversion 0.32\,ms, journaling 4.95\,ms and readback 0.09\,ms, 166.0\,ms in total, with one depth pass in 308 frames. A single exact query fits the 16.67\,ms step; perception does not, and replacing the audit predicate is not the same repair as making the gate real-time.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.66}
+\caption{The exact predicate at the radii the gate uses, not the five-radius audit batch. Ranges are over five runs; $n$ is 30{,}633 intervals and 30{,}636 stop frames. The $\dagger$ values are full observed maxima, 282.6 and 67.4\,ms; the max column excludes them because three repeat scans of the same calls give 0.59 and 2.25\,ms and no call above 5\,ms. The excluded column is descriptive, not a worst-case bound; no scheduler trace identifies the cause of either spike.}
+\label{tab:r33}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Query & $r$ (m) & $n$ & p50 & p99 & max (excl.) & full max \\
+\midrule
+interval & 0.433 & 30{,}633 & 0.048--0.051 & 0.134--0.157 & 0.259--0.945 & 282.6$^\dagger$ \\
+interval & 0.641 & 30{,}633 & 0.096--0.130 & 0.234--0.275 & 0.598--1.748 & --- \\
+stop & 0.433 & 30{,}636 & 0.056--0.061 & 0.139--0.177 & 0.290--5.194 & 67.4$^\dagger$ \\
+stop & 0.641 & 30{,}636 & 0.100--0.138 & 0.258--0.301 & 0.403--3.535 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A differential test over 60 map updates and 6{,}000 queries finds zero verdict or first-offence disagreements between the incremental index and naive recomputation. What remains uncomputed is the full forward viable set $\mathcal{K}_{\mathrm{fb}}(M_\tau)$ over future maps and the disturbance set $\mathcal{W}$: the flights evaluate one recorded stopping controller on the map in force, not a robust fallback over all trajectories.
+
+Stage attribution, rather than another query microbenchmark, localizes the remaining cost. In a paired 450-scan execution, legacy and vectorized map updates produce identical final free and occupied sets, identical guarded and prospective verdicts, and a maximum trajectory difference of 0\,m over 11{,}556 common samples. Vectorization reduces mean map-update time from 85.64 to 45.01\,ms and mean total depth perception from 138.98 to 98.75\,ms; the worst complete decision falls from 230.30 to 163.33\,ms. All 450 full decision blocks in each run still exceed 16.67\,ms. A stop-and-scan controller therefore decides on the existing certificate, freezes the reference at the current body position, executes a held physics step and only then performs blocking depth capture. In the vectorized run, all 450 decision-to-reference-write intervals meet 16.67\,ms (maximum 7.35\,ms), but 23 of 450 decision-to-physics-return intervals exceed it (maximum 19.98\,ms). Pairing the pre-hold state with the state returned by that step shows that all 450 steps slow the body, by 18.7--36.5\,mm/s (median 21.2), with at most 6.25\,mm of displacement. A speed-matched no-hold baseline---the ordinary transition in the same run whose pre-step speed is closest, holds and their $\pm3$ frames excluded---has a median drop of 4.1\,mm/s; the hold's incremental drop is 17.7\,mm/s (16.0--63.8), and all 450 hold steps are more negative than their match (speed mismatch median 0.004\,mm/s, maximum 16.2\,mm/s). This is an observational match, not a no-hold replay, and it does not isolate the command from the controller state that preceded it; it does show that the one-step deceleration is not the ordinary deceleration of this trajectory. It remains an immediate one-step response, not a stopping distance: the hold is not shown to be a CertifiedStop, and the 23 late returns remain. These intervals separate issuing protection from completing a simulation step; neither is a claim that depth sensing runs at 60\,Hz.
+
+\subsection{The input domain is not the world}
+The trajectories diverge before the barrier: the perception-enabled vehicle leaves the planned line 4\,m early and clears the north face by 3.42\,m; the other holds the line and crosses at 0.25\,m---each a correct answer to its own input. $P$'s input is what this flight observed, $G$'s what someone modelled before it; both come from one source, so a crane entering after a map is cut is unseen by both. Fig.~\ref{fig:timeline} puts this on a log axis. Panel~(c) splits nineteen decisions at $C_{\min}=0.40$: all \textsc{undecidable} below, all definite above.
+
+\subsection{Design Principles for Motion-Certified Gates}
+
+\begin{enumerate}
+\item \textbf{Declare the input domain, and do not let acceptance read the same source as control.} Space a criterion does not know must return \textsc{undecidable}, and survive to consumption: an empty map must never evaluate to a number. Two criteria on one memory are one measurement reported twice.
+\item \textbf{Carry one channel whose input is the world, and show silence with the verdict.} Contact is late but not a representation; a clearance number without coverage claims a region nobody looked at.
+\item \textbf{Audit the audit geometry before trusting its refusals---and its passes.} A containment checker must use the same cell representation as the map, the same map prefix the gate saw, and the same geometric object the contract names. Here a centre-versus-index mismatch manufactured four 899-interval failures; a positive and a negative control caught it. A second pass with one representation then returned 4/4 at the body radius---and that pass was still wrong, because ``body centre in a free cell'' is not ``body ball inside the free volume''. A $0.75$\,m cube whose centre is 0.4449\,m away intersects a 0.433\,m ball. The corrected volume audit gives 3/4 online and 2/4 fixtures at the same radius, so both the failure and the repair had to be audited. A geometric verdict is evidence only after representation, volume and boundary controls have all been calibrated.
+\end{enumerate}
+
+The protocol is the transferable contribution, and it is stated as a six-tuple per check: the input state, the object actually checked, the time interval over which that object is claimed, the map version read, the returned verdict, and the execution evidence that can falsify the claim independently. Table~\ref{tab:audit} applies it to the five safety checks and adds the geometry branch as a control. The tuple is not a checklist of quantities: it is the statement that a verdict has no meaning until its object interval, its map prefix and its executed counterpart are named. Two entries carry the paper's failure: the stop query's interval begins at $t+0.4$ while the action begins at $t$, and the fallback entry returns a Definition~2 pass with zero certified intervals.
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{0.78}
+\caption{A reusable audit protocol applied to this mission. The six fields occupy four data columns beside the check name: input and checked object; claimed interval and map version; verdict; independent execution test. ``Prefix'' means the map delta in force at the decision or frame, reconstructed from the log; no row reads a later map. The last row is the geometry-only branch, not a mission certificate.}
+\label{tab:audit}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+check & input $\to$ checked object & interval / map & verdict & executed test / result \\
+\midrule
+authorization horizon & pose and velocity at query $\to$ exact capsule from pose to horizon endpoint & $[t,t+h]$, $h\le0.883$\,m; prefix at $t$ & 517 pass / 532 refuse & historical; no execution for this object \\
+stop query & pose and velocity at query $\to$ predicted $0.4$\,s pose plus braking sweep & $[t+0.4,t+0.4+\text{brake}]$; prefix at $t$ & 885 pass / 164 refuse & 369 stop-clear but horizon-refused; no permit inferred \\
+executed body & flown pose each frame $\to$ exact capsule between consecutive poses & $[t_0,t_{\mathrm{stop}}]$, $1/60$\,s; prefix at every frame & 2{,}843 covered / 158 uncovered & no contact; mission not certified \\
+certificate & sample 450 \textsc{clear} $\to$ eight-cell stop sweep from \mbox{$p+0.4\,v$}; 119-permit ledger & $[t_0+0.4,t_0+0.4+0.2696]$; prefix at sample 450 & 0 unknown / 0 occupied; 1/119 body-unknown at issue & 12/2{,}737 frames uncovered, 31 unknown cell-frames; unknown intersection empty \\
+fallback & terminal state $\to$ 15\,s window, Def.~2, known-free coverage & $[t_{\mathrm{stop}},t_{\mathrm{stop}}+15]$; prefix at stop & Def.~2 pass & 899/900 intervals uncovered; 0 certified \\
+geometry branch & same state and seed $\to$ one predicate only at sample 450 & one decision; fixed map & block refuse / exact \textsc{clear} & 0.720\,m stop vs 24.525\,m flight; neither a strict mission \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\input{add_contract.tex}
+
+\section{Limitations and Threats}
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{Six corridors, one box.} The placement sweep reproduces the gap but for one 4\,m side-shift (0.309\,m, diagonal): invariance holds for where the box sits, not whether it blocks.
+\item \textbf{Recorded contact, never consumed.} The force channel is logged, never read, so contact mitigation is untested; the positive verdict fires only off-route, all 38 correct.
+\item \textbf{The unsound certificate takes two factors:} no depth from the box, and a $\pm20$\,m band; with depth it passes at 3.42\,m, without it the map stays empty.
+\item \textbf{The isolating certificate needs a short corridor.} No 3\,m tube is both fully covered and wholly free: of 3{,}426 poses the 79 whose tube held the box kept 29--39 unknown cells (best 0.628). The guarded corridors at 0.88\,m are that isolating object, not the 3\,m tube; their tier-1 now traverses voxels rather than sampling them, but the tier-2 ring admits unknown cells and the sweep of the body is not certified (Def.~1).
+\item \textbf{Wait and braking.} Bounded wait ends 0.383\,m nearer the box than the plain stop: waiting cannot manufacture evidence. $vT+v^2/2a\approx0.81$--$1.41$\,m fits inside 24.9\,m---feasible, not invariant (Sec.~\ref{sec:validity}). The waits were flown with the barrier present, so no obstacle-free baseline is needed for these numbers; what they show is that waiting converts a halt into a slower contact (0/0/2 task frames, 83/272/287 full-run), not into a clean stop.
+\item \textbf{A fixed sphere is a scalar for a configuration.} The 0.2505\,m inscribed radius covers head-on approach only; the diagonal is 0.3094\,m, the worst orientation 0.4330\,m. The literature has moved from constant spheres to fixed ellipsoids to dynamic ellipsoids whose axis follows the arm's extension $h(t)$, with capsule links. A manipulator on a moving airframe needs the last form, and not for precision: arm swing moves the centre of mass and the inertia tensor, so the bound is coupled to the controller and no static envelope is sound. Neither is modelled here; the scope remains one sample, one scene, one box.
+\item \textbf{A stop command passes the fixed-window test on seven cells; the deployed policy never asks for one.} The guarded branch re-anchors the commanded setpoint to the body every frame, so the 3.0\,s hold halts at 0.225\,m/s and contacts 0.267\,s later---a policy choice, not a property of the airframe (Fig.~\ref{fig:stopevents}). With the setpoint frozen at the refusal, seven of fifteen re-flown cells never touch and satisfy both bounds at 15\,s, while the eight that touch do so 0.18--0.77\,s after the refusal; the refusal distance is injected from ground truth, so what passes is the controller, not a perception-independent policy. Two closed-loop arms refuse on the gate's own map and pass at the same deadline (7.08\,s, 0.55\,mm/s, 3.7\,mm, no contact), on the visible scene only. Every mission still ends with the deployed hold, one airframe, one map convention and one updater; the 15\,s window and both tolerances were fixed after these settling times were observed, so the test re-judges existing trajectories. The $2\times2$ is one scene, one seed, one updater. The horizon audit's witness is constructed and its station-step gap is bounded; at frame level all 30{,}633 intervals are audited with exact cubes, but its tracking tube is measured on one airframe, bounds deviation from the path and not from the reference at the same instant, and rests on correlated frames. The executed-region monitor is specified and priced, not flown: 3{,}595 of 30{,}636 frames and 3{,}642 of 30{,}633 segments fail at 0.433\,m, 27{,}411 and 27{,}410 at 0.208\,m. Six historical states and two earlier triggers are re-flown, not all 37; the 532 base-radius and 954 inflated refusals are not model-audited. Eight wall-contact and three free-space measurements falsify the model by 82.3--85.5\,mm and 46.9--69.6\,mm; the envelopes remain one-seed fits. The current-map stop query is executed predictively, but the forward viable set over future maps remains uncomputed. A real fallback from the measured $0.4$\,s future state reproduces the pose to 0.214\,mm and stops in 0.052\,m with no contact, but 899/900 intervals are uncovered and it is neither a $\mathsf{CertifiedStop}$ nor a collision. Strict containment stops at takeoff with no progress; segment 306 is the concrete instance: $\mathrm{Permit}=0$, Definition~2 passes, 0 certified. Planning certifies the shape of the obligation, not an execution of it. \item \textbf{The component repair is in the loop; the complete gate is not real-time.} The exact cube test now covers all 30{,}633 intervals and fails 3{,}642 at the base radius and 27{,}410 at 0.641\,m. The 1.4\,mm handover is the opposite case: both endpoints lie inside an unknown cube, 73.7\,mm from its face, which establishes failure under the map in force rather than a timely map or a continuous certificate beyond the straight-segment bound. In the corrected flights the incremental index and stop query run in the 60\,Hz callback: 21{,}195 updates peak at 4.1527\,ms with no overruns, and 823 centre queries peak at 0.6251\,ms. One exact query, with the kernel compiled at index construction, costs 0.339\,ms; its decision block costs 168.6\,ms, of which sensing is 166.0\,ms. The single query fits 16.67\,ms; no worst-case bound is established, and the complete decision reaches 649.5\,ms when depth blocks. The strict-policy gate refuses at segment 306 during takeoff and stops for 15\,s with no contact and zero horizontal progress, so the end-to-end claim is negative for utility as well as timing. A reordered stop-and-scan experiment writes protection within 16.67\,ms in all 450 scans but returns 23 held physics steps late (maximum 19.98\,ms): a prompt protective path, not an end-to-end loop. The executed-fallback audit failed twice---first by mixing cell centres with lattice keys, then by keeping a centre predicate on a volume test. The exact cube audit gives 3/4 online and 2/4 fixtures; the strict takeoff run crosses seven persistent unknown cubes, nearest 69.9\,mm. The new segment-306 stop has its own frozen-map audit: all 900 intervals fail, seven unlabelled cubes at the base radius and fourteen at 0.641\,m, nearest 68.4\,mm, so a no-contact stop passes Definition~2 and is not a $\mathsf{CertifiedStop}$. The ordering $t_{\mathrm{compiled}}<t_{\mathrm{armed}}$ is not measured; the 1{,}415\,ms is a start-up cost only under a build that compiles before arming. What survives is executed-trajectory containment at three of four, not a \textsc{CertifiedStop} over the fallback set.
+\item \textbf{The 954 inflated rejection is only partly decomposed.} The 532 and 954 query-level denials are a retrospective re-audit of permits already issued, not the number a closed-loop gate would produce: a refusal at the first denied query changes the trajectory, the map and every later query. They are also not all frontier evidence. With $h/2=0.375$\,m and $r_{\mathrm{env}}=0.433$\,m, one known-free cube cannot contain the body envelope even when the body centre sits at its centre, so part of the denial is the lattice's inability to represent the body, not a missing observation. A boundary probe now separates the two. Subdividing the labelled union to $0.375$\,m is exactly identity---no new labels are created---so the fine count stays 954 and cannot be improved without new sensing. Coarsening to $1.5$\,m makes all 1{,}049 \textsc{clear} queries refuse, which shows the count is not resolution-invariant. Removing a $0.125/0.25/0.35$\,m outer shell from every unknown cube leaves $844/558/302$ refusals; their penetration has median $0.3249$\,m and ninetieth percentile $0.5797$\,m. A $0.25$\,m shell is not a small perturbation: the core side is $0.75-2(0.25)=0.25$\,m, so the retained unknown volume is $(0.25/0.75)^3=1/27=3.70\%$ and $96.3\%$ of each cube is excluded from the check. The 396 historical refusals that become non-refusals do so under this specified erosion; this ablation does not establish that additional sensing could certify those regions, because erosion creates no new labels. The 558 that persist reach outside the quarter-cell shell even after that relaxation. These are boundary-erosion and coarsening proxies, not a re-voxelized map: no flight was run at another resolution, and a different evidence convention or smaller body radius can move the rate. The paper reports the rate for one lattice and one updater, not a property of strict gating in general.
+\end{enumerate}
+
+\section{Conclusion}
+
+A runtime gate is not made safe by making its query exact. It is made safe by certifying the object the robot will execute. MCG makes that object explicit: a permit names the action, its swept body, the map prefix, the validity interval, and the fallback that discharges a refusal. The instantiation shows that the discipline is measurable---369 stop-clear but horizon-refused queries, a 13-frame gap after a sample-450 \textsc{clear}, and 12 uncovered frames among 2,737 executed frames---and that geometric exactness alone does not supply it. The same discipline defines the remaining work: certify the action interval online at control rate, discharge refusals with a certified stop, and extend the evidence beyond one scene, one airframe, and one map. The contribution is an acceptance object that can be checked before a robot moves, not a post-hoc explanation of one mission.
+
+\vspace{4pt}
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{1}
+\scriptsize
+\setlength{\baselineskip}{7.4pt}
+\setlength{\itemsep}{0pt}
+\bibitem{isaacsim} NVIDIA, ``Isaac Sim: Robotics simulation platform,'' 2025.
+\bibitem{isaaclab} M.~Mittal \emph{et al.}, ``Orbit: A unified simulation framework for interactive robot learning environments,'' \emph{IEEE RA-L}, vol.~8, no.~6, pp.~3740--3747, 2023.
+\bibitem{octomap} A.~Hornung, K.~M.~Wurm, M.~Bennewitz, C.~Stachniss, and W.~Burgard, ``OctoMap: An efficient probabilistic 3D mapping framework based on octrees,'' \emph{Autonomous Robots}, vol.~34, no.~3, pp.~189--206, 2013.
+\bibitem{voxblox} H.~Oleynikova \emph{et al.}, ``Voxblox: Incremental 3D Euclidean signed distance fields for on-board MAV planning,'' in \emph{IROS}, 2017.
+\bibitem{bircher} A.~Bircher \emph{et al.}, ``Receding horizon path planning for 3D exploration and surface inspection,'' \emph{Autonomous Robots}, vol.~42, pp.~291--306, 2018.
+\bibitem{shielding} M.~Alshiekh, R.~Bloem, R.~Ehlers, B.~K\"onighofer, S.~Niekum, and U.~Topcu, ``Safe reinforcement learning via shielding,'' in \emph{AAAI}, 2018.
+\bibitem{capt} C.~W.~Ramsey, Z.~Kingston, W.~Thomason, and L.~E.~Kavraki, ``Collision-affording point trees: SIMD-amenable nearest neighbors for fast collision checking,'' in \emph{RSS}, 2024.
+\bibitem{mpcc} M.~Krinner, A.~Romero, L.~Bauersfeld, M.~Zeilinger, A.~Carron, and D.~Scaramuzza, ``MPCC++: Model predictive contouring control for time-optimal flight with safety constraints,'' in \emph{RSS}, 2024.
+\bibitem{certifiable} D.~R.~Agrawal, T.~Kim, R.~Govindjee, T.~Adeshara, J.~Yu, A.~Ravikumar, and D.~Panagou, ``Certifiably-correct mapping for safe navigation despite odometry drift,'' in \emph{RSS}, 2025.
+\bibitem{visafe} P.~Kapoor \emph{et al.}, ``Demonstrating ViSafe: Vision-enabled safety for high-speed detect and avoid,'' in \emph{RSS}, 2025.
+\bibitem{poisson} G.~Bahati, R.~M.~Bena, and A.~D.~Ames, ``Dynamic safety in complex environments: Synthesizing safety filters with Poisson's equation,'' in \emph{RSS}, 2025.
+\bibitem{latent} K.~Nakamura, L.~Peters, and A.~Bajcsy, ``Generalizing safety beyond collision-avoidance via latent-space reachability analysis,'' in \emph{RSS}, 2025.
+\bibitem{leveling} P.~Kunapuli, J.~Welde, D.~Jayaraman, and V.~Kumar, ``Leveling the playing field: Carefully comparing classical and learned controllers for quadrotor trajectory tracking,'' in \emph{RSS}, 2025.
+\bibitem{rapid} M.~Kim \emph{et al.}, ``RAPID: Robust and agile planner using inverse reinforcement learning for vision-based drone navigation,'' in \emph{RSS}, 2025.
+\bibitem{pfd} P.~Roth, J.~Frey, C.~Cadena, and M.~Hutter, ``Learned perceptive forward dynamics model for safe and platform-aware robotic navigation,'' in \emph{RSS}, 2025.
+\bibitem{rialto} M.~Torne \emph{et al.}, ``Reconciling reality through simulation: A real-to-sim-to-real approach for robust manipulation,'' in \emph{RSS}, 2024.
+\bibitem{lavalle} S.~M.~LaValle, \emph{Planning Algorithms}. Cambridge, U.K.: Cambridge Univ. Press, 2006.
+\bibitem{dwa} D.~Fox, W.~Burgard, and S.~Thrun, ``The dynamic window approach to collision avoidance,'' \emph{IEEE Robot. Autom. Mag.}, vol.~4, no.~1, pp.~23--33, 1997.
+\bibitem{apf} O.~Khatib, ``Real-time obstacle avoidance for manipulators and mobile robots,'' \emph{Int. J. Robot. Res.}, vol.~5, no.~1, pp.~90--98, 1986.
+\bibitem{orbslam3} C.~Campos, R.~Elvira, J.~J.~G\'omez Rodr\'iguez, J.~M.~M.~Montiel, and J.~D.~Tard\'os, ``ORB-SLAM3: An accurate open-source library for visual, visual-inertial, and multimap SLAM,'' \emph{IEEE Trans. Robot.}, vol.~37, no.~6, pp.~1874--1890, 2021.
+\bibitem{vinsmono} T.~Qin, P.~Li, and S.~Shen, ``VINS-Mono: A robust and versatile monocular visual-inertial state estimator,'' \emph{IEEE Trans. Robot.}, vol.~34, no.~4, pp.~1004--1020, 2018.
+\end{thebibliography}
+
+\input{app_formal.tex}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+

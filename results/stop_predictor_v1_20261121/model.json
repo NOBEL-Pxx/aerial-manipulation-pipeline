@@ -1,0 +1,67 @@
+{
+  "schema": "stop_envelope_v1",
+  "training_runs": [
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.35_d1.00",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.35_d0.70",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.35_d0.40",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.70_d1.00",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.70_d0.70",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v0.70_d0.40",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v1.00_d1.00",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v1.00_d0.70",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_boundary_20261120\\v1.00_d0.40",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.70_d0.50",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.70_d0.60",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.70_d0.65",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.35_d0.45",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.35_d0.50",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\braking_refinement_20261121\\v0.35_d0.60",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\fixed_anchor_audit_20261120\\fixed_anchor",
+    "C:\\Users\\Administrator\\Documents\\ChatGPT\\\u9752\u82d7\u8ba1\u5212\\results\\fixed_anchor_audit_20261120\\fixed_anchor_delay02"
+  ],
+  "training_count": 17,
+  "uncensored_fit_count": 10,
+  "residual_coef": [
+    0.1768316642642281,
+    -0.3991725909209581,
+    0.5096006205176116,
+    -0.339379978186761
+  ],
+  "final_error_coef": [
+    0.016638313782553687,
+    -0.006043675621612912,
+    0.05049103324457873,
+    0.05322441031381743
+  ],
+  "final_speed_coef": [
+    0.022640307133841946,
+    -0.08457842644625559,
+    0.10692376083248215,
+    -0.0045352971386532995
+  ],
+  "return_coef": [
+    0.22601924843724097,
+    -0.5551292232100504,
+    1.0144164291475444,
+    0.6964475791011204
+  ],
+  "settling_time_coef": [
+    8.596769851065197,
+    -6.967701241785633,
+    7.947701990077462,
+    -2.6061618056402343
+  ],
+  "residual_risk_threshold_m": 0.2748002332670756,
+  "advance_calibration_margin_m": 0.00844638520065549,
+  "physical": {
+    "deceleration_m_s2": 1.5,
+    "reach_proxy_m": 0.2505
+  },
+  "limitations": [
+    "small sample",
+    "mostly one heading and height",
+    "empirical calibration, no conformal guarantee",
+    "contact responses censored and excluded from free-dynamics fit",
+    "risk threshold absorbs geometry/model error; not a measured body radius"
+  ]
+}

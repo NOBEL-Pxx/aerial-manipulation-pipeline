@@ -1,0 +1,215 @@
+{
+  "stage": "P10",
+  "title": "飞行机械臂物理见证重判与任务语义闭合",
+  "certified": false,
+  "certification_reason": "认证定义与对应证据尚未建立；P10 只完成审计与重分类。",
+  "status": "AUDIT_COMPLETE_WITH_NEGATIVE_RESULTS",
+  "constraints": {
+    "P9_logs_unmodified": true,
+    "P9_controller_unmodified": true,
+    "P9_simulation_model_unmodified": true,
+    "new_controller": false,
+    "large_scale_rescan": false,
+    "algorithm_innovation_claimed": false
+  },
+  "p10_1_allocation": {
+    "applied_wrench_inconsistency": false,
+    "command_allocation_shortfall": true,
+    "twelve_s_classification_primary": "TIME_RELAXED_PHYSICAL_WITNESS",
+    "twelve_s_classification_secondary": "COMMAND_ALLOCATION_SHORTFALL",
+    "strict_desired_wrench_witness": false,
+    "r_cmd_opt_max": 0.10660701043032057,
+    "r_cmd_pinv_max": 0.19735218989975062,
+    "r_actual_des_max": 0.9818755309063698,
+    "r_inj_body_max": 6.6404661512314e-15,
+    "r_inj_world_max": 4.828592746002905e-16,
+    "desired_alloc_points_over_1e-3": 11,
+    "cmd_shortfall_points_over_1e-3": 11,
+    "actual_des_points_over_1e-3": 4778,
+    "motor_update_err": 0.0,
+    "cmd_order_err": 0.0,
+    "tau_consistency_err": 0.0,
+    "extra_xfrc": 0.0,
+    "extra_qfrc": 0.0,
+    "all_actual_motor_legal": true,
+    "all_cmd_legal": true,
+    "applied_wrench_consistent_body": true,
+    "applied_wrench_consistent_world": true
+  },
+  "p10_2_task_R": {
+    "task_error_definition": "sqrt(mean_t (max_j |q_des_j - q_j|)^2)",
+    "includes_initial_time": true,
+    "includes_all_joints": true,
+    "startup_exclusion": false,
+    "cycles_checked": 6.0,
+    "initial_reference_error_rad": 0.4333148337422221,
+    "task_error_tolerance_rad": 0.12,
+    "strict_max_interpretation": "CONFLICT_AT_T0",
+    "implemented_rms_interpretation": "NOT_A_LOGICAL_CONFLICT_BUT_NO_WITNESS",
+    "task_R_witness": false,
+    "C2_original": {
+      "task_error_rms": 0.47559965783351416,
+      "max_reference_error_rad": 2.016775027155481,
+      "final_reference_error_rad": 0.5943222500766674,
+      "max_attitude_deg": 179.95804851326875,
+      "max_joint_velocity_rad_s": 12.430145869972831
+    },
+    "C2_smooth": {
+      "task_error_rms": 0.08197271014525621,
+      "max_reference_error_rad": 0.23563854307828946,
+      "initial_reference_error_rad": 0.0,
+      "max_attitude_deg": 49.7961876174663,
+      "max_joint_velocity_rad_s": 8.19778330054821
+    },
+    "R_M_q": {
+      "task_error_rms": 0.06958929837144938,
+      "max_reference_error_rad": 0.11755914411632107,
+      "max_attitude_deg": 31.199719971283265,
+      "max_joint_velocity_rad_s": 7.296096421565309,
+      "task_success": false
+    },
+    "R_M_q_qd": {
+      "task_error_rms": 0.45882892640652756,
+      "max_reference_error_rad": 1.87805903472049,
+      "max_attitude_deg": 179.38690046520415,
+      "max_joint_velocity_rad_s": 9.41007338510766,
+      "task_success": false
+    }
+  },
+  "p10_3_task_R_12": {
+    "original_task_R_deadline_s": 3.0,
+    "declared_task_R_12_deadline_s": 12.0,
+    "deadline_explicitly_allowed_by_original_task_R": false,
+    "six_cycles_complete": true,
+    "task_success_rms": true,
+    "task_error_rms": 0.027407207879833726,
+    "strict_max_reference_error_rad": 0.4365328897435434,
+    "strict_max_task_success": false,
+    "max_attitude_deg": 12.7016106197744,
+    "max_joint_velocity_rad_s": 6.737313704912145,
+    "max_joint_torque_Nm": 5.0,
+    "max_base_y_m": 0.19942698630100417,
+    "min_wall_clearance_m": 0.09789529508483286,
+    "contact_normal_max_N": 0.0,
+    "classification": "TIME_RELAXED_PHYSICAL_WITNESS",
+    "classification_secondary": "COMMAND_ALLOCATION_SHORTFALL",
+    "strict_desired_wrench_witness": false,
+    "actual_physical_execution_valid": true,
+    "not_a_task_R_witness": true
+  },
+  "p10_4_task_G": {
+    "CONTACT_DWELL_PASS": true,
+    "FORCE_TRACKING_PASS": "UNSPECIFIED",
+    "RETREAT_PASS": false,
+    "BASE_TARGET_PASS": "UNSPECIFIED",
+    "FULL_TASK_G_PASS": "FAIL",
+    "hold_window": {
+      "duration_s": 0.32,
+      "start_s": 3.48,
+      "end_s": 3.7975,
+      "min_force_N": 5.001710756675019,
+      "max_force_N": 5.1998485899907685,
+      "pass": true
+    },
+    "full_window_duration_s": 0.61,
+    "hold_full_window_note": "P9.5 0.61 s window crosses into retreat; hold-only window is 0.32 s.",
+    "force_tracking_10N": {
+      "mean_force_N": 5.129695327649569,
+      "mean_error_N": -4.870304672350431,
+      "mae_N": 5.399682703061564,
+      "rmse_N": 5.579951472979722,
+      "tolerance": "UNSPECIFIED"
+    },
+    "retreat": {
+      "final_force_N": 4.687571935896637,
+      "final_l2_contact": true,
+      "last_contact_t_s": 4.1975,
+      "final_window_contact_free": false
+    },
+    "final_ee_error_m": 0.007021602155684346,
+    "final_base": [
+      7.071529034509906e-18,
+      0.022578829171666814,
+      1.5936512079969414
+    ],
+    "final_base_error_m": 0.01822069059539401,
+    "base_target_tolerance": "UNSPECIFIED in Task G",
+    "max_force_N": 25.805852857429247,
+    "max_attitude_deg": 13.702642123822862,
+    "max_joint_velocity_rad_s": 3.1378581641190135,
+    "max_joint_torque_Nm": 1.7210992551476196,
+    "max_base_y_m": 0.15,
+    "max_r_inj_body": 6.4031719930553134e-15,
+    "max_extra_xfrc": 0.0,
+    "max_extra_qfrc": 0.0,
+    "repeats": {
+      "hold_dwell_pass": "9/9",
+      "full_task_g_pass": "0/9",
+      "retreat_pass": "0/9",
+      "soft_max_force_N": 15.19153338533319,
+      "nominal_max_force_N": 28.385618529377812,
+      "stiff_max_force_N": 51.15283126663354,
+      "stiff_force_margin_N": -21.15283126663354
+    },
+    "dt_sensitivity": {
+      "dt_0_0025_min_force_N": 5.001710756675019,
+      "dt_0_00125_min_force_N": 5.001930174224144,
+      "dt_0_000625_min_force_N": 5.00112525887212,
+      "dt_0_0005_min_force_N": 5.00253504927783,
+      "note": "Simulation contact numerical sensitivity only, not hardware calibration."
+    },
+    "P9_5_original_count": "6/9",
+    "P9_5_count_meaning": "Old dwell/safety/task-success criterion; not complete Task G."
+  },
+  "p10_5_gate": {
+    "12s_physical_feasible": true,
+    "12s_desired_allocation_complete": false,
+    "12s_is_original_task_R_witness": false,
+    "task_R_strict_max_conflict_at_t0": true,
+    "task_R_rms_logical_conflict": false,
+    "task_R_has_witness": false,
+    "task_G_full_operation_completed": false,
+    "task_G_contact_dwell_only": true,
+    "remaining_problems": [
+      "Desired wrench allocation shortfall in startup segment",
+      "Command and first-order motor tracking shortfall",
+      "Allocation-feasible D still fails task tracking",
+      "Task G contact release and 10 N force tracking incomplete",
+      "Task R error semantics (RMS vs strict max) undefined"
+    ],
+    "next_stage_decision": "P11 semantics lock and mature-baseline closure before new-method research",
+    "PX4_NATIVE_BASELINE": false,
+    "MuJoCo_is_PX4_validation": false
+  },
+  "artifacts": [
+    "reports/P10_1_ALLOCATION_AUDIT.json",
+    "reports/P10_1_12S_STEP_LOG.csv",
+    "reports/P10_1_ALLOCATION_AUDIT.md",
+    "reports/P10_2_TASK_R_SEMANTICS.json",
+    "reports/P10_2_TASK_R_SEMANTICS.md",
+    "reports/P10_3_12S_REACCEPTANCE.json",
+    "reports/P10_3_12S_REACCEPTANCE.md",
+    "reports/P10_4_TASK_G_AUDIT.json",
+    "reports/P10_4_TASK_G_AUDIT.md",
+    "reports/P10_5_DECISION.md",
+    "reports/P10_REPORT.md",
+    "reports/P10_STAGE_ACCEPTANCE.json",
+    "src/p10_audit.py",
+    "src/p10_debug_xfrc.py"
+  ],
+  "verification": {
+    "allocation_rows": 4800,
+    "task_R_original_samples": 1200,
+    "task_R_12_samples": 4800,
+    "task_G_samples": 1680,
+    "task_G_repeats": 9,
+    "task_G_dt_variants": 4,
+    "source_re_read": [
+      "src/fra_lib.py:51-57",
+      "src/fra_lib.py:391-418",
+      "src/p9_check.py:30-35",
+      "src/p7_core.py:294",
+      "src/p7_core.py:401-403"
+    ]
+  }
+}
